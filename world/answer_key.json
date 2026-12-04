@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0.0",
   "seed": 20261204,
+  "difficulty": "normal",
   "WARNING": "Ground truth. Only evaluation code may read this file.",
   "campaigns": {
     "camp_echallan": {

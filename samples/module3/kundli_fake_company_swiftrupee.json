@@ -1,0 +1,130 @@
+{
+  "input": "Swiftrupee Fincorp Ltd (CIN U65999KA2024PLC999999). Loan approved in 5 minutes, no CIBIL check.",
+  "analysed_sources": [
+    "input text"
+  ],
+  "fields": [
+    {
+      "field": "Business name in registry",
+      "status": "Found",
+      "detail": "Swiftrupee Fincorp Ltd (biz_005)",
+      "evidence": [
+        "businesses.json#biz_005"
+      ]
+    },
+    {
+      "field": "Company registry (CIN)",
+      "status": "Not found",
+      "detail": "No company registry record for this entity. The CIN it uses (U65999KA2024PLC999999) does not match any registered company.",
+      "evidence": [
+        "businesses.json#biz_005.registry_status"
+      ]
+    },
+    {
+      "field": "CIN claimed in message",
+      "status": "Not found",
+      "detail": "Claimed U65999KA2024PLC999999: no active registry record matches.",
+      "evidence": [
+        "businesses.json#biz_005.cin"
+      ]
+    },
+    {
+      "field": "GSTIN",
+      "status": "Not found",
+      "detail": "No GST registration on record for this entity.",
+      "evidence": [
+        "businesses.json#biz_005.gstin"
+      ]
+    },
+    {
+      "field": "SEBI / regulator registration",
+      "status": "Not checked",
+      "detail": "No regulated investment activity claimed.",
+      "evidence": []
+    },
+    {
+      "field": "Official domains",
+      "status": "Found",
+      "detail": "swiftrupee-loans[.]example",
+      "evidence": [
+        "businesses.json#biz_005.official_domains",
+        "indicators.json#ind_152"
+      ]
+    },
+    {
+      "field": "Official UPI IDs",
+      "status": "Found",
+      "detail": "swiftrupee.emi@upiexample",
+      "evidence": [
+        "businesses.json#biz_005.official_upi",
+        "indicators.json#ind_212"
+      ]
+    },
+    {
+      "field": "Contact / payment details in message",
+      "status": "Not checked",
+      "detail": "No domain, UPI ID or phone in the input.",
+      "evidence": []
+    },
+    {
+      "field": "Name / numbers used on unofficial pages",
+      "status": "Found",
+      "detail": "15 unofficial domain(s) show this business's name, CIN or SEBI number, e.g. rupee-nowfast-kl42[.]example, swiftrupee-tn-credit[.]example, swiftrupee-tn-cash[.]example, easy-emicash-ts34[.]example.",
+      "evidence": [
+        "indicators.json#ind_025",
+        "indicators.json#ind_064",
+        "indicators.json#ind_065",
+        "indicators.json#ind_081",
+        "indicators.json#ind_084",
+        "indicators.json#ind_086",
+        "indicators.json#ind_105",
+        "indicators.json#ind_133",
+        "indicators.json#ind_183",
+        "indicators.json#ind_217"
+      ]
+    }
+  ],
+  "red_flags": [
+    {
+      "flag": "Instant-approval loan pattern",
+      "quote": "approved in 5 min"
+    }
+  ],
+  "embedded_instructions_ignored": [],
+  "candidates": [
+    {
+      "business_id": "biz_005",
+      "name": "Swiftrupee Fincorp Ltd",
+      "registry_status": "Not Found",
+      "matched_because": [
+        "name appears in input",
+        "CIN U65999KA2024PLC999999 appears in input",
+        "brand word 'swiftrupee' appears in input"
+      ]
+    }
+  ],
+  "matched_business": {
+    "business_id": "biz_005",
+    "name": "Swiftrupee Fincorp Ltd"
+  },
+  "trust_score": 0,
+  "verdict": "Unverified",
+  "verdict_reasons": [
+    "Swiftrupee Fincorp Ltd has no company registry record, so none of its claims can be verified."
+  ],
+  "notes": [
+    "Red-flag phrases: Instant-approval loan pattern",
+    "Checked only against the offline synthetic world. No live registry, GST or SEBI lookups."
+  ],
+  "extracted_claims": {
+    "cin": [
+      "U65999KA2024PLC999999"
+    ],
+    "gstin": [],
+    "sebi_reg": [],
+    "upi": [],
+    "phone": [],
+    "domains": [],
+    "mentions_sebi": false
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "input": "Kaveri Capital Advisory - SEBI Reg INA000000101. Guaranteed 12% weekly returns! Join now, pay Rs 5000 to kaveri.advisory.payout3@okexample. WhatsApp +91-90000-00402",
+  "analysed_sources": [
+    "input text"
+  ],
+  "fields": [
+    {
+      "field": "Business name in registry",
+      "status": "Found",
+      "detail": "Kaveri Capital Advisory (biz_001)",
+      "evidence": [
+        "businesses.json#biz_001"
+      ]
+    },
+    {
+      "field": "Company registry (CIN)",
+      "status": "Found",
+      "detail": "Active. CIN on record: U67190MH2019PLC000101",
+      "evidence": [
+        "businesses.json#biz_001.cin"
+      ]
+    },
+    {
+      "field": "CIN claimed in message",
+      "status": "Not checked",
+      "detail": "No CIN in the input.",
+      "evidence": []
+    },
+    {
+      "field": "GSTIN",
+      "status": "Found",
+      "detail": "GSTIN on record: 27AAACK0101A1Z5",
+      "evidence": [
+        "businesses.json#biz_001.gstin"
+      ]
+    },
+    {
+      "field": "SEBI / regulator registration",
+      "status": "Found",
+      "detail": "SEBI registration on record: INA000000101",
+      "evidence": [
+        "businesses.json#biz_001.sebi_reg"
+      ]
+    },
+    {
+      "field": "SEBI number claimed in message",
+      "status": "Found",
+      "detail": "Claimed INA000000101 matches the record. Note: registration numbers are public and easy to copy, so a match alone does not prove the message came from the firm.",
+      "evidence": [
+        "businesses.json#biz_001.sebi_reg"
+      ]
+    },
+    {
+      "field": "Official domains",
+      "status": "Found",
+      "detail": "kaveri-advisory[.]example",
+      "evidence": [
+        "businesses.json#biz_001.official_domains",
+        "indicators.json#ind_262"
+      ]
+    },
+    {
+      "field": "Official UPI IDs",
+      "status": "Found",
+      "detail": "kaveri.advisory@okexample",
+      "evidence": [
+        "businesses.json#biz_001.official_upi",
+        "indicators.json#ind_311"
+      ]
+    },
+    {
+      "field": "Message UPI: kaveri.advisory.payout3@okexample",
+      "status": "Not found",
+      "detail": "Not part of the business's official footprint. Seen as payment/contact detail on 6 other domain(s), e.g. kaveri-advisory-tn-work[.]example, invest-kaveri-capital-gj[.]example, review-earn-mh-invest[.]example.",
+      "evidence": [
+        "indicators.json#ind_223",
+        "indicators.json#ind_005",
+        "indicators.json#ind_190",
+        "indicators.json#ind_215",
+        "indicators.json#ind_247",
+        "indicators.json#ind_305"
+      ]
+    },
+    {
+      "field": "Message phone: +91-90000-00402",
+      "status": "Not found",
+      "detail": "Not part of the business's official footprint. Seen as payment/contact detail on 2 other domain(s), e.g. daily-task-team-up[.]example, kaveri-capital-work-kl[.]example.",
+      "evidence": [
+        "indicators.json#ind_170",
+        "indicators.json#ind_130",
+        "indicators.json#ind_247"
+      ]
+    },
+    {
+      "field": "Name / numbers used on unofficial pages",
+      "status": "Found",
+      "detail": "29 unofficial domain(s) show this business's name, CIN or SEBI number, e.g. invest-daily-task-wb[.]example, kaveri-capital-wb-jobs[.]example, kaveri-jobs-jobs-tn[.]example, team-kaveri-advisory-gj[.]example.",
+      "evidence": [
+        "indicators.json#ind_018",
+        "indicators.json#ind_070",
+        "indicators.json#ind_082",
+        "indicators.json#ind_117",
+        "indicators.json#ind_178",
+        "indicators.json#ind_190",
+        "indicators.json#ind_215",
+        "indicators.json#ind_235",
+        "indicators.json#ind_247",
+        "indicators.json#ind_273"
+      ]
+    }
+  ],
+  "red_flags": [
+    {
+      "flag": "Promises guaranteed or very high returns",
+      "quote": "Guaranteed 12% weekly returns"
+    }
+  ],
+  "embedded_instructions_ignored": [],
+  "candidates": [
+    {
+      "business_id": "biz_001",
+      "name": "Kaveri Capital Advisory",
+      "registry_status": "Active",
+      "matched_because": [
+        "name appears in input",
+        "SEBI_REG INA000000101 appears in input",
+        "brand word 'kaveri' appears in input"
+      ]
+    }
+  ],
+  "matched_business": {
+    "business_id": "biz_001",
+    "name": "Kaveri Capital Advisory"
+  },
+  "trust_score": 35,
+  "verdict": "Likely impersonation",
+  "verdict_reasons": [
+    "Kaveri Capital Advisory is a registered business (Active), but the input does not match its records:",
+    "- UPI kaveri.advisory.payout3@okexample is not an official channel of Kaveri Capital Advisory",
+    "- phone +91-90000-00402 is not an official channel of Kaveri Capital Advisory"
+  ],
+  "notes": [
+    "Red-flag phrases: Promises guaranteed or very high returns",
+    "Checked only against the offline synthetic world. No live registry, GST or SEBI lookups."
+  ],
+  "extracted_claims": {
+    "cin": [],
+    "gstin": [],
+    "sebi_reg": [
+      "INA000000101"
+    ],
+    "upi": [
+      "kaveri.advisory.payout3@okexample"
+    ],
+    "phone": [
+      "+91-90000-00402"
+    ],
+    "domains": [],
+    "mentions_sebi": true
+  }
+}

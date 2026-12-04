@@ -1,0 +1,56 @@
+{
+  "input": "Shree Ganesh Traders",
+  "analysed_sources": [
+    "input text"
+  ],
+  "fields": [
+    {
+      "field": "Business name in registry",
+      "status": "Found",
+      "detail": "2 different registered businesses match: Shree Ganesh Traders (biz_002, GSTIN 27AAFCS0202B1Z3); Shree Ganesh Traders (biz_003, GSTIN 08AAGCS0303C1Z9)",
+      "evidence": [
+        "businesses.json#biz_002",
+        "businesses.json#biz_003"
+      ]
+    }
+  ],
+  "red_flags": [],
+  "embedded_instructions_ignored": [],
+  "candidates": [
+    {
+      "business_id": "biz_002",
+      "name": "Shree Ganesh Traders",
+      "registry_status": "Active",
+      "matched_because": [
+        "name appears in input"
+      ]
+    },
+    {
+      "business_id": "biz_003",
+      "name": "Shree Ganesh Traders",
+      "registry_status": "Active",
+      "matched_because": [
+        "name appears in input"
+      ]
+    }
+  ],
+  "matched_business": null,
+  "trust_score": 40,
+  "verdict": "Unverified",
+  "verdict_reasons": [
+    "Several registered businesses share this name. Add a GSTIN, CIN, domain or UPI ID from the message to tell them apart."
+  ],
+  "notes": [
+    "Same-name businesses are kept separate; they are not merged.",
+    "Checked only against the offline synthetic world. No live registry, GST or SEBI lookups."
+  ],
+  "extracted_claims": {
+    "cin": [],
+    "gstin": [],
+    "sebi_reg": [],
+    "upi": [],
+    "phone": [],
+    "domains": [],
+    "mentions_sebi": false
+  }
+}
