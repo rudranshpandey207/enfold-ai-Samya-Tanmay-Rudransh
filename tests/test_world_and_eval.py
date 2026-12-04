@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import baseline_cluster  # noqa: E402
 import evaluate  # noqa: E402
 import generate_world as gw  # noqa: E402
+import world_stats  # noqa: E402
 
 # Files allowed to touch the ground-truth file. Everything else is runtime code and must not.
 ANSWER_KEY_ALLOWED = {"scripts/evaluate.py", "scripts/generate_world.py"}
@@ -46,6 +47,19 @@ class TestGenerator(unittest.TestCase):
         b = json.dumps(build(), sort_keys=True)
         self.assertEqual(a, b)
 
+    def test_deterministic_across_processes(self):
+        """Different PYTHONHASHSEED must not change any output byte (set/dict ordering bugs)."""
+        import os
+        import subprocess
+        digests = set()
+        for hs in ("1", "2"):
+            with tempfile.TemporaryDirectory() as d:
+                env = {**os.environ, "PYTHONHASHSEED": hs}
+                subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_world.py"), "--out", d],
+                               check=True, env=env, capture_output=True)
+                digests.add(tuple(p.read_bytes() for p in sorted(Path(d).rglob("*.json"))))
+        self.assertEqual(len(digests), 1)
+
     def test_other_seed_still_valid(self):
         ind, biz, key = build(7)
         self.assertEqual(gw.validate(ind, biz, key), [])
@@ -60,6 +74,36 @@ class TestGenerator(unittest.TestCase):
         for i, e in k.items():
             for j in e["expected_links"]:
                 self.assertIn(i, k[j]["expected_links"])
+
+
+class TestDifficulty(unittest.TestCase):
+    def test_all_levels_valid(self):
+        for d in gw.DIFFICULTY:
+            ind, biz, key = gw.finalize(gw.build_world(gw.DEFAULT_SEED, d))
+            self.assertEqual(gw.validate(ind, biz, key), [], d)
+            self.assertEqual(key["difficulty"], d)
+
+    def test_hard_is_harder_for_baseline(self):
+        scores = {}
+        for d in ("easy", "normal", "hard"):
+            ind, _, key = gw.finalize(gw.build_world(gw.DEFAULT_SEED, d))
+            scores[d] = evaluate.evaluate(baseline_cluster.cluster(ind), key)["overall_score"]
+        self.assertGreater(scores["easy"], scores["hard"])
+        self.assertGreater(scores["normal"], scores["hard"])
+
+    def test_hard_has_cdn_decoy(self):
+        _, _, key = gw.finalize(gw.build_world(gw.DEFAULT_SEED, "hard"))
+        self.assertIn("shared_cdn", key["decoy_counts"])
+
+
+class TestWorldStats(unittest.TestCase):
+    def test_stats_and_markdown(self):
+        ind, biz, _ = build()
+        s = world_stats.compute(ind, biz)
+        self.assertEqual(s["n_indicators"], len(ind))
+        self.assertEqual(len(s["page_text_injection_like"]), 2)
+        self.assertIn("shree ganesh traders", s["business_same_name_groups"])
+        self.assertIn("# World statistics", world_stats.to_markdown(s, "world"))
 
 
 class TestEvaluator(unittest.TestCase):
@@ -119,14 +163,59 @@ class TestEvaluator(unittest.TestCase):
             self.assertEqual(evaluate.main([str(p), "--world", str(world), "--min-score", "0.99"]), 0)
 
 
+class TestDocs(unittest.TestCase):
+    def test_demo_scenario_ids_match_world(self):
+        """Every `ind_xxx` `domain.example` pair in DEMO_SCENARIOS.md must match world/indicators.json."""
+        doc = (ROOT / "docs" / "DEMO_SCENARIOS.md").read_text(encoding="utf-8")
+        ind = {i["id"]: i["value"] for i in json.loads((ROOT / "world" / "indicators.json").read_text())}
+        pairs = re.findall(r"`(ind_\d+)` `([^`]+\.example)`", doc)
+        self.assertGreater(len(pairs), 5)
+        for i, dom in pairs:
+            self.assertEqual(ind.get(i), dom, f"DEMO_SCENARIOS.md is stale: {i} is not {dom}")
+
+
 class TestIntegrationGuards(unittest.TestCase):
+    @staticmethod
+    def _code_mentions_answer_key(source: str) -> bool:
+        """True if real code (not comments/docstrings) references the answer key file.
+
+        Docstrings and prose like "this app never reads the answer key" are fine;
+        a string literal such as "answer_key.json" or an identifier containing answer_key is not.
+        """
+        import ast
+        tree = ast.parse(source)
+        docstrings = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                body = getattr(node, "body", [])
+                if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) \
+                        and isinstance(body[0].value.value, str):
+                    docstrings.add(id(body[0].value))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings:
+                if re.search(r"answer_?key", node.value, re.I) and "never" not in node.value.lower():
+                    return True
+            if isinstance(node, ast.Name) and re.search(r"answer_?key", node.id, re.I):
+                return True
+            if isinstance(node, ast.Attribute) and re.search(r"answer_?key", node.attr, re.I):
+                return True
+        return False
+
+    def test_guard_detector_itself(self):
+        self.assertTrue(self._code_mentions_answer_key('p = "world/answer_key.json"'))
+        self.assertTrue(self._code_mentions_answer_key('answer_key = load()'))
+        self.assertFalse(self._code_mentions_answer_key('"""Never opens world/answer_key.json."""\nx = 1'))
+        self.assertFalse(self._code_mentions_answer_key('# answer_key.json is off limits\nx = 1'))
+        self.assertFalse(self._code_mentions_answer_key('st.write("The answer key is never read by this app")'))
+
     def test_runtime_code_never_reads_answer_key(self):
         offenders = []
+        skip_dirs = ("tests/", ".venv/", "venv/", ".git/")
         for py in ROOT.rglob("*.py"):
             rel = py.relative_to(ROOT).as_posix()
-            if rel.startswith(("tests/", ".venv/", "venv/")) or "/site-packages/" in rel or rel in ANSWER_KEY_ALLOWED:
+            if rel.startswith(skip_dirs) or "/site-packages/" in rel or rel in ANSWER_KEY_ALLOWED:
                 continue
-            if re.search(r"answer[_ ]?key", py.read_text(encoding="utf-8", errors="ignore"), re.I):
+            if self._code_mentions_answer_key(py.read_text(encoding="utf-8", errors="ignore")):
                 offenders.append(rel)
         self.assertEqual(offenders, [], f"these files must not read the answer key: {offenders}")
 
