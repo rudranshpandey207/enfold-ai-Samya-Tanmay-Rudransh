@@ -8,3 +8,8 @@
 - `engine/loader.py`: `load_indicators(path=None)` loading `world/indicators.json` if present or falling back to `get_mock_indicators()`.
 - `tests/engine/__init__.py`
 - `tests/engine/test_mock_and_loader.py`
+
+## [Module-2 | Antigravity] — Phase 2: Graph Builder (2026-12-04)
+### Added
+- `engine/graph_builder.py`: `build_graph(indicators)` using an inverted index, attribute weights (`upi_id` 0.95, `phone` 0.90, `tracker_id` 0.85, `cert_hash` 0.80, `kit_hash` 0.55, `ip` 0.20), noisy-OR edge combination, hub capping (>25 nodes capped at 0.20), and `add_indicators(graph, new_records)` for incremental ingest.
+- `tests/engine/test_graph.py`: unit tests for edge weights, noisy-OR, hub capping, and incremental ingest.
