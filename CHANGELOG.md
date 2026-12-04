@@ -34,3 +34,11 @@
 - `world/indicators.json` (334 indicators): B-cubed P=`0.9461`, R=`0.8428`, F1=`0.8915`.
 - `scripts/evaluate.py`: Overall score `0.933` (vs baseline `0.694`), pairwise P=`1.000`, decoy contamination `0.000`, all 4 traps `PASS`, prompt injection P=`1.0`, R=`1.0`.
 - `pivot_query` verified on 5 seeds (domain, UPI, phone) in `0.012s–0.027s` each.
+
+## [Module-2 | Antigravity] — Phase 7: API, Makefile & Final Polish (2026-12-04)
+### Added
+- `engine/api.py`: Flask REST API (`GET /pivot?seed=...`, `GET /clusters`, `POST /ingest`).
+- `Makefile`: `make engine` (cluster, score, start API) and `make test`.
+### Updated
+- `README.md`: complete run commands, scores, contracts, and troubleshooting.
+- `AGENTS.md`: released Module 2 lock.

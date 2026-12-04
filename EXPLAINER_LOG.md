@@ -29,3 +29,8 @@
 - **What changed:** Ran clustering, B-cubed evaluation, official `scripts/evaluate.py`, and 5-seed `pivot_query` checks on `world/indicators.json`.
 - **Why:** Confirmed schema compatibility, 0.000 decoy contamination, all traps passing, and sub-30ms pivot latency.
 - **How it affects other modules:** Module 2 is verified end-to-end against Module 1's real world data.
+
+## [Module-2 | Antigravity] — Phase 7: API, Makefile & Final Polish
+- **What changed:** Added `engine/api.py` and `Makefile`, finalized `README.md`, and released the `AGENTS.md` lock.
+- **Why:** Exposes pivot, clustering, and incremental ingest over HTTP for Module 3/demo use, with a one-command `make engine` target.
+- **How it affects other modules:** Module 2 is complete and unlocked.
