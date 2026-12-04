@@ -1,5 +1,17 @@
 # Module 1 Changelog
 
+## [1.6.0] — 2026-12-04
+### Added
+- `scripts/benchmark.py`: a seed-sweep benchmark that runs engines (`baseline`, `app`, or any `cmd:<CLI>`) on 5 seeds × 3 difficulties and reports mean ± standard deviation. Engines only ever receive the public files.
+- `docs/BENCHMARK.md`, the current results:
+  - normal: baseline 0.691 ± 0.020, app engine 0.975 ± 0.006
+  - hard: baseline 0.314 ± 0.023, app engine 0.965 ± 0.014
+- `build_world(..., jitter=True)`: structural jitter for the benchmark only. Per-campaign pool sizes, attribute rates and decoy counts now vary per seed. Before this, seeds changed only names, so every seed scored identically (± 0.000).
+- `engine_to_clusters.campaigns_to_clusters()`: a reusable function, now shared by the bridge and the benchmark.
+- `tests/test_benchmark.py`.
+### Unchanged
+- The committed `world/` is byte-identical, because jitter uses a separate random generator and is off by default.
+
 ## [1.5.0] — 2026-12-04
 ### Added
 - B-cubed precision/recall/F1 in `evaluate.py`, alongside pairwise. This matches the metric Module 2 plans to report. `overall_score` is unchanged.
