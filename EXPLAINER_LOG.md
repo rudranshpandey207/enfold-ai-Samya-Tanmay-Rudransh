@@ -24,3 +24,8 @@
 - **What changed:** Added `engine/eval_bcubed.py` and `tests/engine/test_eval_bcubed.py`.
 - **Why:** Measures clustering quality (B-cubed P/R/F1) while keeping ground-truth reading strictly isolated to `eval_bcubed.py`.
 - **How it affects other modules:** Writes `engine/output/score.json` for Phase 6 tuning; no runtime module reads the answer key.
+
+## [Module-2 | Antigravity] — Phase 6: Real Data Integration
+- **What changed:** Ran clustering, B-cubed evaluation, official `scripts/evaluate.py`, and 5-seed `pivot_query` checks on `world/indicators.json`.
+- **Why:** Confirmed schema compatibility, 0.000 decoy contamination, all traps passing, and sub-30ms pivot latency.
+- **How it affects other modules:** Module 2 is verified end-to-end against Module 1's real world data.
