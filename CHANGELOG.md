@@ -150,3 +150,14 @@
 ### Verified
 - `tests/test_workflow.py` 10/10 OK; graph renders in a live browser through
   `st.iframe` with the dark canvas and labels.
+
+## [Docs | Samya] — README: live app link + local run steps (2026-12-04)
+### Changed
+- `README.md`: added the live Streamlit badge and URL
+  (<https://enfold-scam-graph-samya-tanmay-rudransh.streamlit.app/>), replaced
+  the quick start with explicit prerequisites and numbered clone/run steps, and
+  rewrote the deployment section as "Live app & Streamlit Cloud deployment"
+  with redeploy instructions and the fork/admin requirement.
+### Verified
+- The live URL resolves and serves the app titled
+  "Scam Graph - Case Builder · Streamlit".

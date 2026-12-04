@@ -129,3 +129,16 @@
   deployment is a single GitHub-backed Streamlit app.
 - **Proof:** The graph renders through `st.iframe` in a live browser with the
   dark canvas and labels; `tests/test_workflow.py` 10/10 OK.
+
+## [Docs | Samya] — The README now shows the live app and how to run it
+- **What changed:** The README opens with the live Streamlit link and badge,
+  has numbered local-run steps (clone → `./run.sh` / `python main.py` →
+  localhost:8501), and the deployment section now says the app is already live,
+  how to redeploy it, and why a fresh deploy needs your own fork or admin rights.
+- **Why:** The app is deployed, but a reader landing on the repo had to scroll
+  to find the URL and the run instructions were mixed with deployment details.
+  This makes the submission self-explanatory for evaluators.
+- **How it affects other modules:** Documentation only; no code or contract
+  changed.
+- **Proof:** The live URL serves the app titled
+  "Scam Graph - Case Builder · Streamlit"; tests remain 41 OK + 12 OK.

@@ -3,8 +3,8 @@
 ## Status Block
 - **Active Agent**: None (idle)
 - **Locked Files**: None
-- **Current Subtask**: Ready for Streamlit Community Cloud (st.iframe graph embed, requirements and deploy docs)
-- **Last Updated**: 2026-12-04T14:59:02+05:30
+- **Current Subtask**: Live on Streamlit Community Cloud — README now links the app and documents local run + redeploy
+- **Last Updated**: 2026-12-04T15:57:59+05:30
 
 > Both agents read this block before acting and update it after finishing. If
 > `Active Agent` is not `None` and you are about to edit a **Locked File**, stop

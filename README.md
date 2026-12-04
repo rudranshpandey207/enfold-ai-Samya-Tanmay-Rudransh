@@ -8,6 +8,10 @@ is synthetic (`.example` domains, documentation IPs, unowned phone/UPI IDs).
 There are no live internet lookups anywhere in the pipeline, and no person is
 ever named, located or profiled.
 
+[![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://enfold-scam-graph-samya-tanmay-rudransh.streamlit.app/)
+
+**Live app:** <https://enfold-scam-graph-samya-tanmay-rudransh.streamlit.app/>
+
 ---
 
 ## What works
@@ -42,30 +46,58 @@ whole flow works end to end.
 
 ---
 
-## Quick start (one command)
+## Run locally (one command)
 
-```bash
-git clone <this-repo>
-cd enfold-ai-Samya-Tanmay-Rudransh
+**No install needed to try it:** the app is live at
+<https://enfold-scam-graph-samya-tanmay-rudransh.streamlit.app/>.
 
-./run.sh                 # macOS / Linux
-python main.py           # any OS, including Windows
-```
+To run the same app on your machine:
 
-That command:
+### Prerequisites
 
-1. creates `.venv/` and installs `requirements.txt` (skipped on later runs);
-2. validates `world/` and regenerates it with the default seed if broken;
-3. opens the Streamlit UI at <http://localhost:8501>.
+- **Python 3.10+** — check with `python3 --version`
+- **Git** — check with `git --version`
+- Internet only for the first dependency install
+
+### Steps
+
+1. Clone the repo and enter it:
+
+   ```bash
+   git clone https://github.com/rudranshpandey207/enfold-ai-Samya-Tanmay-Rudransh.git
+   cd enfold-ai-Samya-Tanmay-Rudransh
+   ```
+
+2. Start the app:
+
+   ```bash
+   ./run.sh            # macOS / Linux
+   ```
+
+   On Windows:
+
+   ```powershell
+   python main.py
+   ```
+
+   If `./run.sh` says permission denied:
+
+   ```bash
+   chmod +x run.sh && ./run.sh
+   ```
+
+3. Open <http://localhost:8501> when the browser opens.
+
+   The first run creates `.venv/`, installs `requirements.txt`, validates
+   `world/`, and launches the Streamlit UI. Later runs start much faster.
 
 Other modes:
 
 ```bash
 ./run.sh --no-ui          # set up + self-test, no browser
-./run.sh --port 8600      # different port
+./run.sh --port 8600      # use a different port
+python3 main.py           # same entrypoint, any OS
 ```
-
-Requires **Python 3.10+**. No internet is needed after the packages install.
 
 ### Run each part directly
 
@@ -115,33 +147,45 @@ indicator live, and renders the Streamlit UI. Parts that need optional
 packages (`networkx`, `reportlab`, `streamlit`) are skipped when those packages
 are absent, so the test also passes on the dependency-free CI job.
 
-## Deploy on Streamlit Community Cloud
+## Live app & Streamlit Cloud deployment
 
-The repo is ready to deploy: public GitHub repo, root `requirements.txt`,
-`world/` data committed, and `app/ui.py` as the entrypoint.
+**Live app:** <https://enfold-scam-graph-samya-tanmay-rudransh.streamlit.app/>
 
-1. Open <https://share.streamlit.io> and sign in with GitHub.
-2. **Create app** → **Deploy a public app from GitHub**.
-3. Use these values:
+The app is deployed on **Streamlit Community Cloud** from a fork of this repo.
+The free tier sleeps after inactivity — open the URL once a minute before a
+demo to wake it.
+
+### Redeploy after a change
+
+1. Push the change to the connected fork/branch (`main`).
+2. Streamlit Cloud rebuilds automatically.
+3. To force a rebuild: app menu → **Reboot app**.
+
+### Deploy a fresh copy
+
+1. **Fork** this repo to your own GitHub account (forking is required unless
+   you have **admin** rights on the original repo — Streamlit refuses
+   otherwise).
+2. Open <https://share.streamlit.io> and sign in with GitHub.
+3. **Create app** → **Deploy a public app from GitHub**.
+4. Use these values:
 
    | Field | Value |
    |---|---|
-   | Repository | `rudranshpandey207/enfold-ai-Samya-Tanmay-Rudransh` |
+   | Repository | `<your-username>/enfold-ai-Samya-Tanmay-Rudransh` |
    | Branch | `main` |
    | Main file path | `app/ui.py` |
    | App URL | e.g. `enfold-scam-graph` |
 
-4. In **Advanced settings** choose **Python 3.12** (3.10+ is fine). No secrets
+5. In **Advanced settings** choose **Python 3.12** (3.10+ is fine). No secrets
    are needed.
-5. Click **Deploy**.
+6. Click **Deploy**.
 
 Notes:
 
-- `streamlit>=1.68` is required because the graph uses `st.iframe`.
+- `streamlit>=1.68,<2` is required because the graph uses `st.iframe`.
 - No database, external API key or live lookup is used; everything comes from
   the committed `world/` files.
-- The app sleeps after inactivity on the free tier — wake it a minute before a
-  demo.
 - PDF/JSON case files are generated in memory and downloaded, so no writable
   storage is required.
 - If the build fails, the Cloud logs usually point at `requirements.txt`; the
