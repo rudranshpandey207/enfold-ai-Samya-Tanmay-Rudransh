@@ -130,3 +130,19 @@ It combines these into one score between 0 and 1.
 | Module 3's engine | 0.975 ± 0.006 | 0.965 ± 0.014 |
 
 The small ± means it's consistent, not lucky. When Module 2's real engine arrives, one command adds it to the table.
+
+## 2026-12-04 — Full health check, and a sample that was too small
+
+**What we did:** ran everything on the code exactly as it sits in the team repo:
+- data validation and the "data matches generator" check
+- all tests
+- the pipeline on normal, hard and sample
+- the benchmark
+- Module 3's own self-test (case file, PDF, Kundli, prompt-injection case)
+- starting the web UI
+
+Everything passed except one thing.
+
+**The problem:** on the small sample world, Module 3's engine found zero gangs. Its code wasn't wrong. It sensibly ignores groups of fewer than 3 websites, so it doesn't call two random sites a "gang". But our sample only included 2 websites per gang. Anyone testing their code on the sample would have seen a terrible score and thought their code was broken.
+
+**The fix:** the sample now has 6 websites per gang. Scores on the sample now look like scores on the full world, so it's a trustworthy place to test quickly. A new test makes sure the sample never shrinks back to an unusable size.

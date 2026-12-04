@@ -52,6 +52,17 @@ class TestEngineBridge(unittest.TestCase):
         self.assertGreater(rep["overall_score"], 0.694, "app engine should beat the naive baseline")
         self.assertTrue(rep["traps"]["shared_kit_not_merged"])
 
+    def test_sample_world_is_big_enough_for_real_engines(self):
+        """The sample must not be so small that a sensible engine finds no campaigns (it used to be)."""
+        import engine_to_clusters
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "clusters.json"
+            engine_to_clusters.main(["--world", str(ROOT / "world" / "sample"), "--out", str(out)])
+            pred = json.loads(out.read_text())
+        key = json.loads((ROOT / "world" / "sample" / "answer_key.json").read_text())
+        self.assertGreaterEqual(len(pred["clusters"]), 5)
+        self.assertGreater(evaluate.evaluate(pred, key)["overall_score"], 0.9)
+
 
 if __name__ == "__main__":
     unittest.main()

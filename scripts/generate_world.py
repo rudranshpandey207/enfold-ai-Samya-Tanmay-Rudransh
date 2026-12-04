@@ -551,8 +551,11 @@ def finalize(w: World):
     return indicators, BUSINESSES, answer_key
 
 
-def make_sample(indicators, businesses, answer_key, per_campaign=2):
-    """Small subset that keeps referential integrity (every link target included)."""
+def make_sample(indicators, businesses, answer_key, per_campaign=6):
+    """Small subset that keeps referential integrity (every link target included).
+
+    6 domains per campaign: enough that real engines (which ignore groups under ~3 domains) can still
+    find every campaign, so scores on the sample resemble scores on the full world."""
     key = answer_key["indicators"]
     pick = set()
     for cid in answer_key["campaigns"]:

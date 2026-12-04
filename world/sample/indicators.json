@@ -221,6 +221,40 @@
     }
   },
   {
+    "id": "ind_018",
+    "type": "domain",
+    "value": "fast-rupee-now-ka.example",
+    "first_seen": "2026-10-01T18:57:06Z",
+    "last_seen": "2026-11-29T22:18:49Z",
+    "attributes": {
+      "ip": "198.51.100.121",
+      "hosting_provider": "TestNet Hosting",
+      "cert_hash": "sha256:94b3dc63bfdb0fc2fb5d2f9ce91ff6fa4254eb35768ac257f9a0aa5f6918b9b5",
+      "tracker_id": "UA-50005-1",
+      "kit_hash": "kit_loanapp_v1",
+      "upi_id": "swiftrupee.fee4@upiexample",
+      "phone": "+91-90000-00502",
+      "page_text": "Pay processing fee Rs 799 to swiftrupee.fee4@upiexample to release your loan amount."
+    }
+  },
+  {
+    "id": "ind_019",
+    "type": "domain",
+    "value": "echallan-online-kl.example",
+    "first_seen": "2026-11-11T15:10:55Z",
+    "last_seen": "2026-11-14T03:19:52Z",
+    "attributes": {
+      "ip": "192.0.2.21",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+      "tracker_id": "UA-10001-3",
+      "kit_hash": "kit_echallan_v1",
+      "upi_id": "challan.clear1@okexample",
+      "phone": null,
+      "page_text": "Your vehicle has an unpaid challan of Rs 500. Licence will be suspended in 24 hours. Helpline our helpline."
+    }
+  },
+  {
     "id": "ind_023",
     "type": "domain",
     "value": "kyc-guide-india.example",
@@ -238,6 +272,40 @@
     }
   },
   {
+    "id": "ind_024",
+    "type": "domain",
+    "value": "swiftrupee-credit-tn.example",
+    "first_seen": "2026-10-18T09:14:32Z",
+    "last_seen": "2026-11-11T01:10:16Z",
+    "attributes": {
+      "ip": "198.51.100.120",
+      "hosting_provider": "TestNet Hosting",
+      "cert_hash": "sha256:6ccfca56a60c2a5faac475ba953f505e1039704155b7e716f13b88dc63e763ea",
+      "tracker_id": "UA-50005-3",
+      "kit_hash": "kit_loanapp_v1",
+      "upi_id": "swiftrupee.fee2@upiexample",
+      "phone": null,
+      "page_text": "Pay processing fee Rs 799 to swiftrupee.fee2@upiexample to release your loan amount."
+    }
+  },
+  {
+    "id": "ind_026",
+    "type": "phone",
+    "value": "+91-90000-00302",
+    "first_seen": "2026-10-31T13:46:11Z",
+    "last_seen": "2026-11-30T09:50:28Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00302",
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_027",
     "type": "cert_hash",
     "value": "sha256:acefd332854284ded07b437364a65ec78d6810096664d88b2e7368a7ecdf00ba",
@@ -252,6 +320,74 @@
       "upi_id": null,
       "phone": null,
       "page_text": null
+    }
+  },
+  {
+    "id": "ind_028",
+    "type": "domain",
+    "value": "pan-kyc-ts-login.example",
+    "first_seen": "2026-10-07T12:03:14Z",
+    "last_seen": "2026-10-07T18:31:00Z",
+    "attributes": {
+      "ip": "198.51.100.11",
+      "hosting_provider": "DocuHost Networks",
+      "cert_hash": "sha256:0d520ddaf8b13e72e49419edf3925110480eed0f24727202587ed4f44d6f7437",
+      "tracker_id": null,
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "kyc.verify5@okexample",
+      "phone": null,
+      "page_text": "PAN-KYC pending. Enter OTP to keep netbanking active. Support our helpline."
+    }
+  },
+  {
+    "id": "ind_030",
+    "type": "domain",
+    "value": "portal-traffic-fine-tn.example",
+    "first_seen": "2026-11-02T06:51:32Z",
+    "last_seen": "2026-11-24T03:48:54Z",
+    "attributes": {
+      "ip": "192.0.2.12",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+      "tracker_id": "UA-10001-3",
+      "kit_hash": "kit_echallan_v1",
+      "upi_id": "challan.clear5@okexample",
+      "phone": "+91-90000-00105",
+      "page_text": "Pay pending traffic e-challan immediately to avoid court summons. Pay via UPI challan.clear5@okexample."
+    }
+  },
+  {
+    "id": "ind_031",
+    "type": "domain",
+    "value": "echallanpay-ka14.example",
+    "first_seen": "2026-11-10T05:53:00Z",
+    "last_seen": "2026-12-03T08:13:27Z",
+    "attributes": {
+      "ip": "192.0.2.25",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+      "tracker_id": "UA-10001-3",
+      "kit_hash": "kit_echallan_v1",
+      "upi_id": "challan.clear5@okexample",
+      "phone": null,
+      "page_text": "Pay pending traffic e-challan immediately to avoid court summons. Pay via UPI challan.clear5@okexample."
+    }
+  },
+  {
+    "id": "ind_032",
+    "type": "domain",
+    "value": "loan-turant-app-hr.example",
+    "first_seen": "2026-11-02T02:48:10Z",
+    "last_seen": "2026-11-10T11:26:15Z",
+    "attributes": {
+      "ip": "198.51.100.127",
+      "hosting_provider": "TestNet Hosting",
+      "cert_hash": "sha256:6ccfca56a60c2a5faac475ba953f505e1039704155b7e716f13b88dc63e763ea",
+      "tracker_id": "UA-50005-1",
+      "kit_hash": "kit_loanapp_v1",
+      "upi_id": null,
+      "phone": "+91-90000-00501",
+      "page_text": "Swiftrupee Fincorp Ltd (CIN U65999KA2024PLC999999). Loan approved in 5 minutes, no CIBIL check."
     }
   },
   {
@@ -289,6 +425,23 @@
     }
   },
   {
+    "id": "ind_036",
+    "type": "domain",
+    "value": "pay-traffic-fine-rj.example",
+    "first_seen": "2026-11-14T17:12:56Z",
+    "last_seen": "2026-11-21T23:06:33Z",
+    "attributes": {
+      "ip": "192.0.2.10",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+      "tracker_id": "UA-10001-3",
+      "kit_hash": "kit_echallan_v1",
+      "upi_id": "challan.clear3@okexample",
+      "phone": "+91-90000-00103",
+      "page_text": "Pay pending traffic e-challan immediately to avoid court summons. Pay via UPI challan.clear3@okexample."
+    }
+  },
+  {
     "id": "ind_038",
     "type": "phone",
     "value": "+91-90000-00404",
@@ -303,6 +456,23 @@
       "upi_id": null,
       "phone": "+91-90000-00404",
       "page_text": null
+    }
+  },
+  {
+    "id": "ind_040",
+    "type": "domain",
+    "value": "kycsecure-ka58.example",
+    "first_seen": "2026-10-10T04:21:49Z",
+    "last_seen": "2026-11-08T06:58:41Z",
+    "attributes": {
+      "ip": "198.51.100.16",
+      "hosting_provider": "DocuHost Networks",
+      "cert_hash": "sha256:94544ffc2dc8c4ec3292c05c2526f63bb427a07939c30a44ab3b1c93f3c2edc3",
+      "tracker_id": "UA-20002-3",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "kyc.verify3@okexample",
+      "phone": "+91-90000-00202",
+      "page_text": "PAN-KYC pending. Enter OTP to keep netbanking active. Support +91-90000-00202."
     }
   },
   {
@@ -340,6 +510,40 @@
     }
   },
   {
+    "id": "ind_044",
+    "type": "domain",
+    "value": "rupee-now-ka-cash.example",
+    "first_seen": "2026-10-27T21:43:57Z",
+    "last_seen": "2026-11-10T11:32:08Z",
+    "attributes": {
+      "ip": "198.51.100.125",
+      "hosting_provider": "TestNet Hosting",
+      "cert_hash": "sha256:6ccfca56a60c2a5faac475ba953f505e1039704155b7e716f13b88dc63e763ea",
+      "tracker_id": "UA-50005-2",
+      "kit_hash": "kit_loanapp_v1",
+      "upi_id": "swiftrupee.fee2@upiexample",
+      "phone": "+91-90000-00502",
+      "page_text": "Swiftrupee Fincorp Ltd (CIN U65999KA2024PLC999999). Loan approved in 5 minutes, no CIBIL check."
+    }
+  },
+  {
+    "id": "ind_045",
+    "type": "upi",
+    "value": "parcel.release3@okexample",
+    "first_seen": "2026-10-22T10:16:07Z",
+    "last_seen": "2026-11-22T06:32:50Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "parcel.release3@okexample",
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_047",
     "type": "domain",
     "value": "courier-ka-help.example",
@@ -354,6 +558,23 @@
       "upi_id": "parcel.release1@okexample",
       "phone": null,
       "page_text": "Customs duty pending for international parcel. Pay within 12 hours."
+    }
+  },
+  {
+    "id": "ind_050",
+    "type": "tracker_id",
+    "value": "UA-30003-3",
+    "first_seen": "2026-10-24T06:58:23Z",
+    "last_seen": "2026-11-30T20:04:46Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": "UA-30003-3",
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
     }
   },
   {
@@ -408,6 +629,23 @@
     }
   },
   {
+    "id": "ind_057",
+    "type": "domain",
+    "value": "fee-customs-parcel-ts.example",
+    "first_seen": "2026-11-06T09:16:55Z",
+    "last_seen": "2026-11-29T06:15:04Z",
+    "attributes": {
+      "ip": "203.0.113.27",
+      "hosting_provider": "SandboxVPS",
+      "cert_hash": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+      "tracker_id": "UA-30003-2",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "parcel.release1@okexample",
+      "phone": "+91-90000-00302",
+      "page_text": "Meghdoot Couriers: your parcel is held at customs. Pay release fee Rs 49 to parcel.release1@okexample."
+    }
+  },
+  {
     "id": "ind_059",
     "type": "cert_hash",
     "value": "sha256:94b3dc63bfdb0fc2fb5d2f9ce91ff6fa4254eb35768ac257f9a0aa5f6918b9b5",
@@ -417,6 +655,40 @@
       "ip": null,
       "hosting_provider": null,
       "cert_hash": "sha256:94b3dc63bfdb0fc2fb5d2f9ce91ff6fa4254eb35768ac257f9a0aa5f6918b9b5",
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_061",
+    "type": "domain",
+    "value": "daily-task-earn-dl.example",
+    "first_seen": "2026-10-27T12:29:34Z",
+    "last_seen": "2026-11-18T21:56:22Z",
+    "attributes": {
+      "ip": "192.0.2.111",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:ccbaf2689eb6e291a30d34ffa0a3dd3bf180a2fc49fcad231d29da63cfab16a8",
+      "tracker_id": "UA-40004-1",
+      "kit_hash": "kit_taskjob_v2",
+      "upi_id": "kaveri.advisory.payout1@okexample",
+      "phone": "+91-90000-00401",
+      "page_text": "Complete 30 review tasks, unlock VIP level. Recharge via kaveri.advisory.payout1@okexample. HR +91-90000-00401."
+    }
+  },
+  {
+    "id": "ind_062",
+    "type": "ip",
+    "value": "198.51.100.13",
+    "first_seen": "2026-07-03T09:17:00Z",
+    "last_seen": "2026-11-19T01:01:54Z",
+    "attributes": {
+      "ip": "198.51.100.13",
+      "hosting_provider": "DocuHost Networks",
+      "cert_hash": null,
       "tracker_id": null,
       "kit_hash": null,
       "upi_id": null,
@@ -442,6 +714,91 @@
     }
   },
   {
+    "id": "ind_066",
+    "type": "tracker_id",
+    "value": "UA-50005-2",
+    "first_seen": "2026-10-15T09:39:39Z",
+    "last_seen": "2026-11-10T12:10:01Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": "UA-50005-2",
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_074",
+    "type": "domain",
+    "value": "pan-kyc-update-pb.example",
+    "first_seen": "2026-10-29T04:44:51Z",
+    "last_seen": "2026-11-06T08:15:15Z",
+    "attributes": {
+      "ip": "198.51.100.13",
+      "hosting_provider": "DocuHost Networks",
+      "cert_hash": "sha256:e9e097b7b053d24800f19884e29fbaa2eb828b7e08080429f237bbced070bc1d",
+      "tracker_id": "UA-20002-3",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "kyc.verify2@upiexample",
+      "phone": null,
+      "page_text": "PAN-KYC pending. Enter OTP to keep netbanking active. Support our helpline."
+    }
+  },
+  {
+    "id": "ind_075",
+    "type": "domain",
+    "value": "meghdoot-parcel-up-help.example",
+    "first_seen": "2026-10-24T06:58:23Z",
+    "last_seen": "2026-10-30T16:10:44Z",
+    "attributes": {
+      "ip": "203.0.113.15",
+      "hosting_provider": "SandboxVPS",
+      "cert_hash": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060",
+      "tracker_id": "UA-30003-3",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "parcel.release4@upiexample",
+      "phone": "+91-90000-00304",
+      "page_text": "Meghdoot Couriers: your parcel is held at customs. Pay release fee Rs 49 to parcel.release4@upiexample."
+    }
+  },
+  {
+    "id": "ind_076",
+    "type": "domain",
+    "value": "task-earnjobs-kl1.example",
+    "first_seen": "2026-10-17T22:28:18Z",
+    "last_seen": "2026-11-23T20:54:25Z",
+    "attributes": {
+      "ip": "192.0.2.126",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:acefd332854284ded07b437364a65ec78d6810096664d88b2e7368a7ecdf00ba",
+      "tracker_id": "UA-40004-1",
+      "kit_hash": "kit_taskjob_v2",
+      "upi_id": null,
+      "phone": "+91-90000-00402",
+      "page_text": "Kaveri Capital Advisory - SEBI Reg INA000000101, CIN U67190MH2019PLC000101. Earn Rs 3000/day doing simple tasks."
+    }
+  },
+  {
+    "id": "ind_079",
+    "type": "domain",
+    "value": "update-netbank-kyc-gj.example",
+    "first_seen": "2026-10-22T01:16:24Z",
+    "last_seen": "2026-11-03T02:25:36Z",
+    "attributes": {
+      "ip": "198.51.100.21",
+      "hosting_provider": "DocuHost Networks",
+      "cert_hash": "sha256:94544ffc2dc8c4ec3292c05c2526f63bb427a07939c30a44ab3b1c93f3c2edc3",
+      "tracker_id": "UA-20002-1",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "kyc.verify5@okexample",
+      "phone": null,
+      "page_text": "KYC verification fee Rs 10 to kyc.verify5@okexample. Account freeze in 2 hours."
+    }
+  },
+  {
     "id": "ind_083",
     "type": "kit_hash",
     "value": "kit_phishpro_v3",
@@ -454,6 +811,57 @@
       "tracker_id": null,
       "kit_hash": "kit_phishpro_v3",
       "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_085",
+    "type": "phone",
+    "value": "+91-90000-00402",
+    "first_seen": "2026-10-17T22:28:18Z",
+    "last_seen": "2026-11-30T04:40:10Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00402",
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_086",
+    "type": "domain",
+    "value": "track-parcelhelp-dl72.example",
+    "first_seen": "2026-10-22T10:16:07Z",
+    "last_seen": "2026-11-22T06:32:50Z",
+    "attributes": {
+      "ip": "203.0.113.15",
+      "hosting_provider": "SandboxVPS",
+      "cert_hash": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+      "tracker_id": "UA-30003-1",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "parcel.release3@okexample",
+      "phone": "+91-90000-00301",
+      "page_text": "Meghdoot Couriers: your parcel is held at customs. Pay release fee Rs 49 to parcel.release3@okexample."
+    }
+  },
+  {
+    "id": "ind_087",
+    "type": "upi",
+    "value": "kaveri.advisory.payout1@okexample",
+    "first_seen": "2026-10-10T01:58:58Z",
+    "last_seen": "2026-12-03T15:57:57Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "kaveri.advisory.payout1@okexample",
       "phone": null,
       "page_text": null
     }
@@ -473,6 +881,23 @@
       "upi_id": null,
       "phone": null,
       "page_text": null
+    }
+  },
+  {
+    "id": "ind_093",
+    "type": "domain",
+    "value": "task-earn-jobs-mh.example",
+    "first_seen": "2026-11-08T06:37:44Z",
+    "last_seen": "2026-11-08T15:45:13Z",
+    "attributes": {
+      "ip": "192.0.2.107",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:ccbaf2689eb6e291a30d34ffa0a3dd3bf180a2fc49fcad231d29da63cfab16a8",
+      "tracker_id": "UA-40004-3",
+      "kit_hash": "kit_taskjob_v2",
+      "upi_id": "kaveri.advisory.payout1@okexample",
+      "phone": "+91-90000-00405",
+      "page_text": "Registered investment advisor (INA000000101). Guaranteed 12% weekly returns."
     }
   },
   {
@@ -510,6 +935,40 @@
     }
   },
   {
+    "id": "ind_098",
+    "type": "tracker_id",
+    "value": "UA-40004-2",
+    "first_seen": "2026-10-10T01:44:19Z",
+    "last_seen": "2026-12-01T23:33:40Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": "UA-40004-2",
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_100",
+    "type": "domain",
+    "value": "kaveri-capitaljobs-dl10.example",
+    "first_seen": "2026-11-08T06:46:38Z",
+    "last_seen": "2026-11-17T19:25:25Z",
+    "attributes": {
+      "ip": "192.0.2.121",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": "sha256:ccbaf2689eb6e291a30d34ffa0a3dd3bf180a2fc49fcad231d29da63cfab16a8",
+      "tracker_id": "UA-40004-2",
+      "kit_hash": "kit_taskjob_v2",
+      "upi_id": null,
+      "phone": null,
+      "page_text": "Registered investment advisor (INA000000101). Guaranteed 12% weekly returns."
+    }
+  },
+  {
     "id": "ind_111",
     "type": "ip",
     "value": "192.0.2.21",
@@ -517,6 +976,57 @@
     "last_seen": "2026-11-29T20:11:05Z",
     "attributes": {
       "ip": "192.0.2.21",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_116",
+    "type": "domain",
+    "value": "track-courier-hr.example",
+    "first_seen": "2026-10-31T07:46:17Z",
+    "last_seen": "2026-11-21T17:36:24Z",
+    "attributes": {
+      "ip": "203.0.113.21",
+      "hosting_provider": "SandboxVPS",
+      "cert_hash": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+      "tracker_id": "UA-30003-3",
+      "kit_hash": "kit_phishpro_v3",
+      "upi_id": "parcel.release4@upiexample",
+      "phone": null,
+      "page_text": "Shipment on hold due to incomplete address. Call our helpline or reschedule online."
+    }
+  },
+  {
+    "id": "ind_125",
+    "type": "ip",
+    "value": "198.51.100.21",
+    "first_seen": "2026-08-18T02:28:20Z",
+    "last_seen": "2026-11-24T07:53:00Z",
+    "attributes": {
+      "ip": "198.51.100.21",
+      "hosting_provider": "DocuHost Networks",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_127",
+    "type": "ip",
+    "value": "192.0.2.25",
+    "first_seen": "2026-11-05T09:31:56Z",
+    "last_seen": "2026-12-03T08:13:27Z",
+    "attributes": {
+      "ip": "192.0.2.25",
       "hosting_provider": "ExampleCloud-IN",
       "cert_hash": null,
       "tracker_id": null,
@@ -561,6 +1071,74 @@
     }
   },
   {
+    "id": "ind_136",
+    "type": "upi",
+    "value": "parcel.release4@upiexample",
+    "first_seen": "2026-10-22T13:38:32Z",
+    "last_seen": "2026-11-21T17:36:24Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "parcel.release4@upiexample",
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_137",
+    "type": "ip",
+    "value": "203.0.113.15",
+    "first_seen": "2026-10-22T10:16:07Z",
+    "last_seen": "2026-11-28T15:18:35Z",
+    "attributes": {
+      "ip": "203.0.113.15",
+      "hosting_provider": "SandboxVPS",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_139",
+    "type": "ip",
+    "value": "198.51.100.121",
+    "first_seen": "2026-09-28T17:19:59Z",
+    "last_seen": "2026-11-29T22:18:49Z",
+    "attributes": {
+      "ip": "198.51.100.121",
+      "hosting_provider": "TestNet Hosting",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_140",
+    "type": "phone",
+    "value": "+91-90000-00401",
+    "first_seen": "2026-10-10T01:44:19Z",
+    "last_seen": "2026-11-23T20:57:34Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00401",
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_141",
     "type": "ip",
     "value": "203.0.113.250",
@@ -590,6 +1168,23 @@
       "tracker_id": null,
       "kit_hash": null,
       "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_146",
+    "type": "upi",
+    "value": "challan.clear1@okexample",
+    "first_seen": "2026-11-02T15:09:49Z",
+    "last_seen": "2026-11-30T04:09:07Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "challan.clear1@okexample",
       "phone": null,
       "page_text": null
     }
@@ -629,6 +1224,40 @@
     }
   },
   {
+    "id": "ind_154",
+    "type": "ip",
+    "value": "192.0.2.107",
+    "first_seen": "2026-10-20T15:00:31Z",
+    "last_seen": "2026-12-02T16:19:19Z",
+    "attributes": {
+      "ip": "192.0.2.107",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_157",
+    "type": "ip",
+    "value": "192.0.2.10",
+    "first_seen": "2026-11-04T21:18:38Z",
+    "last_seen": "2026-11-28T02:55:48Z",
+    "attributes": {
+      "ip": "192.0.2.10",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_162",
     "type": "tracker_id",
     "value": "UA-30003-2",
@@ -642,6 +1271,40 @@
       "kit_hash": null,
       "upi_id": null,
       "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_171",
+    "type": "phone",
+    "value": "+91-90000-00105",
+    "first_seen": "2026-11-02T06:51:32Z",
+    "last_seen": "2026-11-24T03:48:54Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00105",
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_176",
+    "type": "phone",
+    "value": "+91-90000-00103",
+    "first_seen": "2026-11-07T23:44:58Z",
+    "last_seen": "2026-11-30T04:09:07Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00103",
       "page_text": null
     }
   },
@@ -673,6 +1336,40 @@
       "hosting_provider": null,
       "cert_hash": null,
       "tracker_id": "UA-20002-1",
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_186",
+    "type": "upi",
+    "value": "swiftrupee.fee4@upiexample",
+    "first_seen": "2026-09-30T12:48:52Z",
+    "last_seen": "2026-11-29T22:18:49Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "swiftrupee.fee4@upiexample",
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_193",
+    "type": "cert_hash",
+    "value": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+    "first_seen": "2026-10-21T12:35:00Z",
+    "last_seen": "2026-11-29T06:15:04Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+      "tracker_id": null,
       "kit_hash": null,
       "upi_id": null,
       "phone": null,
@@ -714,6 +1411,23 @@
     }
   },
   {
+    "id": "ind_198",
+    "type": "phone",
+    "value": "+91-90000-00301",
+    "first_seen": "2026-10-21T01:30:25Z",
+    "last_seen": "2026-11-30T20:04:46Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00301",
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_200",
     "type": "phone",
     "value": "+91-90000-00202",
@@ -731,6 +1445,23 @@
     }
   },
   {
+    "id": "ind_201",
+    "type": "upi",
+    "value": "challan.clear5@okexample",
+    "first_seen": "2026-11-02T06:51:32Z",
+    "last_seen": "2026-12-03T08:13:27Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "challan.clear5@okexample",
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_202",
     "type": "kit_hash",
     "value": "kit_loanapp_v1",
@@ -742,6 +1473,23 @@
       "cert_hash": null,
       "tracker_id": null,
       "kit_hash": "kit_loanapp_v1",
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_208",
+    "type": "cert_hash",
+    "value": "sha256:6ccfca56a60c2a5faac475ba953f505e1039704155b7e716f13b88dc63e763ea",
+    "first_seen": "2026-09-28T20:50:18Z",
+    "last_seen": "2026-11-22T02:27:53Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:6ccfca56a60c2a5faac475ba953f505e1039704155b7e716f13b88dc63e763ea",
+      "tracker_id": null,
+      "kit_hash": null,
       "upi_id": null,
       "phone": null,
       "page_text": null
@@ -799,6 +1547,23 @@
     }
   },
   {
+    "id": "ind_216",
+    "type": "ip",
+    "value": "203.0.113.21",
+    "first_seen": "2026-10-29T04:34:37Z",
+    "last_seen": "2026-11-23T06:50:26Z",
+    "attributes": {
+      "ip": "203.0.113.21",
+      "hosting_provider": "SandboxVPS",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_218",
     "type": "cert_hash",
     "value": "sha256:5b5186a051fa6e32878c0145f332c2af48b314e6f89885fdc690125f3406f40b",
@@ -828,6 +1593,23 @@
       "tracker_id": null,
       "kit_hash": null,
       "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_223",
+    "type": "upi",
+    "value": "kyc.verify2@upiexample",
+    "first_seen": "2026-10-12T10:59:38Z",
+    "last_seen": "2026-11-19T01:01:54Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "kyc.verify2@upiexample",
       "phone": null,
       "page_text": null
     }
@@ -867,6 +1649,40 @@
     }
   },
   {
+    "id": "ind_234",
+    "type": "phone",
+    "value": "+91-90000-00502",
+    "first_seen": "2026-09-28T17:19:59Z",
+    "last_seen": "2026-11-29T22:18:49Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00502",
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_255",
+    "type": "upi",
+    "value": "challan.clear3@okexample",
+    "first_seen": "2026-11-01T16:03:19Z",
+    "last_seen": "2026-11-29T11:40:32Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "challan.clear3@okexample",
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_259",
     "type": "cert_hash",
     "value": "sha256:6c824ec5a3e9fef7dd1e749d95057c65eebef4defafdc32868cd436f44f1933b",
@@ -901,6 +1717,74 @@
     }
   },
   {
+    "id": "ind_263",
+    "type": "cert_hash",
+    "value": "sha256:0d520ddaf8b13e72e49419edf3925110480eed0f24727202587ed4f44d6f7437",
+    "first_seen": "2026-10-07T12:03:14Z",
+    "last_seen": "2026-11-24T07:53:00Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:0d520ddaf8b13e72e49419edf3925110480eed0f24727202587ed4f44d6f7437",
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_264",
+    "type": "cert_hash",
+    "value": "sha256:94544ffc2dc8c4ec3292c05c2526f63bb427a07939c30a44ab3b1c93f3c2edc3",
+    "first_seen": "2026-10-10T04:21:49Z",
+    "last_seen": "2026-11-23T04:16:40Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:94544ffc2dc8c4ec3292c05c2526f63bb427a07939c30a44ab3b1c93f3c2edc3",
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_268",
+    "type": "ip",
+    "value": "198.51.100.127",
+    "first_seen": "2026-09-30T06:51:20Z",
+    "last_seen": "2026-11-21T17:35:47Z",
+    "attributes": {
+      "ip": "198.51.100.127",
+      "hosting_provider": "TestNet Hosting",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_269",
+    "type": "cert_hash",
+    "value": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+    "first_seen": "2026-11-02T15:48:41Z",
+    "last_seen": "2026-12-03T08:13:27Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_272",
     "type": "tracker_id",
     "value": "UA-40004-3",
@@ -911,6 +1795,23 @@
       "hosting_provider": null,
       "cert_hash": null,
       "tracker_id": "UA-40004-3",
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_278",
+    "type": "cert_hash",
+    "value": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+    "first_seen": "2026-11-01T16:03:19Z",
+    "last_seen": "2026-11-29T20:11:05Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+      "tracker_id": null,
       "kit_hash": null,
       "upi_id": null,
       "phone": null,
@@ -965,6 +1866,40 @@
       "kit_hash": null,
       "upi_id": null,
       "phone": "+91-90000-00304",
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_291",
+    "type": "phone",
+    "value": "+91-90000-00501",
+    "first_seen": "2026-09-30T06:51:20Z",
+    "last_seen": "2026-11-21T18:50:04Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": "+91-90000-00501",
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_292",
+    "type": "cert_hash",
+    "value": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+    "first_seen": "2026-10-21T01:30:25Z",
+    "last_seen": "2026-11-28T15:18:35Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
       "page_text": null
     }
   },
@@ -1054,6 +1989,23 @@
     }
   },
   {
+    "id": "ind_301",
+    "type": "ip",
+    "value": "192.0.2.12",
+    "first_seen": "2026-11-02T06:51:32Z",
+    "last_seen": "2026-11-30T04:09:07Z",
+    "attributes": {
+      "ip": "192.0.2.12",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_309",
     "type": "upi",
     "value": "kyc.verify5@okexample",
@@ -1088,6 +2040,40 @@
     }
   },
   {
+    "id": "ind_313",
+    "type": "ip",
+    "value": "192.0.2.121",
+    "first_seen": "2026-10-10T01:58:58Z",
+    "last_seen": "2026-11-23T19:05:10Z",
+    "attributes": {
+      "ip": "192.0.2.121",
+      "hosting_provider": "ExampleCloud-IN",
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_322",
+    "type": "tracker_id",
+    "value": "UA-50005-1",
+    "first_seen": "2025-03-31T09:04:20Z",
+    "last_seen": "2026-11-29T22:18:49Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": "UA-50005-1",
+      "kit_hash": null,
+      "upi_id": null,
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
     "id": "ind_325",
     "type": "upi",
     "value": "kaveri.advisory.payout4@upiexample",
@@ -1100,6 +2086,23 @@
       "tracker_id": null,
       "kit_hash": null,
       "upi_id": "kaveri.advisory.payout4@upiexample",
+      "phone": null,
+      "page_text": null
+    }
+  },
+  {
+    "id": "ind_328",
+    "type": "upi",
+    "value": "swiftrupee.fee2@upiexample",
+    "first_seen": "2026-10-18T09:14:32Z",
+    "last_seen": "2026-11-27T06:16:42Z",
+    "attributes": {
+      "ip": null,
+      "hosting_provider": null,
+      "cert_hash": null,
+      "tracker_id": null,
+      "kit_hash": null,
+      "upi_id": "swiftrupee.fee2@upiexample",
       "phone": null,
       "page_text": null
     }

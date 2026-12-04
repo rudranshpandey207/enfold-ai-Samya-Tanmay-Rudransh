@@ -1,5 +1,12 @@
 # Module 1 Changelog
 
+## [1.6.1] — 2026-12-04
+### Fixed
+- `world/sample/` was too small to cluster: it had 2 scam domains per campaign, so Module 3's engine, which sensibly ignores groups of fewer than 3 domains, found **0 campaigns** and scored 0.362. The sample now has 6 domains per campaign (125 indicators, up from 66). On the sample, the app engine now scores 0.965 and the baseline 0.744, close to the full-world numbers.
+- Added a test that a real engine finds at least 5 campaigns on the sample and scores above 0.9.
+### Unchanged
+- The full `world/` files.
+
 ## [1.6.0] — 2026-12-04
 ### Added
 - `scripts/benchmark.py`: a seed-sweep benchmark that runs engines (`baseline`, `app`, or any `cmd:<CLI>`) on 5 seeds × 3 difficulties and reports mean ± standard deviation. Engines only ever receive the public files.
