@@ -146,3 +146,12 @@ Everything passed except one thing.
 **The problem:** on the small sample world, Module 3's engine found zero gangs. Its code wasn't wrong. It sensibly ignores groups of fewer than 3 websites, so it doesn't call two random sites a "gang". But our sample only included 2 websites per gang. Anyone testing their code on the sample would have seen a terrible score and thought their code was broken.
 
 **The fix:** the sample now has 6 websites per gang. Scores on the sample now look like scores on the full world, so it's a trustworthy place to test quickly. A new test makes sure the sample never shrinks back to an unusable size.
+
+## 2026-12-04 — Module 2 arrives, and a plug that didn't fit
+
+**What happened:** our teammate's Module 2 (the real "detective engine") was merged. When I pulled it, git reported conflicts. That means two people edited the same spot of a file. Here, the other side had only an empty edit, so we kept ours.
+
+**The bug we caught:** Module 2's engine was good on its own. Module 3's app was supposed to show its results, but it was reading them wrong. It looked for a box labelled "campaigns", while Module 2 labels its box "clusters". So the app showed one meaningless blob, scored 0.36, and its gang list was broken. It was like a charger that works fine but has the wrong plug shape. A one-line fix taught the app to read both labels.
+
+**Result:** on 15 generated worlds, the real engine scores about **0.93**, against **0.69** for the naive tool (and **0.31** for the naive tool on the hard level). It never mixed decoys into a gang and fell for none of the traps. Its one weakness is that it sometimes splits one gang into a few pieces. That is the next thing Module 2 can improve.
+

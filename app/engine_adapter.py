@@ -140,7 +140,8 @@ def normalize_pivot(res: dict, world: World) -> dict:
 
 def normalize_campaigns(raw, world: World) -> list[dict]:
     if isinstance(raw, dict):
-        raw = raw.get("campaigns", raw)
+        # Module 2 returns {"clusters": [...], "links": ...}; older mocks used {"campaigns": ...}
+        raw = raw.get("campaigns") or raw.get("clusters") or raw
         if isinstance(raw, dict):  # {"camp_x": {...}} or {"camp_x": [ids]}
             raw = [({"campaign_id": k, **v} if isinstance(v, dict)
                     else {"campaign_id": k, "indicator_ids": v}) for k, v in raw.items()]
