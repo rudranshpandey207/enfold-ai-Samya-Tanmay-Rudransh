@@ -58,11 +58,18 @@ def ensure_world():
 
 def self_test():
     code = (
-        "from app.world import World; from app.engine_adapter import Engine; "
-        "from app.case_file import case_from_pivot, export_json, export_pdf; from app.kundli import check; "
+        "from app.world import World; from app.engine_adapter import Engine, load_part_b_score; "
+        "from app.case_file import case_from_pivot, case_from_campaign, export_json, export_pdf; "
+        "from app.kundli import check; "
         "w=World.load(); e=Engine(w); p=e.pivot('echallan-online-ts.example'); "
-        "c=case_from_pivot(p,w); print('pivot engine:', e.pivot_source); "
+        "camps=e.campaigns(); s=load_part_b_score(); "
+        "print('pivot engine:', e.pivot_source); print('campaign engine:', e.campaign_source); "
+        "print('campaigns:', len(camps), 'clustered:', sum(len(x['indicator_ids']) for x in camps)); "
+        "print('part B score:', s); "
+        "biggest=max(camps, key=lambda x: len(x['indicator_ids'])) if camps else None; "
+        "c=case_from_pivot(p,w); cc=case_from_campaign(biggest, w) if biggest else None; "
         "print('case:', export_json(c)); print('pdf :', export_pdf(c)); "
+        "print('campaign case:', export_json(cc) if cc else 'none'); "
         "r=check('Kaveri Capital Advisory - SEBI Reg INA000000101. Guaranteed returns. Pay kaveri.advisory.payout3@okexample', w); "
         "print('kundli:', r['verdict'], r['trust_score']); assert r['verdict']=='Likely impersonation'"
     )

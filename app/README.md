@@ -93,12 +93,24 @@ Results on the world (also in `samples/module3/kundli_*.json`):
 ## How Module 3 links to Module 2
 
 All engine calls go through [`app/engine_adapter.py`](engine_adapter.py):
-- If `engine.pivot.pivot_query` can be imported, it is used. Otherwise the app falls back to [`app/mock_stubs.py`](mock_stubs.py), and the sidebar shows which one is running.
-- Campaigns come from the first function found in `engine.clustering` (or `engine.cluster` / `engine`) named `cluster_campaigns`, `get_campaigns`, `run_clustering`, `cluster` or `unmask_campaigns`. It may return a list of `{campaign_id, label, indicator_ids, profile}` or a dict keyed by campaign id.
-- Live uploads are also passed to `ingest_indicators` / `add_indicators` / `ingest` if Module 2 provides one.
+- The adapter builds **one** `networkx` graph from the same in-memory `World`
+  the UI uses, and passes it to `engine.pivot.pivot_query(seed, graph=…)` and
+  `engine.clustering.cluster_campaigns(graph=…)`. Pivot and campaigns
+  therefore always agree, and both see live uploads.
+- If Module 2 cannot be imported the app falls back to
+  [`app/mock_stubs.py`](mock_stubs.py); the sidebar shows which engine is
+  running.
+- `cluster_campaigns` may return Module 2's `{"clusters": [...]}` envelope or a
+  list/dict of `{campaign_id, label, indicator_ids, profile}`. The adapter
+  normalises all of them, including `core_fingerprints`, `first_seen`,
+  `last_seen`, `confidence`, `why_grouped` and `domain_count`.
+- Live uploads are added to the world **and** to the graph with
+  `engine.graph_builder.add_indicators(graph, records)` — no rebuild.
+- The Campaigns tab shows the last B-cubed score from
+  `engine/output/score.json`. The app never reads `world/answer_key.json`.
 - Nodes and edges may use indicator ids or values; the adapter resolves both.
 
-When Module 2 is merged, no change is needed in `app/`.
+No change is needed in `app/` when Module 2 is present.
 
 The mock engine works on the real world (never the answer key). It follows strong fingerprints (cert, UPI, phone, tracker), lists IPs and kits as weak leaves without expanding them, and ignores values shared by more than 25 domains. Even the mock recovers all 5 campaigns. A shared-hosting IP seed returns 12 weak links and 0 strong ones.
 

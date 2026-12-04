@@ -4,5 +4,5 @@
   "bcubed_precision": 0.9461,
   "bcubed_recall": 0.8428,
   "bcubed_f1": 0.8915,
-  "key_used": "world\\answer_key.json"
+  "key_used": "world/answer_key.json"
 }
