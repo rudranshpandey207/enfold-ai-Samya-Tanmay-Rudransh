@@ -64,5 +64,33 @@ class TestEngineBridge(unittest.TestCase):
         self.assertGreater(evaluate.evaluate(pred, key)["overall_score"], 0.8)  # usable, not a quality bar
 
 
+@unittest.skipUnless(HAVE_APP, "Module 3 (app/) not present")
+class TestKundliEval(unittest.TestCase):
+    """Module 3's business checker, scored on probes built from the world (eval_kundli.py)."""
+
+    def test_kundli_never_trusts_a_scam_and_never_accuses_an_honest_firm(self):
+        import eval_kundli
+        for world in (ROOT / "world", ROOT / "world" / "sample"):
+            rep = eval_kundli.evaluate_kundli(world)
+            self.assertEqual(rep["false_trust_rate"], 0.0, (world, rep["failures"][:3]))
+            self.assertEqual(rep["false_accusation_rate"], 0.0, (world, rep["failures"][:3]))
+            self.assertGreaterEqual(rep["accuracy"], 0.95, world)
+            self.assertIn("same_name", rep["by_kind"])
+            self.assertIn("injection", rep["by_kind"])
+
+    def test_probe_scoring_rejects_trivial_checkers(self):
+        """A checker that always says the same thing must score badly, or the probes are too easy."""
+        import eval_kundli
+        from app import kundli
+        orig = kundli.check
+        try:
+            for v in ("Corroborated", "Unverified", "Likely impersonation"):
+                kundli.check = lambda text, world, v=v: {"verdict": v, "candidates": [],
+                                                         "embedded_instructions_ignored": []}
+                self.assertLess(eval_kundli.evaluate_kundli(ROOT / "world")["accuracy"], 0.6, v)
+        finally:
+            kundli.check = orig
+
+
 if __name__ == "__main__":
     unittest.main()

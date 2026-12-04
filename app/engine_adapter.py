@@ -3,18 +3,26 @@
 If engine/ (Module 2) is importable we use it; otherwise we fall back to
 app/mock_stubs.py. Outputs are normalised so the rest of app/ never cares
 which one ran.
+
+Integration guarantee: Module 2 is handed the SAME in-memory World that
+Module 3 uses, so indicators uploaded live in the UI are immediately visible
+to both the pivot engine and the campaign clusterer -- no rebuild step.
+
+Strict isolation: this module never reads world/answer_key.json. The only
+place allowed to touch the answer key is engine/eval_bcubed.py. We merely
+display the score that script has already written to engine/output/score.json.
 """
 from __future__ import annotations
 
 import importlib
-import inspect
+import json
+from pathlib import Path
 
 from app import mock_stubs
 from app.world import World
 
-_CAMPAIGN_FN_NAMES = ["cluster_campaigns", "get_campaigns", "run_clustering",
-                      "cluster", "unmask_campaigns"]
-_INGEST_FN_NAMES = ["ingest_indicators", "add_indicators", "ingest"]
+ROOT = Path(__file__).resolve().parent.parent
+PART_B_SCORE = ROOT / "engine" / "output" / "score.json"
 
 
 def _try_import(name):
@@ -24,52 +32,44 @@ def _try_import(name):
         return None
 
 
-def _call(fn, *args, world=None):
-    """Call fn, passing world= only if it accepts it."""
-    try:
-        params = inspect.signature(fn).parameters
-        if "world" in params and world is not None:
-            return fn(*args, world=world)
-    except (TypeError, ValueError):
-        pass
-    return fn(*args)
+_PIVOT_MOD = _try_import("engine.pivot")
+_GRAPH_MOD = _try_import("engine.graph_builder")
+_CLUSTER_MOD = _try_import("engine.clustering")
+
+_PIVOT_FN = getattr(_PIVOT_MOD, "pivot_query", None)
+_BUILD_GRAPH = getattr(_GRAPH_MOD, "build_graph", None)
+_ADD_INDICATORS = getattr(_GRAPH_MOD, "add_indicators", None)
+_CLUSTER_FN = getattr(_CLUSTER_MOD, "cluster_campaigns", None)
 
 
 class Engine:
+    """Thin, fault-tolerant bridge from the UI to Module 2."""
+
     def __init__(self, world: World):
         self.world = world
-        pivot_mod = _try_import("engine.pivot")
-        self._pivot = getattr(pivot_mod, "pivot_query", None) if pivot_mod else None
-        self._campaigns = None
-        self._ingest = None
-        for mod_name in ("engine.clustering", "engine.cluster", "engine"):
-            mod = _try_import(mod_name)
-            if not mod:
-                continue
-            for n in _CAMPAIGN_FN_NAMES:
-                if self._campaigns is None and callable(getattr(mod, n, None)):
-                    self._campaigns = getattr(mod, n)
-        for mod_name in ("engine.graph_builder", "engine.pivot", "engine"):
-            mod = _try_import(mod_name)
-            if not mod:
-                continue
-            for n in _INGEST_FN_NAMES:
-                if self._ingest is None and callable(getattr(mod, n, None)):
-                    self._ingest = getattr(mod, n)
+        self.graph = None
+        if _PIVOT_FN and _BUILD_GRAPH:
+            try:
+                self.graph = _BUILD_GRAPH(list(world.indicators))
+            except Exception:
+                self.graph = None
 
+    # -- capability reporting -------------------------------------------
     @property
     def pivot_source(self) -> str:
-        return "Module 2 engine" if self._pivot else "mock (Module 2 not found)"
+        return "Module 2 engine" if (_PIVOT_FN and self.graph is not None) \
+            else "mock (Module 2 not found)"
 
     @property
     def campaign_source(self) -> str:
-        return "Module 2 engine" if self._campaigns else "mock (Module 2 not found)"
+        return "Module 2 engine" if (_CLUSTER_FN and self.graph is not None) \
+            else "mock (Module 2 not found)"
 
-    # ------------------------------------------------------------------
+    # -- Part A: pivot ---------------------------------------------------
     def pivot(self, seed: str) -> dict:
-        if self._pivot:
+        if _PIVOT_FN and self.graph is not None:
             try:
-                res = self._pivot(seed)
+                res = _PIVOT_FN(seed, graph=self.graph)
                 res = normalize_pivot(res, self.world)
                 res["engine"] = "module2"
                 return res
@@ -79,29 +79,32 @@ class Engine:
                 return res
         return mock_stubs.pivot_query(seed, self.world)
 
+    # -- Part B: campaigns ----------------------------------------------
     def campaigns(self) -> list[dict]:
-        if self._campaigns:
+        if _CLUSTER_FN and self.graph is not None:
             try:
-                return normalize_campaigns(_call(self._campaigns, world=self.world), self.world)
+                return normalize_campaigns(_CLUSTER_FN(graph=self.graph), self.world)
             except Exception:
                 pass
         return mock_stubs.cluster_campaigns(self.world)
 
+    # -- live ingest: keep world + Module 2 graph in sync ---------------
     def ingest(self, records: list[dict]) -> tuple[int, list[str]]:
+        before = set(self.world.by_id)
         added, errors = self.world.add_indicators(records)
-        if self._ingest and added:
-            try:
-                fn_params = list(inspect.signature(self._ingest).parameters)
-                if len(fn_params) >= 2:   # Module 2: add_indicators(graph, records)
-                    pivot_mod = _try_import("engine.pivot")
-                    graph_fn = getattr(pivot_mod, "_get_default_graph", None) if pivot_mod else None
-                    if graph_fn is None:
-                        raise TypeError("Module 2 ingest needs a graph, and engine.pivot has none to share")
-                    self._ingest(graph_fn(), records)   # same graph pivot_query() searches
-                else:
-                    self._ingest(records)
-            except Exception as e:
-                errors.append(f"Module 2 ingest failed: {e} (records still available to Module 3 / mock)")
+        if _ADD_INDICATORS and self.graph is not None and added:
+            new_records = [r for r in records
+                           if isinstance(r, dict) and r.get("id") in self.world.by_id
+                           and r["id"] not in before]
+            if new_records:
+                try:
+                    self.graph = _ADD_INDICATORS(self.graph, new_records)
+                except Exception as e:
+                    errors.append(f"Module 2 ingest failed: {e} (rebuilt graph from world instead)")
+                    try:
+                        self.graph = _BUILD_GRAPH(list(self.world.indicators))
+                    except Exception:
+                        self.graph = None
         return added, errors
 
 
@@ -140,10 +143,45 @@ def normalize_pivot(res: dict, world: World) -> dict:
     seed_ind = world.resolve(res.get("seed"))
     for node in nodes:
         if "confidence" not in node:
-            node["confidence"] = 1.0 if seed_ind and node["id"] == seed_ind["id"] else best.get(node["id"], 0.0)
+            node["confidence"] = 1.0 if seed_ind and node["id"] == seed_ind["id"] \
+                else best.get(node["id"], 0.0)
     res["nodes"], res["edges"] = nodes, edges
     res.setdefault("reasoning_steps", [])
     return res
+
+
+def _fingerprint_list(fps) -> list[str]:
+    """Module 2 stores core_fingerprints as {attr: [values]}; the UI wants lines."""
+    if not fps:
+        return []
+    if isinstance(fps, dict):
+        out = []
+        for key, vals in fps.items():
+            if not vals:
+                continue
+            if isinstance(vals, (list, tuple, set)):
+                out.extend(f"{key}={v}" for v in vals)
+            else:
+                out.append(f"{key}={vals}")
+        return out
+    if isinstance(fps, str):
+        return [fps]
+    return [str(x) for x in fps]
+
+
+def _campaign_profile(c: dict, indicator_ids: list[str], world: World) -> dict:
+    profile = dict(c.get("profile") or {})
+    for key in ("scam_type", "dominant_scam_type", "first_seen", "last_seen",
+                "indicator_count", "confidence", "why_grouped"):
+        if key in c and key not in profile:
+            profile[key] = c[key]
+    if c.get("core_fingerprints") and "core_fingerprints" not in profile:
+        profile["core_fingerprints"] = _fingerprint_list(c["core_fingerprints"])
+    if "domain_count" not in profile:
+        profile["domain_count"] = sum(
+            1 for i in indicator_ids
+            if (world.by_id.get(i) or {}).get("type") == "domain")
+    return profile
 
 
 def normalize_campaigns(raw, world: World) -> list[dict]:
@@ -155,11 +193,29 @@ def normalize_campaigns(raw, world: World) -> list[dict]:
                     else {"campaign_id": k, "indicator_ids": v}) for k, v in raw.items()]
     out = []
     for i, c in enumerate(raw or []):
-        ids = c.get("indicator_ids") or c.get("indicators") or c.get("members") or []
-        ids = [world.resolve(x)["id"] for x in ids if world.resolve(x)]
-        profile = c.get("profile") or {}
-        label = c.get("label") or profile.get("scam_type") or profile.get("dominant_scam_type") or \
-            c.get("campaign_id") or f"campaign_{i + 1}"
-        out.append({"campaign_id": c.get("campaign_id") or c.get("id") or f"c{i + 1}",
-                    "label": label, "indicator_ids": ids, "profile": profile})
+        ids_raw = c.get("indicator_ids") or c.get("indicators") or c.get("members") or []
+        ids = []
+        for x in ids_raw:
+            hit = world.resolve(x)
+            if hit:
+                ids.append(hit["id"])
+        profile = _campaign_profile(c, ids, world)
+        label = c.get("label") or profile.get("scam_type") or \
+            profile.get("dominant_scam_type") or c.get("campaign_id") or f"campaign_{i + 1}"
+        out.append({
+            "campaign_id": c.get("campaign_id") or c.get("id") or f"c{i + 1}",
+            "label": label,
+            "indicator_ids": ids,
+            "profile": profile,
+        })
     return out
+
+
+def load_part_b_score(path: Path | str | None = None) -> dict | None:
+    """Read the last B-cubed score written by engine/eval_bcubed.py (never the key)."""
+    target = Path(path) if path else PART_B_SCORE
+    try:
+        with open(target, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None

@@ -34,3 +34,26 @@
 - **What changed:** Added `engine/api.py` and `Makefile`, finalized `README.md`, and released the `AGENTS.md` lock.
 - **Why:** Exposes pivot, clustering, and incremental ingest over HTTP for Module 3/demo use, with a one-command `make engine` target.
 - **How it affects other modules:** Module 2 is complete and unlocked.
+
+## [Module-2+3 | Samya] — Full A↔B↔C↔D Integration
+- **What changed:** `app/engine_adapter.py` now builds one Module 2 graph from the
+  same in-memory world the UI uses, passes it to both `pivot_query` and
+  `cluster_campaigns`, and feeds live uploads into
+  `engine.graph_builder.add_indicators`. Campaign output is normalised so the
+  UI shows real profiles and the last B-cubed score. `main.py --no-ui`,
+  `app/ui.py`, the answer-key guard test and the docs were updated to match.
+- **Why:** Before this, the app could call Module 2's pivot, but the campaign
+  tab received `{"clusters": [...]}` and misread it as five fake campaigns;
+  live uploads could not reach Module 2's graph at all because
+  `add_indicators(graph, records)` was called with one argument; and the Part B
+  score was invisible in the app. The result was a project that looked
+  connected but silently fell back to mocks or served stale data.
+- **How it affects other modules:** No change to `world/`, `scripts/` or the
+  engine's public contracts. Module 3 now consumes Module 2 exactly as
+  intended; the mock fallback still works if `engine/` is missing. The only
+  extra file read is `engine/output/score.json` (a score, not the answer key).
+- **Proof after the change:** `pivot engine: Module 2 engine`,
+  `campaign engine: Module 2 engine`, 22 campaigns / 272 indicators,
+  B-cubed F1 `0.8915`, official score `0.933`, 28 + 12 tests OK, and a new
+  indicator uploaded live reached 48 pivot nodes and joined a campaign
+  immediately.

@@ -14,7 +14,7 @@ import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
 
 from app.case_file import case_from_campaign, case_from_pivot, to_pdf_bytes  # noqa: E402
-from app.engine_adapter import Engine  # noqa: E402
+from app.engine_adapter import Engine, load_part_b_score  # noqa: E402
 from app.kundli import check  # noqa: E402
 from app.world import World, defang  # noqa: E402
 
@@ -149,7 +149,18 @@ with tab_pivot:
 with tab_camp:
     st.subheader("Campaigns recovered from the whole world")
     camps = campaigns_cached(world.version)
-    st.caption(f"{len(camps)} groups found by {engine.campaign_source}.")
+    clustered = sum(len(c["indicator_ids"]) for c in camps)
+    st.caption(f"{len(camps)} campaigns found by {engine.campaign_source}, "
+               f"covering {clustered} of {len(world.indicators)} indicators.")
+    score = load_part_b_score()
+    if score:
+        st.caption(
+            "Part B self-score (B-cubed, scored by `engine/eval_bcubed.py` against the answer key): "
+            f"**P {score.get('bcubed_precision', 0):.3f} · "
+            f"R {score.get('bcubed_recall', 0):.3f} · "
+            f"F1 {score.get('bcubed_f1', 0):.3f}** "
+            f"on {score.get('n_items', '?')} indicators / {score.get('n_clusters', '?')} clusters. "
+            "The app itself never reads the answer key.")
     for c in camps:
         p = c.get("profile", {})
         with st.expander(f"**{c['campaign_id']}** · {c['label']} · {len(c['indicator_ids'])} indicators"):

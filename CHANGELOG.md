@@ -42,3 +42,43 @@
 ### Updated
 - `README.md`: complete run commands, scores, contracts, and troubleshooting.
 - `AGENTS.md`: released Module 2 lock.
+
+## [Module-2+3 | Samya] — Full A↔B↔C↔D Integration (2026-12-04)
+### Changed
+- `app/engine_adapter.py`: Module 2 now receives the **same in-memory `World`**
+  as Module 3. The adapter builds one `networkx` graph at startup and passes it
+  to `engine.pivot.pivot_query(seed, graph=...)` and
+  `engine.clustering.cluster_campaigns(graph=...)`.
+- `app/engine_adapter.py`: live uploads now call
+  `engine.graph_builder.add_indicators(graph, records)` incrementally, so new
+  indicators are visible to pivot **and** campaigns with no rebuild. A failed
+  incremental update rebuilds from the world instead of serving a stale graph.
+- `app/engine_adapter.py`: `normalize_campaigns()` now understands Module 2's
+  `{"clusters": [...]}` output and maps `core_fingerprints`, `first_seen`,
+  `last_seen`, `confidence`, `why_grouped`, `scam_type` and `domain_count` into
+  the UI profile.
+- `app/engine_adapter.py`: added `load_part_b_score()` which reads only
+  `engine/output/score.json` (never the answer key).
+- `app/ui.py`: Campaigns tab shows coverage (`272 / 334`), the last Part B
+  B-cubed P/R/F1 and a note that the app never reads the answer key.
+- `main.py`: `--no-ui` self-test now exercises pivot **and** campaigns, prints
+  the Part B score, and builds a case file for the largest campaign as well as
+  a pivot.
+- `tests/test_world_and_eval.py`: added `engine/eval_bcubed.py` to
+  `ANSWER_KEY_ALLOWED` because Part B scoring legitimately reads the key.
+- `docs/INTEGRATION.md`: corrected the answer-key allowlist and the live-ingest
+  function name.
+- `AGENTS.md`: expanded ownership, coordination rules, contracts, verified
+  integration state and sync workflow.
+- `README.md`: rewritten as the full project guide (Parts A–D, results,
+  architecture, contracts, troubleshooting).
+### Verified
+- `./run.sh --no-ui`: pivot engine `Module 2 engine`, campaign engine
+  `Module 2 engine`, 22 campaigns / 272 indicators, case PDF+JSON, Kundli
+  `Likely impersonation 35`.
+- `tests/`: 28 tests OK. `tests/engine/`: 12 tests OK.
+- Part B B-cubed: P `0.9461`, R `0.8428`, F1 `0.8915`.
+- Official evaluator: overall `0.933`, decoy contamination `0.000`, all 4 traps
+  `PASS`.
+- Live-ingest check: new indicator added → graph 335 nodes → pivot reached 48
+  nodes → campaign membership updated to 273.

@@ -1,42 +1,319 @@
 # EnfoldAI — Scam Graph Track
 
-## Module 2: Graph, Pivot & Clustering Engine (`engine/`)
+**One scam link in. The whole operation, a case file and a business
+verification out — offline, explainable and fast.**
 
-Offline infrastructure-pivoting and campaign-clustering engine built in Python (`networkx` + `flask`).
+Built for the **EnfoldAI Hackathon · JIIT Noida, Scam Graph Track**. The world
+is synthetic (`.example` domains, documentation IPs, unowned phone/UPI IDs).
+There are no live internet lookups anywhere in the pipeline, and no person is
+ever named, located or profiled.
 
-### Run Commands
+---
+
+## What works
+
+| Part | Status | Where |
+|---|---|---|
+| **A — Pivot engine** | ✅ Seed (domain / UPI / phone / IP) → connected indicators with reason + confidence, weak-clue suppression | `engine/pivot.py`, `engine/graph_builder.py` |
+| **B — Campaign unmasking + self-score** | ✅ Groups indicators into campaigns and scores itself with B-cubed F1 against the answer key | `engine/clustering.py`, `engine/eval_bcubed.py` |
+| **C — One-click case file** | ✅ Plain-language summary, cited indicators, timeline, who-acts-on-what, takedown email drafts, PDF + JSON | `app/case_file.py` |
+| **D — Business Kundli** | ✅ Verified business report with Found / Not found / Not checked fields, 0–100 trust score, calibrated verdict | `app/kundli.py` |
+| **UI + one-command start** | ✅ Pivot explorer, campaigns, case file, Kundli, live upload | `app/ui.py`, `main.py`, `run.sh` |
+
+Parts **B** and **C** are the primary ownership of this module set; A and D are
+integrated around them so the demo is end to end.
+
+## Results on the committed world (334 indicators, 5 planted campaigns)
+
+| Check | Result |
+|---|---|
+| Campaigns recovered | **22 clusters**, 272 / 334 indicators grouped |
+| B-cubed (own scorer) | P `0.9461` · R `0.8428` · **F1 `0.8915`** |
+| Official evaluator overall score | **`0.933`** (naive baseline `0.694`) |
+| Pairwise precision / recall | `1.000` / `0.798` |
+| Decoy contamination | **`0.000`** across all decoy types |
+| Traps | **all 4 PASS** (shared kit not merged, shared hosting not absorbed, injected decoy excluded, injected scam page still clustered) |
+| Pivot latency | `0.012 s – 0.027 s` per seed |
+| Kundli on the fake “SEBI-registered” message | **`Likely impersonation`, 35 / 100** |
+
+---
+
+## Quick start (one command)
+
 ```bash
-# Cluster indicators -> engine/output/clusters.json
+git clone <this-repo>
+cd enfold-ai-Samya-Tanmay-Rudransh
+
+./run.sh                 # macOS / Linux
+python main.py           # any OS, including Windows
+```
+
+That command:
+
+1. creates `.venv/` and installs `requirements.txt` (skipped on later runs);
+2. validates `world/` and regenerates it with the default seed if broken;
+3. opens the Streamlit UI at <http://localhost:8501>.
+
+Other modes:
+
+```bash
+./run.sh --no-ui          # set up + self-test, no browser
+./run.sh --port 8600      # different port
+```
+
+Requires **Python 3.10+**. No internet is needed after the packages install.
+
+### Run each part directly
+
+```bash
+# Part A — pivot one seed from code
+python -c "from engine.pivot import pivot_query; print(pivot_query('echallan-online-ts.example'))"
+
+# Part B — cluster, self-score, official score
 python -m engine.clustering --out engine/output/clusters.json
-
-# Score with B-cubed (uses world/answer_key.json, falls back to engine/mock_answer_key.json)
 python -m engine.eval_bcubed --clusters engine/output/clusters.json --key world/answer_key.json
-
-# Score with Module 1 official evaluator
 python scripts/evaluate.py engine/output/clusters.json
 
-# Start REST API (GET /pivot?seed=..., GET /clusters, POST /ingest)
-python -m engine.api
+# Part B over HTTP
+python -m engine.api      # GET /pivot?seed=…  GET /clusters  POST /ingest
 
-# Or run all three via Makefile
-make engine
+# Part C — build and export a case file
+python -c "from app.world import World; from app.engine_adapter import Engine; \
+from app.case_file import case_from_pivot, export_json, export_pdf; \
+w=World.load(); e=Engine(w); c=case_from_pivot(e.pivot('echallan-online-ts.example'), w); \
+print(export_json(c)); print(export_pdf(c))"
+
+# Part D — Business Kundli
+python -c "from app.kundli import check; print(check('Kaveri Capital Advisory - SEBI Reg INA000000101. Guaranteed returns. Pay kaveri.advisory.payout3@okexample'))"
 ```
 
 ### Tests
+
 ```bash
-python -m unittest discover -s tests/engine -v
 python -m unittest discover -s tests -v
+python -m unittest discover -s tests/engine -v
 ```
 
-### Scores on `world/indicators.json` (334 indicators)
-- **B-cubed (`engine/eval_bcubed.py`)**: Precision `0.9461`, Recall `0.8428`, F1 `0.8915`
-- **Official Evaluator (`scripts/evaluate.py`)**: Overall Score `0.933` (naive baseline: `0.694`), Pairwise `P=1.000`, Decoy Contamination `0.000`, All 4 Traps `PASS`
-- **Pivot Latency**: `0.012s–0.027s` per seed
+Expected: **28 OK** (integration/world) and **12 OK** (engine).
 
-### Contracts
-- `pivot_query(seed_value: str) -> dict`: `{"seed", "nodes", "edges", "reasoning_steps"}`
-- `engine/output/clusters.json`: `{"schema_version", "producer", "clusters": [{"cluster_id", "campaign_id", "scam_type", "label", "indicator_ids", "core_fingerprints", "first_seen", "last_seen", "indicator_count", "confidence", "why_grouped"}], "links", "flagged_prompt_injection"}`
+---
 
-### Troubleshooting
-- **`ModuleNotFoundError: No module named 'engine.loader'`**: Run `unittest` from the repository root (`enfold-ai-Samya-Tanmay-Rudransh/`).
-- **Missing `networkx` or `flask`**: Run `pip install networkx flask`.
+## What the UI shows
+
+| Tab | What it does |
+|---|---|
+| 🔎 **Pivot explorer** | Seed in; interactive graph (★ = seed, dashed = weak link), step-by-step reasoning, every link with reason, confidence and evidence refs. |
+| 🧩 **Campaigns** | Every recovered campaign with scam type, active window, size, core shared fingerprints and the last Part B B-cubed score. |
+| 📁 **Case file** | Summary, who should act on what, indicators with evidence, timeline chart, draft takedown emails, **PDF and JSON download**. |
+| 🪪 **Business Kundli** | Business name or pasted message → Found / Not found / Not checked per field, 0–100 trust score, verdict and citations. |
+| ➕ **Add indicators** | Paste or upload JSON in the `indicators.json` schema. The indicator joins the **pivot graph and the campaign clusterer immediately**, with no rebuild. |
+
+---
+
+## Architecture
+
+```
+                        world/
+        indicators.json · businesses.json · answer_key.json
+                 │                    │
+        ┌────────▼────────┐   ┌───────▼─────────┐
+        │  Module 2       │   │  Module 3       │
+        │  A pivot        │   │  C case file    │
+        │  B clustering   │◄──┤  D Kundli       │
+        │  eval_bcubed    │   │  Streamlit UI   │
+        └────────┬────────┘   └───────┬─────────┘
+                 │  same in-memory    │
+                 │  graph (adapter)   │
+                 └────────► app/engine_adapter.py ◄────────┘
+                                      │
+                            exports/*.pdf · *.json
+
+engine/eval_bcubed.py ──reads──► world/answer_key.json   (scoring only)
+app/*                  ──never──► answer_key.json
+```
+
+### Directory tree
+
+```
+.
+├── app/                    # Module 3 — Parts C & D + UI
+│   ├── world.py            #   read-only world loader, defang, injection detector
+│   ├── engine_adapter.py   #   the ONLY Module 2 ↔ Module 3 seam (shared graph)
+│   ├── mock_stubs.py       #   contract-compatible fallback if engine/ is missing
+│   ├── case_file.py        #   Part C: case object, PDF, JSON, takedown emails
+│   ├── kundli.py           #   Part D: Business Kundli
+│   └── ui.py               #   Streamlit UI
+├── engine/                 # Module 2 — Parts A & B
+│   ├── graph_builder.py    #   weighted graph, inverted index, incremental ingest
+│   ├── pivot.py            #   best-first pivot with weak-edge corroboration
+│   ├── clustering.py       #   campaign clustering
+│   ├── eval_bcubed.py      #   B-cubed scorer (only runtime file that reads the key)
+│   ├── api.py              #   Flask REST API
+│   └── output/             #   clusters.json, score.json, eval report (committed)
+├── world/                  # Module 1 — synthetic world
+│   ├── indicators.json     #   334 indicators
+│   ├── businesses.json     #   10+ fictional businesses
+│   ├── answer_key.json     #   ground truth, scoring only
+│   └── samples/
+├── scripts/                # Module 1 — generator, evaluator, benchmark, pipeline
+├── tests/                  # integration + engine tests
+├── docs/                   # integration contract, benchmark, demo scenarios
+├── samples/module3/        # committed example case files and Kundli reports
+├── exports/                # generated case files (git-ignored)
+├── main.py                 # cross-platform one-command entrypoint
+├── run.sh                  # one-command entrypoint
+├── Makefile                # make engine / make test
+└── requirements.txt
+```
+
+### Module ownership
+
+| Module | Folders | Owner |
+|---|---|---|
+| 1 — World & evaluation | `world/`, `scripts/` | Rudransh |
+| 2 — Parts A & B | `engine/`, `tests/engine/` | Samya |
+| 3 — Parts C & D | `app/`, `main.py`, `run.sh`, `exports/` | Samya |
+
+See [`AGENTS.md`](AGENTS.md) for coordination rules and [`docs/INTEGRATION.md`](docs/INTEGRATION.md)
+for the frozen interface contract.
+
+---
+
+## Integration contracts
+
+### World → everyone
+
+`world/indicators.json`:
+
+```json
+{"id":"ind_001","type":"domain|ip|upi|phone|cert_hash|tracker_id|kit_hash",
+ "value":"a-scam.example","first_seen":"…Z","last_seen":"…Z",
+ "attributes":{"ip":"192.0.2.14","hosting_provider":"ExampleCloud-IN",
+ "cert_hash":"sha256:…","tracker_id":"UA-10001-1","kit_hash":"kit_echallan_v1",
+ "upi_id":"x@okexample","phone":"+91-90000-00101","page_text":"…"}}
+```
+
+`world/businesses.json`:
+
+```json
+{"business_id":"biz_001","claimed_name":"…","registry_status":"Active|Closed|Not Found",
+ "cin":"…","gstin":"…","sebi_reg":"…","official_domains":["…example"],
+ "official_upi":["…@okexample"],
+ "category":"impersonated_firm|same_name_pair|closed_company|fake_company"}
+```
+
+### Part A — pivot
+
+```python
+pivot_query(seed_value: str, graph=None) -> {
+  "seed", "nodes", "edges": [
+    {"source","target","relation","confidence","reason","evidence_refs"}
+  ], "reasoning_steps"
+}
+```
+
+Weak clues (`ip`, standalone `kit_hash`) carry weight ≤ `0.25` and are followed
+only when corroborated by a strong fingerprint (`cert_hash`, `tracker_id`,
+`upi_id`, `phone`).
+
+### Part B — clustering + score
+
+```python
+cluster_campaigns(indicators=None, graph=None, world=None) -> {
+  "schema_version", "producer",
+  "clusters": [{
+    "cluster_id","campaign_id","scam_type","label","indicator_ids",
+    "core_fingerprints","first_seen","last_seen","indicator_count",
+    "confidence","why_grouped"
+  }],
+  "links", "flagged_prompt_injection"
+}
+```
+
+B-cubed score is written to `engine/output/score.json`. The **only** runtime
+file allowed to read `world/answer_key.json` is `engine/eval_bcubed.py`
+(plus `scripts/` and `tests/`).
+
+### Part C / D — case file + Kundli
+
+```python
+case_from_pivot(pivot, world, min_conf=0.5) -> dict
+case_from_campaign(campaign, world) -> dict
+export_json(case) -> Path
+export_pdf(case)  -> Path
+check(text, world) -> dict
+```
+
+### Module 2 ↔ Module 3 seam
+
+`app/engine_adapter.py` builds **one** graph from the shared in-memory `World`
+and passes it to both `pivot_query(seed, graph=…)` and
+`cluster_campaigns(graph=…)`. Live uploads call
+`engine.graph_builder.add_indicators(graph, records)`, so new indicators are
+visible to pivots and campaigns immediately. If `engine/` is missing, the
+adapter falls back to `app/mock_stubs.py` and the sidebar says so.
+
+---
+
+## Responsible-use rules (enforced)
+
+| Rule | How it is enforced |
+|---|---|
+| No live lookups | Only `world/*.json` is read; no network libraries in `app/` or `engine/`. |
+| Never invent identifiers | Every CIN/GSTIN/SEBI number/domain/UPI ID is cited from `world/` or labelled as a claim from the input. |
+| Calibrated language | Only `Corroborated`, `Likely scam infrastructure`, `Likely impersonation`, `Unverified`. Never “fraud”. |
+| No people | Only infrastructure and registered businesses are reported. |
+| Page text is data | `find_injections()` flags instruction-like text; it is shown as a warning and never changes a field, score or link. |
+| Answer key isolation | Guard test fails if any runtime file (other than the allowlist) mentions the answer key. |
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `ModuleNotFoundError: No module named 'engine'` | Run commands from the repo root, or use `./run.sh`. |
+| `Missing networkx / flask / streamlit / reportlab` | `./run.sh` installs `requirements.txt`; or `.venv/bin/pip install -r requirements.txt`. |
+| Sidebar says `mock (Module 2 not found)` | `engine/` is not importable; confirm you are in the repo root and the files exist. |
+| Campaigns look wrong after editing `world/` | Regenerate Part B outputs: `python -m engine.clustering --out engine/output/clusters.json` then `python -m engine.eval_bcubed …`. |
+| World validation fails | `python scripts/generate_world.py` regenerates the default world. |
+| Tests fail on the answer-key guard | Only `engine/eval_bcubed.py`, `scripts/evaluate.py`, `scripts/generate_world.py` and `tests/` may read `world/answer_key.json`. |
+
+---
+
+## Managing project files
+
+- **`AGENTS.md`** — status lock, ownership, coordination rules, contracts.
+- **`CHANGELOG.md`** — append-only history of changes, tagged by module/author.
+- **`EXPLAINER_LOG.md`** — plain-English “what changed and why”, mapped to the changelog.
+- **`docs/INTEGRATION.md`** — frozen cross-module contract.
+- **`README.md`** — this guide.
+
+Sync workflow for teammates and agents:
+
+```bash
+git fetch --all --prune
+git pull --rebase origin main
+./run.sh --no-ui
+python -m unittest discover -s tests -v
+python -m unittest discover -s tests/engine -v
+```
+
+If you change the world, regenerate `engine/output/clusters.json` and
+`engine/output/score.json` so the UI’s Part B number stays honest, then append
+to `CHANGELOG.md` and `EXPLAINER_LOG.md`.
+
+---
+
+## Demo in three minutes
+
+1. Open **Pivot explorer** → `echallan-online-ts.example`. Show the graph,
+   reasoning trace and per-link confidences (all under a second).
+2. Open **Campaigns** → point out 22 groups, the e-challan/KYC/courier/loan/task
+   campaigns, and the B-cubed F1 `0.8915`.
+3. Build a **case file** from the e-challan campaign → download PDF, show the
+   summary, actions and takedown emails.
+4. Open **Business Kundli** → fake “SEBI-registered” Kaveri message →
+   `Likely impersonation`, 35/100, every field cited.
+5. Open **Add indicators** → paste the sample indicator → pivot on it and show
+   it joins the operation and the campaign with no restart.

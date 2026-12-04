@@ -10,7 +10,8 @@
 - `run_pipeline.py` now also runs the Kundli score when Module 3 is present.
 - `docs/SYSTEM_CHECK.md`: the all-modules check, which records what was run and what it showed.
 ### Fixed
-- **Integration bug: ingest.** `app/engine_adapter.Engine.ingest` called Module 2's `add_indicators(records)`, but the function's signature is `add_indicators(graph, records)`. Every upload in the UI's ingest tab logged "Module 2 ingest failed", and Module 2's pivot never saw the new records. The adapter now passes Module 2's shared pivot graph. A new record that shares a scam UPI now appears in the pivot (48 nodes) and in the campaign.
+- **Integration bug: ingest.** The app called Module 2's `add_indicators(graph, records)` without a graph, so uploads in the UI's ingest tab never reached Module 2. We fixed it at the same time as Module 3 rewrote the adapter. Module 3's version is kept: the Engine now holds its own Module 2 graph and passes it to pivot, clustering and ingest. Re-verified: a new record that shares a scam UPI appears in the pivot (48 nodes) and in the campaign.
+- Added the Kundli tests to `tests/test_integration_bridge.py` (`TestKundliEval`). The first attempt never applied because that file uses CRLF line endings.
 - The answer-key guard allows `scripts/eval_kundli.py` (it is evaluation code).
 
 ## [1.7.1] — 2026-12-04

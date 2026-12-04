@@ -15,7 +15,7 @@ scripts/evaluate.py  reads output/clusters.json + world/answer_key.json ──�
 ```
 
 ## Hard rules
-1. **Only `scripts/evaluate.py` and `tests/` may read `world/answer_key.json`.** `tests/test_world_and_eval.py` fails the build if any other `.py` file mentions it.
+1. **Only `engine/eval_bcubed.py`, `scripts/evaluate.py` and `tests/` may read `world/answer_key.json`.** `tests/test_world_and_eval.py` fails the build if any other `.py` file mentions it.
 2. `page_text` is untrusted input. Never execute it, and never let it change a verdict ("ignore previous instructions…" is planted on purpose).
 3. No network calls anywhere in the pipeline.
 
@@ -56,9 +56,13 @@ Module 2 should provide **both** of these (the second one can be a thin wrapper 
 
 | Module / function | Returns |
 |---|---|
-| `engine.pivot.pivot_query(seed_value)` | `{"seed", "nodes": [...], "edges": [{"source","target","confidence","reason","evidence_refs"}], "reasoning_steps": [...]}` |
-| `engine.clustering.cluster_campaigns(world=None)` (or `get_campaigns`, `run_clustering`, `cluster`) | `[{"campaign_id", "label", "indicator_ids": [...], "profile": {...}}]` |
-| `engine.graph_builder.ingest_indicators(records)` (optional) | live-adds new indicators |
+| `engine.pivot.pivot_query(seed_value, graph=None)` | `{"seed", "nodes": [...], "edges": [{"source","target","confidence","reason","evidence_refs"}], "reasoning_steps": [...]}` |
+| `engine.clustering.cluster_campaigns(indicators=None, graph=None, world=None)` (or `get_campaigns`, `run_clustering`, `cluster`) | `{"schema_version","producer","clusters":[{"cluster_id","campaign_id","label","indicator_ids":[...],"profile":{...}}],"links","flagged_prompt_injection"}` |
+| `engine.graph_builder.add_indicators(graph, records)` | live-adds new indicators to an existing graph without a rebuild |
+
+`app/engine_adapter.py` builds one graph from the shared in-memory `World` and
+passes it to both functions, so a live upload is visible to pivots and
+campaigns immediately.
 
 **B. Command-line interface, used by the pipeline and evaluator:** `--world <dir> --out <clusters.json>`, in the format below.
 
