@@ -157,6 +157,57 @@ Other modes:
 python3 main.py           # same entrypoint, any OS
 ```
 
+### macOS first-time setup
+
+macOS ships an old `python3` (often 3.9). If `python3 --version` is below
+3.10, install a current Python once:
+
+```bash
+xcode-select --install        # only if git is missing
+brew install python@3.12      # installs python3.12
+```
+
+Then use that interpreter for the first run:
+
+```bash
+PYTHON=$(brew --prefix python@3.12)/bin/python3.12 ./run.sh
+```
+
+After the first run, `.venv/` exists and plain `./run.sh` uses it
+automatically — even if the system `python3` is old.
+
+Useful macOS commands:
+
+```bash
+chmod +x run.sh                         # once, if permission denied
+./.venv/bin/pip install watchdog        # faster Streamlit reloads
+lsof -ti :8501 | xargs kill             # free a stuck port
+open http://localhost:8501              # open the app
+```
+
+If Homebrew is missing, install it from <https://brew.sh>, or install Python
+3.12 from <https://www.python.org/downloads/> and run:
+
+```bash
+PYTHON=/usr/local/bin/python3.12 ./run.sh
+```
+
+### Shortcuts (macOS / Linux)
+
+```bash
+make run        # same as ./run.sh
+make no-ui      # set up + self-test, no browser
+make doctor     # check Python, packages, world files and the engine seam
+make app-test   # whole-workflow tests (10 tests)
+make test       # all tests
+make score      # regenerate clusters, B-cubed and the official score
+```
+
+On Windows use the `python main.py ...` commands above; `make` is optional.
+
+If something looks wrong, `make doctor` (or
+`.venv/bin/python scripts/doctor.py`) prints the exact fix for your OS.
+
 ### Run each part directly
 
 ```bash
@@ -443,6 +494,7 @@ adapter falls back to `app/mock_stubs.py` and the sidebar says so.
 
 | Symptom | Fix |
 |---|---|
+| Not sure what is missing | `make doctor` or `.venv/bin/python scripts/doctor.py` — checks Python, packages, world files and the Module 2/3 seam. |
 | `ModuleNotFoundError: No module named 'engine'` | Run commands from the repo root, or use `./run.sh`. |
 | `Missing networkx / streamlit / reportlab` | `./run.sh` installs `requirements.txt`; or `.venv/bin/pip install -r requirements.txt`. |
 | `No module named 'flask'` (only `engine/api.py`) | Flask is optional and not in `requirements.txt`: `.venv/bin/pip install flask`. The UI does not need it. |
