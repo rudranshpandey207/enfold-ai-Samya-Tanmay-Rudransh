@@ -76,3 +76,23 @@
 - **Proof:** `tests/` 31 OK, `tests/engine/` 12 OK, `./run.sh --no-ui` OK,
   `scripts/eval_kundli.py` 49/49, working tree clean and `main` equal to the
   rewritten `origin/main`.
+
+## [Tests | Samya] — One test that proves the whole workflow
+- **What changed:** Added `tests/test_workflow.py` with ten tests that run the
+  product in the same order an analyst uses it: load the world, pivot from a
+  scam seed, confirm weak clues do not drag in decoys, recover campaigns,
+  score them with both B-cubed and the official evaluator, build PDF + JSON
+  case files from a pivot and a campaign, run the Business Kundli (including
+  the hidden-instruction case), upload a new indicator live and confirm it
+  joins the pivot and a campaign, then render the Streamlit UI.
+- **Why:** The existing tests checked pieces. Nothing proved that the pieces
+  still fit together after a merge, a world regeneration or a history rewrite.
+  This test fails loudly if any seam breaks — for example, if the adapter
+  stops sharing the Module 2 graph, if a case file loses its actions, or if the
+  UI stops finding campaigns.
+- **How it affects other modules:** It only reads existing public functions;
+  no production code or contracts changed. Optional dependencies are skipped
+  when absent, so the dependency-free CI job still passes.
+- **Proof:** `tests/` 41 OK (10/10 workflow), `tests/engine/` 12 OK; with
+  system Python 3.9 and no third-party packages the same file gives 3 OK and
+  7 skips, no failures.

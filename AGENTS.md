@@ -3,8 +3,8 @@
 ## Status Block
 - **Active Agent**: None (idle)
 - **Locked Files**: None
-- **Current Subtask**: Docs synced after the history rewrite — Parts A–D verified (31 + 12 tests, Kundli 49/49)
-- **Last Updated**: 2026-12-04T14:27:14+05:30
+- **Current Subtask**: Whole-workflow test added — Parts A–D verified (41 + 12 tests, Kundli 49/49)
+- **Last Updated**: 2026-12-04T14:36:00+05:30
 
 > Both agents read this block before acting and update it after finishing. If
 > `Active Agent` is not `None` and you are about to edit a **Locked File**, stop
@@ -131,8 +131,9 @@ Self-score: `python -m engine.eval_bcubed --clusters engine/output/clusters.json
 | Official evaluator (`scripts/evaluate.py`) | Overall `0.933` (naive baseline `0.694`) · decoy contamination `0.000` · all 4 traps `PASS` |
 | Pivot latency | `0.012 s – 0.027 s` per seed |
 | Kundli probe set (`scripts/eval_kundli.py`) | 49 / 49 correct, 0 false trust, 0 false accusation |
+| Whole-workflow test (`tests/test_workflow.py`) | 10 / 10 OK (world → pivot → campaigns → score → case file → Kundli → ingest → UI) |
 | Live upload → pivot → campaign | verified (added indicator reached 48 nodes; campaign membership updated) |
-| Unit tests | `tests/` 31 OK; `tests/engine/` 12 OK |
+| Unit tests | `tests/` 41 OK; `tests/engine/` 12 OK |
 | One-command self-test | `./run.sh --no-ui` OK |
 | Full system check | `docs/SYSTEM_CHECK.md` — all 13 checks OK |
 

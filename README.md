@@ -37,6 +37,7 @@ whole flow works end to end.
 | Pivot latency | `0.012 s – 0.027 s` per seed |
 | Kundli on the fake “SEBI-registered” message | **`Likely impersonation`, 35 / 100** |
 | Kundli probe set (49 probes) | **49 / 49 correct**, 0 false trust, 0 false accusation |
+| Whole-workflow test (`tests/test_workflow.py`) | **10 / 10 OK** — world → pivot → campaigns → score → case file → Kundli → ingest → UI |
 | Full system check | [`docs/SYSTEM_CHECK.md`](docs/SYSTEM_CHECK.md) — world, both scorers, adapter, ingest, case files, Kundli, UI and API all OK |
 
 ---
@@ -103,8 +104,16 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests/engine -v
 ```
 
-Expected: **31 OK** (integration/world, including the all-modules bridge) and
-**12 OK** (engine).
+Expected: **41 OK** (integration/world, including the all-modules bridge and
+the whole-workflow test) and **12 OK** (engine).
+
+`tests/test_workflow.py` is the single end-to-end test: it loads the world,
+pivots from a seed, checks weak-clue suppression, recovers campaigns, scores
+them with both B-cubed and the official evaluator, builds PDF + JSON case
+files, runs Business Kundli (including the injection case), ingests a new
+indicator live, and renders the Streamlit UI. Parts that need optional
+packages (`networkx`, `reportlab`, `streamlit`) are skipped when those packages
+are absent, so the test also passes on the dependency-free CI job.
 
 ---
 
@@ -166,7 +175,7 @@ app/*                  ──never──► answer_key.json
 │   ├── answer_key.json     #   ground truth, scoring only
 │   └── samples/
 ├── scripts/                # Module 1 — generator, evaluator, benchmark, pipeline, Kundli probes
-├── tests/                  # integration + engine tests (31 + 12)
+├── tests/                  # integration + engine tests (41 + 12), incl. test_workflow.py
 ├── docs/                   # integration contract, system check, benchmark, demo scenarios
 ├── samples/module3/        # committed example case files and Kundli reports
 ├── exports/                # generated case files (git-ignored)

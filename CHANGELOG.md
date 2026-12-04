@@ -98,3 +98,20 @@
 - `tests/` 31 OK; `tests/engine/` 12 OK.
 - `./run.sh --no-ui` OK; `scripts/eval_kundli.py` 49/49.
 - Working tree clean and `main` aligned with the rewritten `origin/main`.
+
+## [Tests | Samya] — Whole-workflow end-to-end test (2026-12-04)
+### Added
+- `tests/test_workflow.py`: one test class that walks the entire product —
+  world load → Part A pivot (with reasons, confidence, evidence and a <10 s
+  bound) → weak-clue suppression on decoy seeds → Part B campaign recovery →
+  B-cubed + official evaluator scores → Part C case file (JSON + PDF) from
+  both a pivot and a campaign → Part D Business Kundli (impersonation and
+  prompt-injection cases) → live ingest back into the shared graph → Streamlit
+  UI render.
+- The test skips only the parts whose optional packages are missing
+  (`networkx`, `reportlab`, `streamlit`/`pyvis`/`pandas`), so it runs on the
+  dependency-free CI job and fully in the project venv.
+### Verified
+- `tests/` 41 OK (10/10 in `test_workflow.py`); `tests/engine/` 12 OK.
+- Same test with system Python 3.9 and no third-party packages: 3 OK,
+  7 skipped, no failures.
