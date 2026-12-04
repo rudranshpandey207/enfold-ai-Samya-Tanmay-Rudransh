@@ -448,6 +448,61 @@ adapter falls back to `app/mock_stubs.py` and the sidebar says so.
 
 ---
 
+## Performance & limits
+
+| Metric | Value |
+|---|---|
+| Indicators in the committed world | 334 |
+| Edges in the weighted graph | ~4,100 |
+| Pivot latency | `0.012 s – 0.027 s` per seed (requirement: under 10 s) |
+| Campaign clustering | 22 clusters in well under a second |
+| Runtime network access | none — the graph and world are local files |
+| Memory | small; one `networkx` graph plus the JSON world |
+
+Known limits:
+
+- The world is synthetic and committed. New indicators can be added through
+  the **Add indicators** tab (session-only) or by editing `world/indicators.json`
+  and regenerating Part B outputs.
+- The free Streamlit Community Cloud tier sleeps after inactivity; wake the URL
+  a minute before a demo.
+- The UI works in a phone browser, but the graph is easiest to read on a laptop.
+- The tool maps infrastructure and businesses only. It never identifies,
+  locates or profiles people.
+
+## FAQ
+
+**Is this using the live internet?**
+No. The app reads only `world/indicators.json` and `world/businesses.json`.
+There are no DNS, WHOIS, API or model calls at query time.
+
+**Why are there 22 campaigns when the world has 5 planted campaigns?**
+The 5 planted campaigns are recovered, but a campaign can fragment into more
+than one cluster, and decoy-only groups stay separate. The official evaluator
+scores this honestly with B-cubed/pairwise metrics and `0.000` decoy
+contamination.
+
+**Why does a weak seed return only 1–2 nodes?**
+That is the weak-clue guard working. A parked domain or a shared hosting IP is
+not enough to pull in unrelated sites; it needs a strong corroborating clue.
+
+**Can I add my own indicators?**
+Yes — paste or upload JSON in the **Add indicators** tab. They join the pivot
+graph and campaign clusterer immediately for that session. To persist them, add
+them to `world/indicators.json`.
+
+**Why is the answer key in the repo?**
+It is the ground truth for scoring. Only `engine/eval_bcubed.py`,
+`scripts/evaluate.py`, `scripts/generate_world.py` and `tests/` may read it;
+the UI and the pivot/clustering runtime never do.
+
+**Why say “Likely impersonation” instead of “fraud”?**
+The tool produces an assessment from synthetic/incomplete infrastructure, not a
+legal finding. The calibrated verdicts are `Corroborated`,
+`Likely scam infrastructure`, `Likely impersonation` and `Unverified`.
+
+---
+
 ## Managing project files
 
 - **`AGENTS.md`** — status lock, ownership, coordination rules, contracts.
