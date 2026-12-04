@@ -15,3 +15,4 @@ python -m unittest discover -s tests -v
 - **Phase 2**: Weighted graph builder (`engine/graph_builder.py`) with inverted index, noisy-OR edge merging, hub capping (>25 nodes), and incremental `add_indicators()`.
 - **Phase 3**: Best-first pivot engine (`engine/pivot.py`) with weak-edge corroboration, hop/confidence cutoffs, and plain-English reasoning steps.
 - **Phase 4**: Campaign clustering (`engine/clustering.py`) with `python -m engine.clustering --out engine/output/clusters.json`.
+- **Phase 5**: B-cubed scorer (`engine/eval_bcubed.py`) — initial score on `world/indicators.json`: P=`0.9461`, R=`0.8428`, F1=`0.8915`.
