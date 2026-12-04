@@ -1,0 +1,3050 @@
+{
+  "case_id": "CF-20261204-064755",
+  "title": "Pivot from echallan-online-ts[.]example",
+  "generated_at": "2026-12-04T06:47:55+00:00",
+  "scope": {
+    "kind": "pivot",
+    "seed": "echallan-online-ts.example",
+    "seed_id": "ind_002",
+    "engine": "mock",
+    "min_confidence": 0.5
+  },
+  "likely_scam_type": "Fake traffic e-challan",
+  "summary": "This looks like a 'Fake traffic e-challan' operation. Starting from one indicator, we linked 47 pieces of infrastructure: 30 domains, 5 UPI IDs, 5 phone numbers. It was active from 02 Nov 2026 to 03 Dec 2026. The sites are tied together by shared fingerprints, for example the same TLS certificate 'sha256:458a907a292fa51cf...' on 10 domains. One operator group running many domains would leave exactly this pattern. 47 of 47 indicators are corroborated by strong shared evidence. Payments should be frozen and domains suspended; see the actions section.",
+  "counts": {
+    "phone": 5,
+    "domain": 30,
+    "cert_hash": 4,
+    "tracker_id": 3,
+    "upi": 5
+  },
+  "active_window": {
+    "first_seen": "2026-11-02T07:19:39Z",
+    "last_seen": "2026-12-03T08:28:50Z"
+  },
+  "shared_fingerprints": [
+    {
+      "type": "cert_hash",
+      "value": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+      "domains": 10,
+      "indicator_id": "ind_030",
+      "note": "strong"
+    },
+    {
+      "type": "cert_hash",
+      "value": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+      "domains": 9,
+      "indicator_id": "ind_068",
+      "note": "strong"
+    },
+    {
+      "type": "cert_hash",
+      "value": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+      "domains": 7,
+      "indicator_id": "ind_306",
+      "note": "strong"
+    },
+    {
+      "type": "cert_hash",
+      "value": "sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+      "domains": 4,
+      "indicator_id": "ind_297",
+      "note": "strong"
+    },
+    {
+      "type": "tracker_id",
+      "value": "UA-10001-2",
+      "domains": 11,
+      "indicator_id": "ind_276",
+      "note": "strong"
+    },
+    {
+      "type": "tracker_id",
+      "value": "UA-10001-1",
+      "domains": 7,
+      "indicator_id": "ind_092",
+      "note": "strong"
+    },
+    {
+      "type": "tracker_id",
+      "value": "UA-10001-3",
+      "domains": 6,
+      "indicator_id": "ind_280",
+      "note": "strong"
+    },
+    {
+      "type": "upi_id",
+      "value": "challan.clear1@okexample",
+      "domains": 8,
+      "indicator_id": "ind_252",
+      "note": "strong"
+    }
+  ],
+  "brands_misused": [],
+  "indicators": [
+    {
+      "id": "ind_002",
+      "type": "domain",
+      "value": "echallan-online-ts.example",
+      "value_defanged": "echallan-online-ts[.]example",
+      "confidence": 1.0,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-13T08:59:08Z",
+      "last_seen": "2026-11-19T03:42:23Z",
+      "evidence": [
+        {
+          "reason": "echallan-online-ts.example uses TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_002",
+            "ind_306"
+          ]
+        },
+        {
+          "reason": "echallan-online-ts.example uses UPI ID challan.clear5@okexample",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_002",
+            "ind_019"
+          ]
+        },
+        {
+          "reason": "echallan-online-ts.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_002",
+            "ind_276"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_306",
+      "type": "cert_hash",
+      "value": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+      "value_defanged": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-08T03:38:26Z",
+      "last_seen": "2026-11-28T09:47:45Z",
+      "evidence": [
+        {
+          "reason": "echallan-online-ts.example uses TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_002",
+            "ind_306"
+          ]
+        },
+        {
+          "reason": "online-vahan-fine-ka.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_120"
+          ]
+        },
+        {
+          "reason": "settle-e-challan-dl.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_123"
+          ]
+        },
+        {
+          "reason": "challan-rj-portal.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_162"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_019",
+      "type": "upi",
+      "value": "challan.clear5@okexample",
+      "value_defanged": "challan.clear5@okexample",
+      "confidence": 0.87,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-11T06:05:29Z",
+      "last_seen": "2026-11-25T02:55:38Z",
+      "evidence": [
+        {
+          "reason": "echallan-online-ts.example uses UPI ID challan.clear5@okexample",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_002",
+            "ind_019"
+          ]
+        },
+        {
+          "reason": "challan-due-tn.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_121"
+          ]
+        },
+        {
+          "reason": "challan-rj-portal.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_162"
+          ]
+        },
+        {
+          "reason": "portal-rto-fine-hr.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_188"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_162",
+      "type": "domain",
+      "value": "challan-rj-portal.example",
+      "value_defanged": "challan-rj-portal[.]example",
+      "confidence": 0.86,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-17T10:33:43Z",
+      "last_seen": "2026-11-20T11:03:01Z",
+      "evidence": [
+        {
+          "reason": "challan-rj-portal.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_162"
+          ]
+        },
+        {
+          "reason": "challan-rj-portal.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_162"
+          ]
+        },
+        {
+          "reason": "challan-rj-portal.example uses phone number +91-90000-00102",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_162",
+            "ind_251"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_218",
+      "type": "domain",
+      "value": "echallan-tn-due.example",
+      "value_defanged": "echallan-tn-due[.]example",
+      "confidence": 0.86,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-10T07:49:24Z",
+      "last_seen": "2026-11-18T16:13:59Z",
+      "evidence": [
+        {
+          "reason": "echallan-tn-due.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_218"
+          ]
+        },
+        {
+          "reason": "echallan-tn-due.example uses UPI ID challan.clear2@upiexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_218",
+            "ind_197"
+          ]
+        },
+        {
+          "reason": "echallan-tn-due.example uses phone number +91-90000-00101",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_218",
+            "ind_271"
+          ]
+        },
+        {
+          "reason": "echallan-tn-due.example uses analytics tracker UA-10001-1",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_218",
+            "ind_092"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_229",
+      "type": "domain",
+      "value": "echallan-ts-due.example",
+      "value_defanged": "echallan-ts-due[.]example",
+      "confidence": 0.86,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-12T16:30:40Z",
+      "last_seen": "2026-11-28T09:47:45Z",
+      "evidence": [
+        {
+          "reason": "echallan-ts-due.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_229"
+          ]
+        },
+        {
+          "reason": "echallan-ts-due.example uses phone number +91-90000-00102",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_229",
+            "ind_251"
+          ]
+        },
+        {
+          "reason": "echallan-ts-due.example uses analytics tracker UA-10001-3",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_229",
+            "ind_280"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_120",
+      "type": "domain",
+      "value": "online-vahan-fine-ka.example",
+      "value_defanged": "online-vahan-fine-ka[.]example",
+      "confidence": 0.86,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-10T11:10:49Z",
+      "last_seen": "2026-11-21T19:32:15Z",
+      "evidence": [
+        {
+          "reason": "online-vahan-fine-ka.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_120"
+          ]
+        },
+        {
+          "reason": "online-vahan-fine-ka.example uses UPI ID challan.clear1@okexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_120",
+            "ind_252"
+          ]
+        },
+        {
+          "reason": "online-vahan-fine-ka.example uses phone number +91-90000-00103",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_120",
+            "ind_146"
+          ]
+        },
+        {
+          "reason": "online-vahan-fine-ka.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_120",
+            "ind_276"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_123",
+      "type": "domain",
+      "value": "settle-e-challan-dl.example",
+      "value_defanged": "settle-e-challan-dl[.]example",
+      "confidence": 0.86,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-21T00:44:55Z",
+      "last_seen": "2026-11-21T02:02:19Z",
+      "evidence": [
+        {
+          "reason": "settle-e-challan-dl.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_123"
+          ]
+        },
+        {
+          "reason": "settle-e-challan-dl.example uses UPI ID challan.clear4@upiexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_123",
+            "ind_114"
+          ]
+        },
+        {
+          "reason": "settle-e-challan-dl.example uses analytics tracker UA-10001-1",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_123",
+            "ind_092"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_195",
+      "type": "domain",
+      "value": "traffic-fine-portal-tn.example",
+      "value_defanged": "traffic-fine-portal-tn[.]example",
+      "confidence": 0.86,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-08T03:38:26Z",
+      "last_seen": "2026-11-10T04:45:28Z",
+      "evidence": [
+        {
+          "reason": "traffic-fine-portal-tn.example uses the same TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.86,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_306",
+            "ind_195"
+          ]
+        },
+        {
+          "reason": "traffic-fine-portal-tn.example uses UPI ID challan.clear4@upiexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_195",
+            "ind_114"
+          ]
+        },
+        {
+          "reason": "traffic-fine-portal-tn.example uses phone number +91-90000-00105",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_195",
+            "ind_031"
+          ]
+        },
+        {
+          "reason": "traffic-fine-portal-tn.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_195",
+            "ind_276"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_121",
+      "type": "domain",
+      "value": "challan-due-tn.example",
+      "value_defanged": "challan-due-tn[.]example",
+      "confidence": 0.85,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-20T07:29:26Z",
+      "last_seen": "2026-11-21T09:06:14Z",
+      "evidence": [
+        {
+          "reason": "challan-due-tn.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_121"
+          ]
+        },
+        {
+          "reason": "challan-due-tn.example uses TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.82,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_121",
+            "ind_068"
+          ]
+        },
+        {
+          "reason": "challan-due-tn.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_121",
+            "ind_276"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_188",
+      "type": "domain",
+      "value": "portal-rto-fine-hr.example",
+      "value_defanged": "portal-rto-fine-hr[.]example",
+      "confidence": 0.85,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-20T15:11:32Z",
+      "last_seen": "2026-11-22T16:35:01Z",
+      "evidence": [
+        {
+          "reason": "portal-rto-fine-hr.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_188"
+          ]
+        },
+        {
+          "reason": "portal-rto-fine-hr.example uses TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.82,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_188",
+            "ind_068"
+          ]
+        },
+        {
+          "reason": "portal-rto-fine-hr.example uses phone number +91-90000-00101",
+          "confidence": 0.82,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_188",
+            "ind_271"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_249",
+      "type": "domain",
+      "value": "vahan-fine-pay-mh.example",
+      "value_defanged": "vahan-fine-pay-mh[.]example",
+      "confidence": 0.85,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-11T06:05:29Z",
+      "last_seen": "2026-11-25T02:55:38Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-pay-mh.example uses the same UPI ID challan.clear5@okexample",
+          "confidence": 0.85,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_019",
+            "ind_249"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-mh.example uses TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.82,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_249",
+            "ind_030"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-mh.example uses phone number +91-90000-00101",
+          "confidence": 0.82,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_249",
+            "ind_271"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-mh.example uses analytics tracker UA-10001-3",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_249",
+            "ind_280"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_252",
+      "type": "upi",
+      "value": "challan.clear1@okexample",
+      "value_defanged": "challan.clear1@okexample",
+      "confidence": 0.84,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T07:19:39Z",
+      "last_seen": "2026-12-03T08:28:50Z",
+      "evidence": [
+        {
+          "reason": "online-vahan-fine-ka.example uses UPI ID challan.clear1@okexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_120",
+            "ind_252"
+          ]
+        },
+        {
+          "reason": "e-challan-portal-ka.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_026"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_040"
+          ]
+        },
+        {
+          "reason": "e-challan-dl-clear.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_050"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_197",
+      "type": "upi",
+      "value": "challan.clear2@upiexample",
+      "value_defanged": "challan.clear2@upiexample",
+      "confidence": 0.84,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T19:11:27Z",
+      "last_seen": "2026-12-02T17:22:09Z",
+      "evidence": [
+        {
+          "reason": "echallan-tn-due.example uses UPI ID challan.clear2@upiexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_218",
+            "ind_197"
+          ]
+        },
+        {
+          "reason": "rto-fineonline-up80.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_059"
+          ]
+        },
+        {
+          "reason": "rto-fine-online-ts.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_071"
+          ]
+        },
+        {
+          "reason": "echallan-ka-pay.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_202"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_114",
+      "type": "upi",
+      "value": "challan.clear4@upiexample",
+      "value_defanged": "challan.clear4@upiexample",
+      "confidence": 0.84,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-08T03:38:26Z",
+      "last_seen": "2026-11-27T09:21:18Z",
+      "evidence": [
+        {
+          "reason": "settle-e-challan-dl.example uses UPI ID challan.clear4@upiexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_123",
+            "ind_114"
+          ]
+        },
+        {
+          "reason": "traffic-fine-portal-tn.example uses UPI ID challan.clear4@upiexample",
+          "confidence": 0.84,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_195",
+            "ind_114"
+          ]
+        },
+        {
+          "reason": "challan-due-rj.example uses the same UPI ID challan.clear4@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_114",
+            "ind_076"
+          ]
+        },
+        {
+          "reason": "vahan-finepay-tn99.example uses the same UPI ID challan.clear4@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_114",
+            "ind_104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_271",
+      "type": "phone",
+      "value": "+91-90000-00101",
+      "value_defanged": "+91-90000-00101",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-10T07:49:24Z",
+      "last_seen": "2026-11-25T02:55:38Z",
+      "evidence": [
+        {
+          "reason": "echallan-tn-due.example uses phone number +91-90000-00101",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_218",
+            "ind_271"
+          ]
+        },
+        {
+          "reason": "portal-rto-fine-hr.example uses phone number +91-90000-00101",
+          "confidence": 0.82,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_188",
+            "ind_271"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-mh.example uses phone number +91-90000-00101",
+          "confidence": 0.82,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_249",
+            "ind_271"
+          ]
+        },
+        {
+          "reason": "vahan-finepay-tn99.example uses the same phone number +91-90000-00101",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_271",
+            "ind_104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_251",
+      "type": "phone",
+      "value": "+91-90000-00102",
+      "value_defanged": "+91-90000-00102",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T19:11:27Z",
+      "last_seen": "2026-12-02T17:22:09Z",
+      "evidence": [
+        {
+          "reason": "challan-rj-portal.example uses phone number +91-90000-00102",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_162",
+            "ind_251"
+          ]
+        },
+        {
+          "reason": "echallan-ts-due.example uses phone number +91-90000-00102",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_229",
+            "ind_251"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same phone number +91-90000-00102",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_251",
+            "ind_040"
+          ]
+        },
+        {
+          "reason": "echallan-ka-pay.example uses the same phone number +91-90000-00102",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_251",
+            "ind_202"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_146",
+      "type": "phone",
+      "value": "+91-90000-00103",
+      "value_defanged": "+91-90000-00103",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-10T11:10:49Z",
+      "last_seen": "2026-12-02T06:57:07Z",
+      "evidence": [
+        {
+          "reason": "online-vahan-fine-ka.example uses phone number +91-90000-00103",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_120",
+            "ind_146"
+          ]
+        },
+        {
+          "reason": "due-vahan-fine-tn.example uses the same phone number +91-90000-00103",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_146",
+            "ind_254"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_031",
+      "type": "phone",
+      "value": "+91-90000-00105",
+      "value_defanged": "+91-90000-00105",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-05T20:26:14Z",
+      "last_seen": "2026-11-10T04:45:28Z",
+      "evidence": [
+        {
+          "reason": "traffic-fine-portal-tn.example uses phone number +91-90000-00105",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_195",
+            "ind_031"
+          ]
+        },
+        {
+          "reason": "pay-traffic-fine-rj.example uses the same phone number +91-90000-00105",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_031",
+            "ind_022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_068",
+      "type": "cert_hash",
+      "value": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+      "value_defanged": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T19:11:27Z",
+      "last_seen": "2026-12-03T04:32:34Z",
+      "evidence": [
+        {
+          "reason": "challan-due-tn.example uses TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.82,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_121",
+            "ind_068"
+          ]
+        },
+        {
+          "reason": "portal-rto-fine-hr.example uses TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.82,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_188",
+            "ind_068"
+          ]
+        },
+        {
+          "reason": "e-challan-portal-ka.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_026"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_030",
+      "type": "cert_hash",
+      "value": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+      "value_defanged": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-05T09:31:56Z",
+      "last_seen": "2026-12-03T08:28:50Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-pay-mh.example uses TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.82,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_249",
+            "ind_030"
+          ]
+        },
+        {
+          "reason": "pay-traffic-fine-rj.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_022"
+          ]
+        },
+        {
+          "reason": "e-challan-dl-clear.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_050"
+          ]
+        },
+        {
+          "reason": "rto-fine-online-ts.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_071"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_092",
+      "type": "tracker_id",
+      "value": "UA-10001-1",
+      "value_defanged": "UA-10001-1",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T07:19:39Z",
+      "last_seen": "2026-12-03T08:28:50Z",
+      "evidence": [
+        {
+          "reason": "settle-e-challan-dl.example uses analytics tracker UA-10001-1",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_123",
+            "ind_092"
+          ]
+        },
+        {
+          "reason": "echallan-tn-due.example uses analytics tracker UA-10001-1",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_218",
+            "ind_092"
+          ]
+        },
+        {
+          "reason": "echallansettle-ts54.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_003"
+          ]
+        },
+        {
+          "reason": "rto-fine-portal-ts.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_276",
+      "type": "tracker_id",
+      "value": "UA-10001-2",
+      "value_defanged": "UA-10001-2",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-07T06:56:05Z",
+      "last_seen": "2026-12-03T04:32:34Z",
+      "evidence": [
+        {
+          "reason": "echallan-online-ts.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_002",
+            "ind_276"
+          ]
+        },
+        {
+          "reason": "online-vahan-fine-ka.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_120",
+            "ind_276"
+          ]
+        },
+        {
+          "reason": "traffic-fine-portal-tn.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_195",
+            "ind_276"
+          ]
+        },
+        {
+          "reason": "challan-due-tn.example uses analytics tracker UA-10001-2",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_121",
+            "ind_276"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_280",
+      "type": "tracker_id",
+      "value": "UA-10001-3",
+      "value_defanged": "UA-10001-3",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-03T02:29:46Z",
+      "last_seen": "2026-12-01T15:54:37Z",
+      "evidence": [
+        {
+          "reason": "echallan-ts-due.example uses analytics tracker UA-10001-3",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_229",
+            "ind_280"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-mh.example uses analytics tracker UA-10001-3",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_249",
+            "ind_280"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same analytics tracker UA-10001-3",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_280",
+            "ind_040"
+          ]
+        },
+        {
+          "reason": "vahan-finepay-tn99.example uses the same analytics tracker UA-10001-3",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_280",
+            "ind_104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_076",
+      "type": "domain",
+      "value": "challan-due-rj.example",
+      "value_defanged": "challan-due-rj[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-23T02:22:20Z",
+      "last_seen": "2026-11-27T09:21:18Z",
+      "evidence": [
+        {
+          "reason": "challan-due-rj.example uses the same UPI ID challan.clear4@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_114",
+            "ind_076"
+          ]
+        },
+        {
+          "reason": "challan-due-rj.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_076"
+          ]
+        },
+        {
+          "reason": "challan-due-rj.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_076"
+          ]
+        },
+        {
+          "reason": "challan-due-rj.example uses phone number +91-90000-00104",
+          "confidence": 0.79,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_076",
+            "ind_008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_254",
+      "type": "domain",
+      "value": "due-vahan-fine-tn.example",
+      "value_defanged": "due-vahan-fine-tn[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-22T18:35:16Z",
+      "last_seen": "2026-12-02T06:57:07Z",
+      "evidence": [
+        {
+          "reason": "due-vahan-fine-tn.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_254"
+          ]
+        },
+        {
+          "reason": "due-vahan-fine-tn.example uses the same phone number +91-90000-00103",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_146",
+            "ind_254"
+          ]
+        },
+        {
+          "reason": "due-vahan-fine-tn.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_254"
+          ]
+        },
+        {
+          "reason": "due-vahan-fine-tn.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_254"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_050",
+      "type": "domain",
+      "value": "e-challan-dl-clear.example",
+      "value_defanged": "e-challan-dl-clear[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-05T09:31:56Z",
+      "last_seen": "2026-11-23T17:52:31Z",
+      "evidence": [
+        {
+          "reason": "e-challan-dl-clear.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_050"
+          ]
+        },
+        {
+          "reason": "e-challan-dl-clear.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_050"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_026",
+      "type": "domain",
+      "value": "e-challan-portal-ka.example",
+      "value_defanged": "e-challan-portal-ka[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-13T15:01:43Z",
+      "last_seen": "2026-11-15T03:01:21Z",
+      "evidence": [
+        {
+          "reason": "e-challan-portal-ka.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_026"
+          ]
+        },
+        {
+          "reason": "e-challan-portal-ka.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_026"
+          ]
+        },
+        {
+          "reason": "e-challan-portal-ka.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_202",
+      "type": "domain",
+      "value": "echallan-ka-pay.example",
+      "value_defanged": "echallan-ka-pay[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T19:11:27Z",
+      "last_seen": "2026-12-02T17:22:09Z",
+      "evidence": [
+        {
+          "reason": "echallan-ka-pay.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_202"
+          ]
+        },
+        {
+          "reason": "echallan-ka-pay.example uses the same phone number +91-90000-00102",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_251",
+            "ind_202"
+          ]
+        },
+        {
+          "reason": "echallan-ka-pay.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_202"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_022",
+      "type": "domain",
+      "value": "pay-traffic-fine-rj.example",
+      "value_defanged": "pay-traffic-fine-rj[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-05T20:26:14Z",
+      "last_seen": "2026-11-09T16:33:49Z",
+      "evidence": [
+        {
+          "reason": "pay-traffic-fine-rj.example uses the same phone number +91-90000-00105",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_031",
+            "ind_022"
+          ]
+        },
+        {
+          "reason": "pay-traffic-fine-rj.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_071",
+      "type": "domain",
+      "value": "rto-fine-online-ts.example",
+      "value_defanged": "rto-fine-online-ts[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-06T01:40:52Z",
+      "last_seen": "2026-11-30T20:47:49Z",
+      "evidence": [
+        {
+          "reason": "rto-fine-online-ts.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_071"
+          ]
+        },
+        {
+          "reason": "rto-fine-online-ts.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_071"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_040",
+      "type": "domain",
+      "value": "rto-fine-pb-portal.example",
+      "value_defanged": "rto-fine-pb-portal[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-07T23:04:33Z",
+      "last_seen": "2026-11-17T07:09:06Z",
+      "evidence": [
+        {
+          "reason": "rto-fine-pb-portal.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_040"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same phone number +91-90000-00102",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_251",
+            "ind_040"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same analytics tracker UA-10001-3",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_280",
+            "ind_040"
+          ]
+        },
+        {
+          "reason": "rto-fine-pb-portal.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_210",
+      "type": "domain",
+      "value": "rto-fine-portal-ts.example",
+      "value_defanged": "rto-fine-portal-ts[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T07:19:39Z",
+      "last_seen": "2026-11-09T06:19:44Z",
+      "evidence": [
+        {
+          "reason": "rto-fine-portal-ts.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_210"
+          ]
+        },
+        {
+          "reason": "rto-fine-portal-ts.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_210"
+          ]
+        },
+        {
+          "reason": "rto-fine-portal-ts.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_210",
+            "ind_297"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_232",
+      "type": "domain",
+      "value": "rto-fine-rj-portal.example",
+      "value_defanged": "rto-fine-rj-portal[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-03T02:29:46Z",
+      "last_seen": "2026-11-30T18:44:49Z",
+      "evidence": [
+        {
+          "reason": "rto-fine-rj-portal.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_232"
+          ]
+        },
+        {
+          "reason": "rto-fine-rj-portal.example uses the same analytics tracker UA-10001-3",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_280",
+            "ind_232"
+          ]
+        },
+        {
+          "reason": "rto-fine-rj-portal.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_232"
+          ]
+        },
+        {
+          "reason": "rto-fine-rj-portal.example uses phone number +91-90000-00104",
+          "confidence": 0.79,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_232",
+            "ind_008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_059",
+      "type": "domain",
+      "value": "rto-fineonline-up80.example",
+      "value_defanged": "rto-fineonline-up80[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-09T21:03:16Z",
+      "last_seen": "2026-11-17T07:19:06Z",
+      "evidence": [
+        {
+          "reason": "rto-fineonline-up80.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_059"
+          ]
+        },
+        {
+          "reason": "rto-fineonline-up80.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_059"
+          ]
+        },
+        {
+          "reason": "rto-fineonline-up80.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_059",
+            "ind_297"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_320",
+      "type": "domain",
+      "value": "traffic-finesettle-dl43.example",
+      "value_defanged": "traffic-finesettle-dl43[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-11T13:12:01Z",
+      "last_seen": "2026-11-23T20:13:58Z",
+      "evidence": [
+        {
+          "reason": "traffic-finesettle-dl43.example uses the same UPI ID challan.clear2@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_197",
+            "ind_320"
+          ]
+        },
+        {
+          "reason": "traffic-finesettle-dl43.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_320"
+          ]
+        },
+        {
+          "reason": "traffic-finesettle-dl43.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_320",
+            "ind_297"
+          ]
+        },
+        {
+          "reason": "traffic-finesettle-dl43.example uses phone number +91-90000-00104",
+          "confidence": 0.79,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_320",
+            "ind_008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_234",
+      "type": "domain",
+      "value": "vahan-fine-kl-portal.example",
+      "value_defanged": "vahan-fine-kl-portal[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-15T13:45:34Z",
+      "last_seen": "2026-11-24T17:17:15Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-kl-portal.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_234"
+          ]
+        },
+        {
+          "reason": "vahan-fine-kl-portal.example uses the same phone number +91-90000-00101",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_271",
+            "ind_234"
+          ]
+        },
+        {
+          "reason": "vahan-fine-kl-portal.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_234"
+          ]
+        },
+        {
+          "reason": "vahan-fine-kl-portal.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_234"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_257",
+      "type": "domain",
+      "value": "vahan-fineonline-hr86.example",
+      "value_defanged": "vahan-fineonline-hr86[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-14T20:25:51Z",
+      "last_seen": "2026-12-03T08:28:50Z",
+      "evidence": [
+        {
+          "reason": "vahan-fineonline-hr86.example uses the same UPI ID challan.clear1@okexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_252",
+            "ind_257"
+          ]
+        },
+        {
+          "reason": "vahan-fineonline-hr86.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_257"
+          ]
+        },
+        {
+          "reason": "vahan-fineonline-hr86.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_257"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_104",
+      "type": "domain",
+      "value": "vahan-finepay-tn99.example",
+      "value_defanged": "vahan-finepay-tn99[.]example",
+      "confidence": 0.81,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-15T02:16:38Z",
+      "last_seen": "2026-11-21T11:33:51Z",
+      "evidence": [
+        {
+          "reason": "vahan-finepay-tn99.example uses the same UPI ID challan.clear4@upiexample",
+          "confidence": 0.81,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_114",
+            "ind_104"
+          ]
+        },
+        {
+          "reason": "vahan-finepay-tn99.example uses the same phone number +91-90000-00101",
+          "confidence": 0.81,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_271",
+            "ind_104"
+          ]
+        },
+        {
+          "reason": "vahan-finepay-tn99.example uses the same analytics tracker UA-10001-3",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_280",
+            "ind_104"
+          ]
+        },
+        {
+          "reason": "vahan-finepay-tn99.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_124",
+      "type": "domain",
+      "value": "e-challan-due-mh.example",
+      "value_defanged": "e-challan-due-mh[.]example",
+      "confidence": 0.8,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-09T20:29:24Z",
+      "last_seen": "2026-12-03T04:32:34Z",
+      "evidence": [
+        {
+          "reason": "e-challan-due-mh.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_124"
+          ]
+        },
+        {
+          "reason": "e-challan-due-mh.example uses the same TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_068",
+            "ind_124"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_003",
+      "type": "domain",
+      "value": "echallansettle-ts54.example",
+      "value_defanged": "echallansettle-ts54[.]example",
+      "confidence": 0.8,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-22T09:45:55Z",
+      "last_seen": "2026-11-25T03:35:35Z",
+      "evidence": [
+        {
+          "reason": "echallansettle-ts54.example uses the same analytics tracker UA-10001-1",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_092",
+            "ind_003"
+          ]
+        },
+        {
+          "reason": "echallansettle-ts54.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.78,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_003",
+            "ind_297"
+          ]
+        },
+        {
+          "reason": "echallansettle-ts54.example uses UPI ID challan.clear3@okexample",
+          "confidence": 0.78,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_003",
+            "ind_143"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_231",
+      "type": "domain",
+      "value": "vahan-fine-clear-rj.example",
+      "value_defanged": "vahan-fine-clear-rj[.]example",
+      "confidence": 0.8,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-10T05:25:15Z",
+      "last_seen": "2026-12-01T15:54:37Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-clear-rj.example uses the same analytics tracker UA-10001-3",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_280",
+            "ind_231"
+          ]
+        },
+        {
+          "reason": "vahan-fine-clear-rj.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_231"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_172",
+      "type": "domain",
+      "value": "vahan-fine-due-dl.example",
+      "value_defanged": "vahan-fine-due-dl[.]example",
+      "confidence": 0.8,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-20T13:12:02Z",
+      "last_seen": "2026-11-30T12:30:51Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-due-dl.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_172"
+          ]
+        },
+        {
+          "reason": "vahan-fine-due-dl.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_172"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_126",
+      "type": "domain",
+      "value": "vahan-fine-pay-dl.example",
+      "value_defanged": "vahan-fine-pay-dl[.]example",
+      "confidence": 0.8,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-07T06:56:05Z",
+      "last_seen": "2026-11-29T16:01:42Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-pay-dl.example uses the same analytics tracker UA-10001-2",
+          "confidence": 0.8,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_276",
+            "ind_126"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-dl.example uses the same TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.8,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_030",
+            "ind_126"
+          ]
+        },
+        {
+          "reason": "vahan-fine-pay-dl.example uses UPI ID challan.clear3@okexample",
+          "confidence": 0.78,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_126",
+            "ind_143"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_297",
+      "type": "cert_hash",
+      "value": "sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+      "value_defanged": "sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+      "confidence": 0.79,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T07:19:39Z",
+      "last_seen": "2026-11-25T03:35:35Z",
+      "evidence": [
+        {
+          "reason": "rto-fineonline-up80.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_059",
+            "ind_297"
+          ]
+        },
+        {
+          "reason": "rto-fine-portal-ts.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_210",
+            "ind_297"
+          ]
+        },
+        {
+          "reason": "traffic-finesettle-dl43.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_320",
+            "ind_297"
+          ]
+        },
+        {
+          "reason": "echallansettle-ts54.example uses TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.78,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_003",
+            "ind_297"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_008",
+      "type": "phone",
+      "value": "+91-90000-00104",
+      "value_defanged": "+91-90000-00104",
+      "confidence": 0.79,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-03T02:29:46Z",
+      "last_seen": "2026-11-30T18:44:49Z",
+      "evidence": [
+        {
+          "reason": "challan-due-rj.example uses phone number +91-90000-00104",
+          "confidence": 0.79,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_076",
+            "ind_008"
+          ]
+        },
+        {
+          "reason": "rto-fine-rj-portal.example uses phone number +91-90000-00104",
+          "confidence": 0.79,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_232",
+            "ind_008"
+          ]
+        },
+        {
+          "reason": "traffic-finesettle-dl43.example uses phone number +91-90000-00104",
+          "confidence": 0.79,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_320",
+            "ind_008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_143",
+      "type": "upi",
+      "value": "challan.clear3@okexample",
+      "value_defanged": "challan.clear3@okexample",
+      "confidence": 0.78,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-07T06:56:05Z",
+      "last_seen": "2026-11-29T16:01:42Z",
+      "evidence": [
+        {
+          "reason": "vahan-fine-pay-dl.example uses UPI ID challan.clear3@okexample",
+          "confidence": 0.78,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_126",
+            "ind_143"
+          ]
+        },
+        {
+          "reason": "echallansettle-ts54.example uses UPI ID challan.clear3@okexample",
+          "confidence": 0.78,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_003",
+            "ind_143"
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-11-02T07:19:39Z",
+      "event": "first seen",
+      "id": "ind_210",
+      "type": "domain",
+      "value": "rto-fine-portal-ts[.]example"
+    },
+    {
+      "date": "2026-11-02T07:19:39Z",
+      "event": "first seen",
+      "id": "ind_092",
+      "type": "tracker_id",
+      "value": "UA-10001-1"
+    },
+    {
+      "date": "2026-11-02T07:19:39Z",
+      "event": "first seen",
+      "id": "ind_297",
+      "type": "cert_hash",
+      "value": "sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd"
+    },
+    {
+      "date": "2026-11-02T07:19:39Z",
+      "event": "first seen",
+      "id": "ind_252",
+      "type": "upi",
+      "value": "challan.clear1@okexample"
+    },
+    {
+      "date": "2026-11-02T19:11:27Z",
+      "event": "first seen",
+      "id": "ind_251",
+      "type": "phone",
+      "value": "+91-90000-00102"
+    },
+    {
+      "date": "2026-11-02T19:11:27Z",
+      "event": "first seen",
+      "id": "ind_202",
+      "type": "domain",
+      "value": "echallan-ka-pay[.]example"
+    },
+    {
+      "date": "2026-11-02T19:11:27Z",
+      "event": "first seen",
+      "id": "ind_068",
+      "type": "cert_hash",
+      "value": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985"
+    },
+    {
+      "date": "2026-11-02T19:11:27Z",
+      "event": "first seen",
+      "id": "ind_197",
+      "type": "upi",
+      "value": "challan.clear2@upiexample"
+    },
+    {
+      "date": "2026-11-03T02:29:46Z",
+      "event": "first seen",
+      "id": "ind_232",
+      "type": "domain",
+      "value": "rto-fine-rj-portal[.]example"
+    },
+    {
+      "date": "2026-11-03T02:29:46Z",
+      "event": "first seen",
+      "id": "ind_008",
+      "type": "phone",
+      "value": "+91-90000-00104"
+    },
+    {
+      "date": "2026-11-03T02:29:46Z",
+      "event": "first seen",
+      "id": "ind_280",
+      "type": "tracker_id",
+      "value": "UA-10001-3"
+    },
+    {
+      "date": "2026-11-05T09:31:56Z",
+      "event": "first seen",
+      "id": "ind_030",
+      "type": "cert_hash",
+      "value": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f"
+    },
+    {
+      "date": "2026-11-05T09:31:56Z",
+      "event": "first seen",
+      "id": "ind_050",
+      "type": "domain",
+      "value": "e-challan-dl-clear[.]example"
+    },
+    {
+      "date": "2026-11-05T20:26:14Z",
+      "event": "first seen",
+      "id": "ind_022",
+      "type": "domain",
+      "value": "pay-traffic-fine-rj[.]example"
+    },
+    {
+      "date": "2026-11-05T20:26:14Z",
+      "event": "first seen",
+      "id": "ind_031",
+      "type": "phone",
+      "value": "+91-90000-00105"
+    },
+    {
+      "date": "2026-11-06T01:40:52Z",
+      "event": "first seen",
+      "id": "ind_071",
+      "type": "domain",
+      "value": "rto-fine-online-ts[.]example"
+    },
+    {
+      "date": "2026-11-07T06:56:05Z",
+      "event": "first seen",
+      "id": "ind_126",
+      "type": "domain",
+      "value": "vahan-fine-pay-dl[.]example"
+    },
+    {
+      "date": "2026-11-07T06:56:05Z",
+      "event": "first seen",
+      "id": "ind_276",
+      "type": "tracker_id",
+      "value": "UA-10001-2"
+    },
+    {
+      "date": "2026-11-07T06:56:05Z",
+      "event": "first seen",
+      "id": "ind_143",
+      "type": "upi",
+      "value": "challan.clear3@okexample"
+    },
+    {
+      "date": "2026-11-07T23:04:33Z",
+      "event": "first seen",
+      "id": "ind_040",
+      "type": "domain",
+      "value": "rto-fine-pb-portal[.]example"
+    },
+    {
+      "date": "2026-11-08T03:38:26Z",
+      "event": "first seen",
+      "id": "ind_306",
+      "type": "cert_hash",
+      "value": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c"
+    },
+    {
+      "date": "2026-11-08T03:38:26Z",
+      "event": "first seen",
+      "id": "ind_114",
+      "type": "upi",
+      "value": "challan.clear4@upiexample"
+    },
+    {
+      "date": "2026-11-08T03:38:26Z",
+      "event": "first seen",
+      "id": "ind_195",
+      "type": "domain",
+      "value": "traffic-fine-portal-tn[.]example"
+    },
+    {
+      "date": "2026-11-09T06:19:44Z",
+      "event": "last seen",
+      "id": "ind_210",
+      "type": "domain",
+      "value": "rto-fine-portal-ts[.]example"
+    },
+    {
+      "date": "2026-11-09T16:33:49Z",
+      "event": "last seen",
+      "id": "ind_022",
+      "type": "domain",
+      "value": "pay-traffic-fine-rj[.]example"
+    },
+    {
+      "date": "2026-11-09T20:29:24Z",
+      "event": "first seen",
+      "id": "ind_124",
+      "type": "domain",
+      "value": "e-challan-due-mh[.]example"
+    },
+    {
+      "date": "2026-11-09T21:03:16Z",
+      "event": "first seen",
+      "id": "ind_059",
+      "type": "domain",
+      "value": "rto-fineonline-up80[.]example"
+    },
+    {
+      "date": "2026-11-10T04:45:28Z",
+      "event": "last seen",
+      "id": "ind_031",
+      "type": "phone",
+      "value": "+91-90000-00105"
+    },
+    {
+      "date": "2026-11-10T04:45:28Z",
+      "event": "last seen",
+      "id": "ind_195",
+      "type": "domain",
+      "value": "traffic-fine-portal-tn[.]example"
+    },
+    {
+      "date": "2026-11-10T05:25:15Z",
+      "event": "first seen",
+      "id": "ind_231",
+      "type": "domain",
+      "value": "vahan-fine-clear-rj[.]example"
+    },
+    {
+      "date": "2026-11-10T07:49:24Z",
+      "event": "first seen",
+      "id": "ind_271",
+      "type": "phone",
+      "value": "+91-90000-00101"
+    },
+    {
+      "date": "2026-11-10T07:49:24Z",
+      "event": "first seen",
+      "id": "ind_218",
+      "type": "domain",
+      "value": "echallan-tn-due[.]example"
+    },
+    {
+      "date": "2026-11-10T11:10:49Z",
+      "event": "first seen",
+      "id": "ind_120",
+      "type": "domain",
+      "value": "online-vahan-fine-ka[.]example"
+    },
+    {
+      "date": "2026-11-10T11:10:49Z",
+      "event": "first seen",
+      "id": "ind_146",
+      "type": "phone",
+      "value": "+91-90000-00103"
+    },
+    {
+      "date": "2026-11-11T06:05:29Z",
+      "event": "first seen",
+      "id": "ind_249",
+      "type": "domain",
+      "value": "vahan-fine-pay-mh[.]example"
+    },
+    {
+      "date": "2026-11-11T06:05:29Z",
+      "event": "first seen",
+      "id": "ind_019",
+      "type": "upi",
+      "value": "challan.clear5@okexample"
+    },
+    {
+      "date": "2026-11-11T13:12:01Z",
+      "event": "first seen",
+      "id": "ind_320",
+      "type": "domain",
+      "value": "traffic-finesettle-dl43[.]example"
+    },
+    {
+      "date": "2026-11-12T16:30:40Z",
+      "event": "first seen",
+      "id": "ind_229",
+      "type": "domain",
+      "value": "echallan-ts-due[.]example"
+    },
+    {
+      "date": "2026-11-13T08:59:08Z",
+      "event": "first seen",
+      "id": "ind_002",
+      "type": "domain",
+      "value": "echallan-online-ts[.]example"
+    },
+    {
+      "date": "2026-11-13T15:01:43Z",
+      "event": "first seen",
+      "id": "ind_026",
+      "type": "domain",
+      "value": "e-challan-portal-ka[.]example"
+    },
+    {
+      "date": "2026-11-14T20:25:51Z",
+      "event": "first seen",
+      "id": "ind_257",
+      "type": "domain",
+      "value": "vahan-fineonline-hr86[.]example"
+    },
+    {
+      "date": "2026-11-15T02:16:38Z",
+      "event": "first seen",
+      "id": "ind_104",
+      "type": "domain",
+      "value": "vahan-finepay-tn99[.]example"
+    },
+    {
+      "date": "2026-11-15T03:01:21Z",
+      "event": "last seen",
+      "id": "ind_026",
+      "type": "domain",
+      "value": "e-challan-portal-ka[.]example"
+    },
+    {
+      "date": "2026-11-15T13:45:34Z",
+      "event": "first seen",
+      "id": "ind_234",
+      "type": "domain",
+      "value": "vahan-fine-kl-portal[.]example"
+    },
+    {
+      "date": "2026-11-17T07:09:06Z",
+      "event": "last seen",
+      "id": "ind_040",
+      "type": "domain",
+      "value": "rto-fine-pb-portal[.]example"
+    },
+    {
+      "date": "2026-11-17T07:19:06Z",
+      "event": "last seen",
+      "id": "ind_059",
+      "type": "domain",
+      "value": "rto-fineonline-up80[.]example"
+    },
+    {
+      "date": "2026-11-17T10:33:43Z",
+      "event": "first seen",
+      "id": "ind_162",
+      "type": "domain",
+      "value": "challan-rj-portal[.]example"
+    },
+    {
+      "date": "2026-11-18T16:13:59Z",
+      "event": "last seen",
+      "id": "ind_218",
+      "type": "domain",
+      "value": "echallan-tn-due[.]example"
+    },
+    {
+      "date": "2026-11-19T03:42:23Z",
+      "event": "last seen",
+      "id": "ind_002",
+      "type": "domain",
+      "value": "echallan-online-ts[.]example"
+    },
+    {
+      "date": "2026-11-20T07:29:26Z",
+      "event": "first seen",
+      "id": "ind_121",
+      "type": "domain",
+      "value": "challan-due-tn[.]example"
+    },
+    {
+      "date": "2026-11-20T11:03:01Z",
+      "event": "last seen",
+      "id": "ind_162",
+      "type": "domain",
+      "value": "challan-rj-portal[.]example"
+    },
+    {
+      "date": "2026-11-20T13:12:02Z",
+      "event": "first seen",
+      "id": "ind_172",
+      "type": "domain",
+      "value": "vahan-fine-due-dl[.]example"
+    },
+    {
+      "date": "2026-11-20T15:11:32Z",
+      "event": "first seen",
+      "id": "ind_188",
+      "type": "domain",
+      "value": "portal-rto-fine-hr[.]example"
+    },
+    {
+      "date": "2026-11-21T00:44:55Z",
+      "event": "first seen",
+      "id": "ind_123",
+      "type": "domain",
+      "value": "settle-e-challan-dl[.]example"
+    },
+    {
+      "date": "2026-11-21T02:02:19Z",
+      "event": "last seen",
+      "id": "ind_123",
+      "type": "domain",
+      "value": "settle-e-challan-dl[.]example"
+    },
+    {
+      "date": "2026-11-21T09:06:14Z",
+      "event": "last seen",
+      "id": "ind_121",
+      "type": "domain",
+      "value": "challan-due-tn[.]example"
+    },
+    {
+      "date": "2026-11-21T11:33:51Z",
+      "event": "last seen",
+      "id": "ind_104",
+      "type": "domain",
+      "value": "vahan-finepay-tn99[.]example"
+    },
+    {
+      "date": "2026-11-21T19:32:15Z",
+      "event": "last seen",
+      "id": "ind_120",
+      "type": "domain",
+      "value": "online-vahan-fine-ka[.]example"
+    },
+    {
+      "date": "2026-11-22T09:45:55Z",
+      "event": "first seen",
+      "id": "ind_003",
+      "type": "domain",
+      "value": "echallansettle-ts54[.]example"
+    },
+    {
+      "date": "2026-11-22T16:35:01Z",
+      "event": "last seen",
+      "id": "ind_188",
+      "type": "domain",
+      "value": "portal-rto-fine-hr[.]example"
+    },
+    {
+      "date": "2026-11-22T18:35:16Z",
+      "event": "first seen",
+      "id": "ind_254",
+      "type": "domain",
+      "value": "due-vahan-fine-tn[.]example"
+    },
+    {
+      "date": "2026-11-23T02:22:20Z",
+      "event": "first seen",
+      "id": "ind_076",
+      "type": "domain",
+      "value": "challan-due-rj[.]example"
+    },
+    {
+      "date": "2026-11-23T17:52:31Z",
+      "event": "last seen",
+      "id": "ind_050",
+      "type": "domain",
+      "value": "e-challan-dl-clear[.]example"
+    },
+    {
+      "date": "2026-11-23T20:13:58Z",
+      "event": "last seen",
+      "id": "ind_320",
+      "type": "domain",
+      "value": "traffic-finesettle-dl43[.]example"
+    },
+    {
+      "date": "2026-11-24T17:17:15Z",
+      "event": "last seen",
+      "id": "ind_234",
+      "type": "domain",
+      "value": "vahan-fine-kl-portal[.]example"
+    },
+    {
+      "date": "2026-11-25T02:55:38Z",
+      "event": "last seen",
+      "id": "ind_271",
+      "type": "phone",
+      "value": "+91-90000-00101"
+    },
+    {
+      "date": "2026-11-25T02:55:38Z",
+      "event": "last seen",
+      "id": "ind_249",
+      "type": "domain",
+      "value": "vahan-fine-pay-mh[.]example"
+    },
+    {
+      "date": "2026-11-25T02:55:38Z",
+      "event": "last seen",
+      "id": "ind_019",
+      "type": "upi",
+      "value": "challan.clear5@okexample"
+    },
+    {
+      "date": "2026-11-25T03:35:35Z",
+      "event": "last seen",
+      "id": "ind_003",
+      "type": "domain",
+      "value": "echallansettle-ts54[.]example"
+    },
+    {
+      "date": "2026-11-25T03:35:35Z",
+      "event": "last seen",
+      "id": "ind_297",
+      "type": "cert_hash",
+      "value": "sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd"
+    },
+    {
+      "date": "2026-11-27T09:21:18Z",
+      "event": "last seen",
+      "id": "ind_076",
+      "type": "domain",
+      "value": "challan-due-rj[.]example"
+    },
+    {
+      "date": "2026-11-27T09:21:18Z",
+      "event": "last seen",
+      "id": "ind_114",
+      "type": "upi",
+      "value": "challan.clear4@upiexample"
+    },
+    {
+      "date": "2026-11-28T09:47:45Z",
+      "event": "last seen",
+      "id": "ind_229",
+      "type": "domain",
+      "value": "echallan-ts-due[.]example"
+    },
+    {
+      "date": "2026-11-28T09:47:45Z",
+      "event": "last seen",
+      "id": "ind_306",
+      "type": "cert_hash",
+      "value": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c"
+    },
+    {
+      "date": "2026-11-29T16:01:42Z",
+      "event": "last seen",
+      "id": "ind_126",
+      "type": "domain",
+      "value": "vahan-fine-pay-dl[.]example"
+    },
+    {
+      "date": "2026-11-29T16:01:42Z",
+      "event": "last seen",
+      "id": "ind_143",
+      "type": "upi",
+      "value": "challan.clear3@okexample"
+    },
+    {
+      "date": "2026-11-30T12:30:51Z",
+      "event": "last seen",
+      "id": "ind_172",
+      "type": "domain",
+      "value": "vahan-fine-due-dl[.]example"
+    },
+    {
+      "date": "2026-11-30T18:44:49Z",
+      "event": "last seen",
+      "id": "ind_232",
+      "type": "domain",
+      "value": "rto-fine-rj-portal[.]example"
+    },
+    {
+      "date": "2026-11-30T18:44:49Z",
+      "event": "last seen",
+      "id": "ind_008",
+      "type": "phone",
+      "value": "+91-90000-00104"
+    },
+    {
+      "date": "2026-11-30T20:47:49Z",
+      "event": "last seen",
+      "id": "ind_071",
+      "type": "domain",
+      "value": "rto-fine-online-ts[.]example"
+    },
+    {
+      "date": "2026-12-01T15:54:37Z",
+      "event": "last seen",
+      "id": "ind_231",
+      "type": "domain",
+      "value": "vahan-fine-clear-rj[.]example"
+    },
+    {
+      "date": "2026-12-01T15:54:37Z",
+      "event": "last seen",
+      "id": "ind_280",
+      "type": "tracker_id",
+      "value": "UA-10001-3"
+    },
+    {
+      "date": "2026-12-02T06:57:07Z",
+      "event": "last seen",
+      "id": "ind_146",
+      "type": "phone",
+      "value": "+91-90000-00103"
+    },
+    {
+      "date": "2026-12-02T06:57:07Z",
+      "event": "last seen",
+      "id": "ind_254",
+      "type": "domain",
+      "value": "due-vahan-fine-tn[.]example"
+    },
+    {
+      "date": "2026-12-02T17:22:09Z",
+      "event": "last seen",
+      "id": "ind_251",
+      "type": "phone",
+      "value": "+91-90000-00102"
+    },
+    {
+      "date": "2026-12-02T17:22:09Z",
+      "event": "last seen",
+      "id": "ind_202",
+      "type": "domain",
+      "value": "echallan-ka-pay[.]example"
+    },
+    {
+      "date": "2026-12-02T17:22:09Z",
+      "event": "last seen",
+      "id": "ind_197",
+      "type": "upi",
+      "value": "challan.clear2@upiexample"
+    },
+    {
+      "date": "2026-12-03T04:32:34Z",
+      "event": "last seen",
+      "id": "ind_068",
+      "type": "cert_hash",
+      "value": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985"
+    },
+    {
+      "date": "2026-12-03T04:32:34Z",
+      "event": "last seen",
+      "id": "ind_124",
+      "type": "domain",
+      "value": "e-challan-due-mh[.]example"
+    },
+    {
+      "date": "2026-12-03T04:32:34Z",
+      "event": "last seen",
+      "id": "ind_276",
+      "type": "tracker_id",
+      "value": "UA-10001-2"
+    },
+    {
+      "date": "2026-12-03T08:28:50Z",
+      "event": "last seen",
+      "id": "ind_030",
+      "type": "cert_hash",
+      "value": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f"
+    },
+    {
+      "date": "2026-12-03T08:28:50Z",
+      "event": "last seen",
+      "id": "ind_092",
+      "type": "tracker_id",
+      "value": "UA-10001-1"
+    },
+    {
+      "date": "2026-12-03T08:28:50Z",
+      "event": "last seen",
+      "id": "ind_257",
+      "type": "domain",
+      "value": "vahan-fineonline-hr86[.]example"
+    },
+    {
+      "date": "2026-12-03T08:28:50Z",
+      "event": "last seen",
+      "id": "ind_252",
+      "type": "upi",
+      "value": "challan.clear1@okexample"
+    }
+  ],
+  "actions": [
+    {
+      "party": "Domain registrar abuse desk",
+      "action": "Suspend or place on hold the domains listed below; preserve WHOIS and DNS logs.",
+      "indicators": [
+        {
+          "id": "ind_002",
+          "value": "echallan-online-ts[.]example",
+          "confidence": 1.0
+        },
+        {
+          "id": "ind_162",
+          "value": "challan-rj-portal[.]example",
+          "confidence": 0.86
+        },
+        {
+          "id": "ind_218",
+          "value": "echallan-tn-due[.]example",
+          "confidence": 0.86
+        },
+        {
+          "id": "ind_229",
+          "value": "echallan-ts-due[.]example",
+          "confidence": 0.86
+        },
+        {
+          "id": "ind_120",
+          "value": "online-vahan-fine-ka[.]example",
+          "confidence": 0.86
+        },
+        {
+          "id": "ind_123",
+          "value": "settle-e-challan-dl[.]example",
+          "confidence": 0.86
+        },
+        {
+          "id": "ind_195",
+          "value": "traffic-fine-portal-tn[.]example",
+          "confidence": 0.86
+        },
+        {
+          "id": "ind_121",
+          "value": "challan-due-tn[.]example",
+          "confidence": 0.85
+        },
+        {
+          "id": "ind_188",
+          "value": "portal-rto-fine-hr[.]example",
+          "confidence": 0.85
+        },
+        {
+          "id": "ind_249",
+          "value": "vahan-fine-pay-mh[.]example",
+          "confidence": 0.85
+        },
+        {
+          "id": "ind_076",
+          "value": "challan-due-rj[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_254",
+          "value": "due-vahan-fine-tn[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_050",
+          "value": "e-challan-dl-clear[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_026",
+          "value": "e-challan-portal-ka[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_202",
+          "value": "echallan-ka-pay[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_022",
+          "value": "pay-traffic-fine-rj[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_071",
+          "value": "rto-fine-online-ts[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_040",
+          "value": "rto-fine-pb-portal[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_210",
+          "value": "rto-fine-portal-ts[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_232",
+          "value": "rto-fine-rj-portal[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_059",
+          "value": "rto-fineonline-up80[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_320",
+          "value": "traffic-finesettle-dl43[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_234",
+          "value": "vahan-fine-kl-portal[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_257",
+          "value": "vahan-fineonline-hr86[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_104",
+          "value": "vahan-finepay-tn99[.]example",
+          "confidence": 0.81
+        },
+        {
+          "id": "ind_124",
+          "value": "e-challan-due-mh[.]example",
+          "confidence": 0.8
+        },
+        {
+          "id": "ind_003",
+          "value": "echallansettle-ts54[.]example",
+          "confidence": 0.8
+        },
+        {
+          "id": "ind_231",
+          "value": "vahan-fine-clear-rj[.]example",
+          "confidence": 0.8
+        },
+        {
+          "id": "ind_172",
+          "value": "vahan-fine-due-dl[.]example",
+          "confidence": 0.8
+        },
+        {
+          "id": "ind_126",
+          "value": "vahan-fine-pay-dl[.]example",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "party": "NPCI / UPI payment provider (PSP bank of the handle)",
+      "action": "Review and, where policy allows, freeze these UPI handles; preserve transaction trails.",
+      "indicators": [
+        {
+          "id": "ind_019",
+          "value": "challan.clear5@okexample",
+          "confidence": 0.87
+        },
+        {
+          "id": "ind_252",
+          "value": "challan.clear1@okexample",
+          "confidence": 0.84
+        },
+        {
+          "id": "ind_197",
+          "value": "challan.clear2@upiexample",
+          "confidence": 0.84
+        },
+        {
+          "id": "ind_114",
+          "value": "challan.clear4@upiexample",
+          "confidence": 0.84
+        },
+        {
+          "id": "ind_143",
+          "value": "challan.clear3@okexample",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "party": "Telecom operator / DoT (Sanchar Saathi - Chakshu)",
+      "action": "Verify and block these numbers if misuse is confirmed; preserve subscriber records for police request.",
+      "indicators": [
+        {
+          "id": "ind_271",
+          "value": "+91-90000-00101",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_251",
+          "value": "+91-90000-00102",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_146",
+          "value": "+91-90000-00103",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_031",
+          "value": "+91-90000-00105",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_008",
+          "value": "+91-90000-00104",
+          "confidence": 0.79
+        }
+      ]
+    },
+    {
+      "party": "Analytics / ad platform trust & safety",
+      "action": "Disable the tracking IDs listed; they tie the domains together.",
+      "indicators": [
+        {
+          "id": "ind_092",
+          "value": "UA-10001-1",
+          "confidence": 0.82
+        },
+        {
+          "id": "ind_276",
+          "value": "UA-10001-2",
+          "confidence": 0.82
+        },
+        {
+          "id": "ind_280",
+          "value": "UA-10001-3",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "party": "Certificate authority",
+      "action": "Revoke the certificates listed; they are reused across scam domains.",
+      "indicators": [
+        {
+          "id": "ind_306",
+          "value": "sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_068",
+          "value": "sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985",
+          "confidence": 0.82
+        },
+        {
+          "id": "ind_030",
+          "value": "sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f",
+          "confidence": 0.82
+        },
+        {
+          "id": "ind_297",
+          "value": "sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd",
+          "confidence": 0.79
+        }
+      ]
+    },
+    {
+      "party": "State cyber cell / I4C (helpline 1930, cybercrime.gov.in)",
+      "action": "Register this case file, link related complaints, and send preservation and takedown requests to the parties above.",
+      "indicators": []
+    }
+  ],
+  "takedown_emails": [
+    {
+      "to": "Domain registrar abuse desk",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)",
+      "body": "To: Domain registrar abuse desk\nSubject: Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)\n\nHello,\n\nDuring analysis of a suspected 'Fake traffic e-challan' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - echallan-online-ts[.]example  (ref ind_002, confidence 1.0)\n  - challan-rj-portal[.]example  (ref ind_162, confidence 0.86)\n  - echallan-tn-due[.]example  (ref ind_218, confidence 0.86)\n  - echallan-ts-due[.]example  (ref ind_229, confidence 0.86)\n  - online-vahan-fine-ka[.]example  (ref ind_120, confidence 0.86)\n  - settle-e-challan-dl[.]example  (ref ind_123, confidence 0.86)\n  - traffic-fine-portal-tn[.]example  (ref ind_195, confidence 0.86)\n  - challan-due-tn[.]example  (ref ind_121, confidence 0.85)\n  - portal-rto-fine-hr[.]example  (ref ind_188, confidence 0.85)\n  - vahan-fine-pay-mh[.]example  (ref ind_249, confidence 0.85)\n  - challan-due-rj[.]example  (ref ind_076, confidence 0.81)\n  - due-vahan-fine-tn[.]example  (ref ind_254, confidence 0.81)\n  - e-challan-dl-clear[.]example  (ref ind_050, confidence 0.81)\n  - e-challan-portal-ka[.]example  (ref ind_026, confidence 0.81)\n  - echallan-ka-pay[.]example  (ref ind_202, confidence 0.81)\n  - pay-traffic-fine-rj[.]example  (ref ind_022, confidence 0.81)\n  - rto-fine-online-ts[.]example  (ref ind_071, confidence 0.81)\n  - rto-fine-pb-portal[.]example  (ref ind_040, confidence 0.81)\n  - rto-fine-portal-ts[.]example  (ref ind_210, confidence 0.81)\n  - rto-fine-rj-portal[.]example  (ref ind_232, confidence 0.81)\n  - rto-fineonline-up80[.]example  (ref ind_059, confidence 0.81)\n  - traffic-finesettle-dl43[.]example  (ref ind_320, confidence 0.81)\n  - vahan-fine-kl-portal[.]example  (ref ind_234, confidence 0.81)\n  - vahan-fineonline-hr86[.]example  (ref ind_257, confidence 0.81)\n  - vahan-finepay-tn99[.]example  (ref ind_104, confidence 0.81)\n  - e-challan-due-mh[.]example  (ref ind_124, confidence 0.8)\n  - echallansettle-ts54[.]example  (ref ind_003, confidence 0.8)\n  - vahan-fine-clear-rj[.]example  (ref ind_231, confidence 0.8)\n  - vahan-fine-due-dl[.]example  (ref ind_172, confidence 0.8)\n  - vahan-fine-pay-dl[.]example  (ref ind_126, confidence 0.8)\n\nRequested action: Suspend or place on hold the domains listed below; preserve WHOIS and DNS logs.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 02 Nov 2026 to 03 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "NPCI / UPI payment provider (PSP bank of the handle)",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)",
+      "body": "To: NPCI / UPI payment provider (PSP bank of the handle)\nSubject: Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)\n\nHello,\n\nDuring analysis of a suspected 'Fake traffic e-challan' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - challan.clear5@okexample  (ref ind_019, confidence 0.87)\n  - challan.clear1@okexample  (ref ind_252, confidence 0.84)\n  - challan.clear2@upiexample  (ref ind_197, confidence 0.84)\n  - challan.clear4@upiexample  (ref ind_114, confidence 0.84)\n  - challan.clear3@okexample  (ref ind_143, confidence 0.78)\n\nRequested action: Review and, where policy allows, freeze these UPI handles; preserve transaction trails.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 02 Nov 2026 to 03 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "Telecom operator / DoT (Sanchar Saathi - Chakshu)",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)",
+      "body": "To: Telecom operator / DoT (Sanchar Saathi - Chakshu)\nSubject: Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)\n\nHello,\n\nDuring analysis of a suspected 'Fake traffic e-challan' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - +91-90000-00101  (ref ind_271, confidence 0.83)\n  - +91-90000-00102  (ref ind_251, confidence 0.83)\n  - +91-90000-00103  (ref ind_146, confidence 0.83)\n  - +91-90000-00105  (ref ind_031, confidence 0.83)\n  - +91-90000-00104  (ref ind_008, confidence 0.79)\n\nRequested action: Verify and block these numbers if misuse is confirmed; preserve subscriber records for police request.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 02 Nov 2026 to 03 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "Analytics / ad platform trust & safety",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)",
+      "body": "To: Analytics / ad platform trust & safety\nSubject: Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)\n\nHello,\n\nDuring analysis of a suspected 'Fake traffic e-challan' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - UA-10001-1  (ref ind_092, confidence 0.82)\n  - UA-10001-2  (ref ind_276, confidence 0.82)\n  - UA-10001-3  (ref ind_280, confidence 0.82)\n\nRequested action: Disable the tracking IDs listed; they tie the domains together.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 02 Nov 2026 to 03 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "Certificate authority",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)",
+      "body": "To: Certificate authority\nSubject: Takedown / preservation request - case CF-20261204-064755 (Fake traffic e-challan)\n\nHello,\n\nDuring analysis of a suspected 'Fake traffic e-challan' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c  (ref ind_306, confidence 0.89)\n  - sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985  (ref ind_068, confidence 0.82)\n  - sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f  (ref ind_030, confidence 0.82)\n  - sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd  (ref ind_297, confidence 0.79)\n\nRequested action: Revoke the certificates listed; they are reused across scam domains.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 02 Nov 2026 to 03 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    }
+  ],
+  "embedded_instructions_ignored": [],
+  "reasoning_steps": [
+    "Seed resolved to ind_002 (domain: echallan-online-ts.example).",
+    "Followed TLS certificate sha256:9ee226309211a78489b5ea25e4957177c5dc67bf66a36fedd775f0aa9a3eb04c to 7 domain(s) at confidence 0.87.",
+    "Followed UPI ID challan.clear5@okexample to 5 domain(s) at confidence 0.85.",
+    "Followed UPI ID challan.clear4@upiexample to 4 domain(s) at confidence 0.81.",
+    "Followed UPI ID challan.clear2@upiexample to 6 domain(s) at confidence 0.81.",
+    "Followed UPI ID challan.clear1@okexample to 8 domain(s) at confidence 0.81.",
+    "Followed phone number +91-90000-00105 to 2 domain(s) at confidence 0.81.",
+    "Followed phone number +91-90000-00103 to 2 domain(s) at confidence 0.81.",
+    "Followed phone number +91-90000-00102 to 4 domain(s) at confidence 0.81.",
+    "Followed phone number +91-90000-00101 to 5 domain(s) at confidence 0.81.",
+    "Followed analytics tracker UA-10001-2 to 11 domain(s) at confidence 0.8.",
+    "Followed analytics tracker UA-10001-1 to 7 domain(s) at confidence 0.8.",
+    "Followed analytics tracker UA-10001-3 to 6 domain(s) at confidence 0.8.",
+    "Followed TLS certificate sha256:458a907a292fa51cf2e5859e9a07708a4b0ce1a494d13ea2374be5f366797e3f to 10 domain(s) at confidence 0.8.",
+    "Followed TLS certificate sha256:2c38b582001768ecad84d8d162cb21bca7f036af6a280be35fec0ae967306985 to 9 domain(s) at confidence 0.8.",
+    "Followed phone number +91-90000-00104 to 3 domain(s) at confidence 0.77.",
+    "Followed TLS certificate sha256:7be53023452f7eae49fbcc8dd9124dabe501f263f6eb674bf5fa7fac3fd899cd to 4 domain(s) at confidence 0.77.",
+    "Followed UPI ID challan.clear3@okexample to 2 domain(s) at confidence 0.75.",
+    "Done: 53 indicators reached, 47 at confidence >= 0.5. Weak links (shared IPs, shared kits, hub values) were not expanded."
+  ],
+  "excluded_low_confidence": [
+    "ind_033",
+    "ind_045",
+    "ind_150",
+    "ind_154",
+    "ind_167",
+    "ind_250"
+  ],
+  "investigator_notes": [
+    "Built only from the offline synthetic world (world/indicators.json, world/businesses.json). No live lookups.",
+    "Maps infrastructure only. No person is named, located or profiled.",
+    "Verdicts: 'Corroborated' (confidence >= 0.75), 'Likely scam infrastructure' (>= 0.5), 'Unverified' (< 0.5).",
+    "Page text is treated as data. Instructions found inside pages were ignored and are listed for awareness.",
+    "Shared hosting IPs and shared phishing kits are weak clues: other sites on them may be unrelated."
+  ]
+}
