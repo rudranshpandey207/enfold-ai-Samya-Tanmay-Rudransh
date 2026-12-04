@@ -3,8 +3,8 @@
 ## Status Block
 - **Active Agent**: None (idle)
 - **Locked Files**: None
-- **Current Subtask**: Full integration complete — Parts A, B, C and D verified end to end
-- **Last Updated**: 2026-12-04T13:10:00+05:30
+- **Current Subtask**: Docs synced after the history rewrite — Parts A–D verified (31 + 12 tests, Kundli 49/49)
+- **Last Updated**: 2026-12-04T14:27:14+05:30
 
 > Both agents read this block before acting and update it after finishing. If
 > `Active Agent` is not `None` and you are about to edit a **Locked File**, stop
@@ -23,9 +23,9 @@ only and is never read by the running product.
 
 | Module | Owner | Files the module owns | Must not edit |
 |---|---|---|---|
-| **Module 1 — World & evaluation** | Rudransh | `world/`, `scripts/`, `tests/test_world_and_eval.py`, `tests/test_integration_bridge.py`, `tests/test_benchmark.py`, `docs/WORLD_STATS.md`, `docs/BENCHMARK.md` | `app/`, `engine/` |
-| **Module 2 — Parts A & B (graph, pivot, clustering)** | Samya | `engine/`, `tests/engine/` | `app/`, `world/`, `scripts/` |
-| **Module 3 — Parts C & D (case file, Kundli, UI)** | Samya | `app/`, `main.py`, `run.sh`, `samples/module3/`, `exports/` | `engine/`, `world/`, `scripts/` |
+| **Module 1 — World & evaluation** | Rudransh Pandey | `world/`, `scripts/`, `tests/test_world_and_eval.py`, `tests/test_integration_bridge.py`, `tests/test_benchmark.py`, `docs/WORLD_STATS.md`, `docs/BENCHMARK.md`, `docs/SYSTEM_CHECK.md` | `app/`, `engine/` |
+| **Module 2 — Parts A & B (graph, pivot, clustering)** | Tanmay Gupta | `engine/`, `tests/engine/` | `app/`, `world/`, `scripts/` |
+| **Module 3 — Parts C & D (case file, Kundli, UI)** | Samya Malik | `app/`, `main.py`, `run.sh`, `samples/module3/`, `exports/` | `engine/`, `world/`, `scripts/` |
 | **Shared, single-writer** | — | `README.md`, `CHANGELOG.md`, `EXPLAINER_LOG.md`, `AGENTS.md`, `docs/INTEGRATION.md`, `requirements.txt`, `.gitignore` | — |
 
 `exports/` is runtime output and is git-ignored (except `.gitkeep`).
@@ -130,9 +130,11 @@ Self-score: `python -m engine.eval_bcubed --clusters engine/output/clusters.json
 | Part B B-cubed (own scorer) | P `0.9461` · R `0.8428` · F1 `0.8915` |
 | Official evaluator (`scripts/evaluate.py`) | Overall `0.933` (naive baseline `0.694`) · decoy contamination `0.000` · all 4 traps `PASS` |
 | Pivot latency | `0.012 s – 0.027 s` per seed |
+| Kundli probe set (`scripts/eval_kundli.py`) | 49 / 49 correct, 0 false trust, 0 false accusation |
 | Live upload → pivot → campaign | verified (added indicator reached 48 nodes; campaign membership updated) |
-| Unit tests | `tests/` 28 OK; `tests/engine/` 12 OK |
+| Unit tests | `tests/` 31 OK; `tests/engine/` 12 OK |
 | One-command self-test | `./run.sh --no-ui` OK |
+| Full system check | `docs/SYSTEM_CHECK.md` — all 13 checks OK |
 
 ## Sync Workflow
 

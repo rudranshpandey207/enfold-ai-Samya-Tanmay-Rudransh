@@ -82,3 +82,19 @@
   `PASS`.
 - Live-ingest check: new indicator added → graph 335 nodes → pivot reached 48
   nodes → campaign membership updated to 273.
+
+## [Docs | Samya] — README, ownership & system-check sync (2026-12-04)
+### Changed
+- `README.md`: documented the rewritten-history state, corrected module
+  ownership from the commit history (Module 1 Rudransh, Module 2 Tanmay,
+  Module 3 Samya), updated test counts to 31 + 12, added the Kundli probe set
+  (`49/49`), the full system check, `scripts/eval_kundli.py`,
+  `docs/SYSTEM_CHECK.md`, the optional-Flask note, and a one-time
+  reset/re-clone note for old clones.
+- `AGENTS.md`: matched the README ownership, updated the verified state
+  (31 + 12 tests, Kundli 49/49, 13-point system check) and refreshed the status
+  block.
+### Verified
+- `tests/` 31 OK; `tests/engine/` 12 OK.
+- `./run.sh --no-ui` OK; `scripts/eval_kundli.py` 49/49.
+- Working tree clean and `main` aligned with the rewritten `origin/main`.

@@ -20,8 +20,9 @@ ever named, located or profiled.
 | **D — Business Kundli** | ✅ Verified business report with Found / Not found / Not checked fields, 0–100 trust score, calibrated verdict | `app/kundli.py` |
 | **UI + one-command start** | ✅ Pivot explorer, campaigns, case file, Kundli, live upload | `app/ui.py`, `main.py`, `run.sh` |
 
-Parts **B** and **C** are the primary ownership of this module set; A and D are
-integrated around them so the demo is end to end.
+Parts **A & B** live in `engine/` (Tanmay Gupta); Parts **C & D** live in
+`app/` (Samya Malik). The integration layer, tests and docs are shared so the
+whole flow works end to end.
 
 ## Results on the committed world (334 indicators, 5 planted campaigns)
 
@@ -35,6 +36,8 @@ integrated around them so the demo is end to end.
 | Traps | **all 4 PASS** (shared kit not merged, shared hosting not absorbed, injected decoy excluded, injected scam page still clustered) |
 | Pivot latency | `0.012 s – 0.027 s` per seed |
 | Kundli on the fake “SEBI-registered” message | **`Likely impersonation`, 35 / 100** |
+| Kundli probe set (49 probes) | **49 / 49 correct**, 0 false trust, 0 false accusation |
+| Full system check | [`docs/SYSTEM_CHECK.md`](docs/SYSTEM_CHECK.md) — world, both scorers, adapter, ingest, case files, Kundli, UI and API all OK |
 
 ---
 
@@ -85,6 +88,12 @@ print(export_json(c)); print(export_pdf(c))"
 
 # Part D — Business Kundli
 python -c "from app.kundli import check; print(check('Kaveri Capital Advisory - SEBI Reg INA000000101. Guaranteed returns. Pay kaveri.advisory.payout3@okexample'))"
+
+# Part D — full probe evaluation (49 probes: impersonation, injection, legit, official)
+python scripts/eval_kundli.py
+
+# All-modules system check (world → engine → evaluator)
+python scripts/run_pipeline.py --skip-generate --cluster-cmd "python -m engine.clustering"
 ```
 
 ### Tests
@@ -94,7 +103,8 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests/engine -v
 ```
 
-Expected: **28 OK** (integration/world) and **12 OK** (engine).
+Expected: **31 OK** (integration/world, including the all-modules bridge) and
+**12 OK** (engine).
 
 ---
 
@@ -155,9 +165,9 @@ app/*                  ──never──► answer_key.json
 │   ├── businesses.json     #   10+ fictional businesses
 │   ├── answer_key.json     #   ground truth, scoring only
 │   └── samples/
-├── scripts/                # Module 1 — generator, evaluator, benchmark, pipeline
-├── tests/                  # integration + engine tests
-├── docs/                   # integration contract, benchmark, demo scenarios
+├── scripts/                # Module 1 — generator, evaluator, benchmark, pipeline, Kundli probes
+├── tests/                  # integration + engine tests (31 + 12)
+├── docs/                   # integration contract, system check, benchmark, demo scenarios
 ├── samples/module3/        # committed example case files and Kundli reports
 ├── exports/                # generated case files (git-ignored)
 ├── main.py                 # cross-platform one-command entrypoint
@@ -168,11 +178,14 @@ app/*                  ──never──► answer_key.json
 
 ### Module ownership
 
+Based on the commit history:
+
 | Module | Folders | Owner |
 |---|---|---|
-| 1 — World & evaluation | `world/`, `scripts/` | Rudransh |
-| 2 — Parts A & B | `engine/`, `tests/engine/` | Samya |
-| 3 — Parts C & D | `app/`, `main.py`, `run.sh`, `exports/` | Samya |
+| 1 — World, evaluator, benchmark | `world/`, `scripts/` | Rudransh Pandey |
+| 2 — Parts A & B (pivot + clustering) | `engine/`, `tests/engine/` | Tanmay Gupta |
+| 3 — Parts C & D (case file, Kundli, UI) | `app/`, `main.py`, `run.sh`, `samples/module3/` | Samya Malik |
+| Integration, shared fixes, docs | `app/engine_adapter.py`, `docs/`, root docs | Samya Malik + Rudransh Pandey |
 
 See [`AGENTS.md`](AGENTS.md) for coordination rules and [`docs/INTEGRATION.md`](docs/INTEGRATION.md)
 for the frozen interface contract.
@@ -273,7 +286,8 @@ adapter falls back to `app/mock_stubs.py` and the sidebar says so.
 | Symptom | Fix |
 |---|---|
 | `ModuleNotFoundError: No module named 'engine'` | Run commands from the repo root, or use `./run.sh`. |
-| `Missing networkx / flask / streamlit / reportlab` | `./run.sh` installs `requirements.txt`; or `.venv/bin/pip install -r requirements.txt`. |
+| `Missing networkx / streamlit / reportlab` | `./run.sh` installs `requirements.txt`; or `.venv/bin/pip install -r requirements.txt`. |
+| `No module named 'flask'` (only `engine/api.py`) | Flask is optional and not in `requirements.txt`: `.venv/bin/pip install flask`. The UI does not need it. |
 | Sidebar says `mock (Module 2 not found)` | `engine/` is not importable; confirm you are in the repo root and the files exist. |
 | Campaigns look wrong after editing `world/` | Regenerate Part B outputs: `python -m engine.clustering --out engine/output/clusters.json` then `python -m engine.eval_bcubed …`. |
 | World validation fails | `python scripts/generate_world.py` regenerates the default world. |
@@ -287,6 +301,7 @@ adapter falls back to `app/mock_stubs.py` and the sidebar says so.
 - **`CHANGELOG.md`** — append-only history of changes, tagged by module/author.
 - **`EXPLAINER_LOG.md`** — plain-English “what changed and why”, mapped to the changelog.
 - **`docs/INTEGRATION.md`** — frozen cross-module contract.
+- **`docs/SYSTEM_CHECK.md`** — 13-point end-to-end check of all three modules.
 - **`README.md`** — this guide.
 
 Sync workflow for teammates and agents:
@@ -298,6 +313,11 @@ git pull --rebase origin main
 python -m unittest discover -s tests -v
 python -m unittest discover -s tests/engine -v
 ```
+
+> **After the 2026-12-04 history rewrite:** commit hashes changed. An existing
+> clone must be refreshed once with `git fetch origin && git reset --hard
+> origin/main` (or re-cloned); a fresh clone needs nothing special. Do not
+> `git pull` an old clone, or it will duplicate the rewritten history.
 
 If you change the world, regenerate `engine/output/clusters.json` and
 `engine/output/score.json` so the UI’s Part B number stays honest, then append

@@ -57,3 +57,22 @@
   B-cubed F1 `0.8915`, official score `0.933`, 28 + 12 tests OK, and a new
   indicator uploaded live reached 48 pivot nodes and joined a campaign
   immediately.
+
+## [Docs | Samya] — README & ownership sync after the history rewrite
+- **What changed:** `README.md` and `AGENTS.md` now show the current state:
+  accurate owners from the commit history (Rudransh → `world/` + `scripts/`,
+  Tanmay → `engine/`, Samya → `app/`), 31 + 12 passing tests, the Kundli probe
+  result (`49/49`), the new `scripts/eval_kundli.py` and
+  `docs/SYSTEM_CHECK.md`, and the optional Flask requirement for the API.
+  The sync section warns that clones made before the 2026-12-04 history
+  rewrite must be reset or re-cloned once.
+- **Why:** The history rewrite changed every commit hash, and teammates'
+  latest work (Kundli probe evaluator, adapter rewrite, system check) had
+  landed after the README was written. Old numbers and owners would have
+  misled both teammates and evaluators.
+- **How it affects other modules:** Documentation only — no code or contracts
+  changed. `world/`, `engine/` and `app/` behave exactly as before; the README
+  now points to the system check and probe scripts that already exist.
+- **Proof:** `tests/` 31 OK, `tests/engine/` 12 OK, `./run.sh --no-ui` OK,
+  `scripts/eval_kundli.py` 49/49, working tree clean and `main` equal to the
+  rewritten `origin/main`.
