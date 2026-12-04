@@ -98,6 +98,19 @@ def evaluate(pred: dict, key: dict) -> dict:
     r = tp / true_pairs if true_pairs else 0.0
     f1 = 2 * p * r / (p + r) if p + r else 0.0
 
+    # ---- B-cubed P/R/F1 (every indicator scored; decoys/benign are their own singleton class) ----
+    truth_class = {i: (label[i] if label[i] != BENIGN else f"__single__{i}") for i in truth}
+    class_size = Counter(truth_class.values())
+    bp = br = 0.0
+    for i in truth:
+        c = assign.get(i)
+        cl = members[c] if c else [i]
+        same = sum(1 for j in cl if truth_class[j] == truth_class[i])
+        bp += same / len(cl)
+        br += same / class_size[truth_class[i]]
+    bp, br = bp / len(truth), br / len(truth)
+    bf1 = 2 * bp * br / (bp + br) if bp + br else 0.0
+
     # ---- per-campaign best match ----
     per_campaign = {}
     for camp, ids in sorted(camp_members.items()):
@@ -156,6 +169,7 @@ def evaluate(pred: dict, key: dict) -> dict:
     report = {
         "n_indicators": len(truth), "n_clusters": len(members), "n_clustered": len(assign),
         "pairwise": {"precision": round(p, 4), "recall": round(r, 4), "f1": round(f1, 4)},
+        "bcubed": {"precision": round(bp, 4), "recall": round(br, 4), "f1": round(bf1, 4)},
         "per_campaign": per_campaign,
         "decoy_contamination": contamination,
         "traps": traps,
@@ -204,6 +218,8 @@ def print_report(rep: dict, name: str):
     print(f"\n=== Evaluation: {name} ===")
     print(f"clusters={rep['n_clusters']}  clustered={rep['n_clustered']}/{rep['n_indicators']}")
     print(f"pairwise  P={pw['precision']:.3f}  R={pw['recall']:.3f}  F1={pw['f1']:.3f}")
+    bc = rep["bcubed"]
+    print(f"B-cubed   P={bc['precision']:.3f}  R={bc['recall']:.3f}  F1={bc['f1']:.3f}")
     print("per campaign (best cluster):")
     for c, v in rep["per_campaign"].items():
         print(f"  {c:<15} P={v['precision']:.2f} R={v['recall']:.2f} fragments={v['fragments']} "

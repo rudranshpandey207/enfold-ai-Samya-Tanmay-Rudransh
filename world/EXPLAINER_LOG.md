@@ -49,3 +49,67 @@ It combines these into one score between 0 and 1.
 - nothing calls the internet
 
 **Data fixes:** innocent websites no longer share security certificates across unrelated servers. That was unrealistic and accidentally glued different gangs together. Every scam phone number and UPI ID is now actually used by a scam site. The fake loan company's website now shares tracking code with the loan-app gang, so there's a real technical trail to follow, not just matching words on the page.
+
+## 2026-12-04 — Automatic checks on every push (CI)
+
+**What we added:** a GitHub Actions workflow. Every time anyone pushes, GitHub runs our checks on fresh Windows and Linux machines and shows a ✅ or ❌ next to the commit.
+
+**What it checks:**
+- the data is valid
+- the JSON files in the repo are exactly what the generator produces, so nobody edited them by hand or forgot to regenerate
+- all tests pass
+- the full pipeline runs
+
+**Bug it caught straight away:** the small sample answer key could come out in a slightly different order on different runs, because Python shuffles some internal orderings at random. Same data, different file, which would have made the "data matches generator" check fail at random. We now sort it, and a new test makes sure it never happens again. We also force Unix line endings, so files made on Windows match files made on Linux.
+
+## 2026-12-04 — Difficulty levels (easy / normal / hard)
+
+**What we added:** a switch that makes the fake world easier or harder to solve.
+
+**Why:** a single fixed dataset can't show how good a detector really is. Maybe it only works because the data is easy. Running the same detector on three levels shows whether it holds up.
+
+**What "hard" does:**
+- Scam pages show their tracking code, UPI ID and phone number less often, so there are fewer clues to connect them.
+- There are twice as many innocent sites sharing servers with scammers.
+- Most importantly, a **shared CDN**: many websites, scam and innocent, sit behind the same big delivery-network IP address, just like on the real internet. A tool that says "same IP = same gang" now glues every gang together.
+
+**Result:** the naive tool drops from 0.694 on normal to 0.313 on hard. A smarter tool that looks at certificates, trackers, UPI IDs, phones and kits, rather than just IPs, should hold up much better. That comparison is a strong slide for the demo.
+
+**Safety:** the normal world that teammates already use did not change at all. Easy and hard worlds are created on demand and never committed.
+
+## 2026-12-04 — Dataset stats report
+
+**What we added:** `world_stats.py`, which prints a summary of the fake world, and `docs/WORLD_STATS.md`, the same summary as a readable page on GitHub.
+
+**Why:** judges and teammates can see in 30 seconds what's in the data without opening a 300-item JSON file. It also produces numbers for the slides.
+
+**An interesting finding it shows:** the single most "connected" clue in the whole dataset is the phishing kit `kit_phishpro_v3`, which 60 domains share. A naive tool would treat those 60 as one gang, but they're actually two different gangs (KYC and courier) who bought the same kit. That's exactly the trap we planted, and the report makes it visible.
+
+**Safe by design:** it only reads the public files, never the answer key, so anyone can run it, including Module 2 code.
+
+## 2026-12-04 — Demo scenarios
+
+**What we added:** `docs/DEMO_SCENARIOS.md`, a script for the presentation. It walks through 8 traps in the data, each with the exact ids to point at, what the naive tool gets wrong and what our system should do instead.
+
+**Highlights:**
+- Two gangs share one phishing kit, and the naive tool merges 111 indicators into one fake "gang".
+- An innocent bakery shares a server with loan-app scammers.
+- Two web pages try to give orders to an AI.
+- A real firm's registration numbers are copied by scammers.
+- Two different shops are both called "Shree Ganesh Traders". The naive tool even drags the Pune one into a scam gang, because it shares a web host with the fake loan company.
+
+**Why there's a test for a document:** if someone changes the data later, the ids in the demo could quietly become wrong and we'd find out on stage. The test checks every id/domain pair in the doc against the real data and fails if they no longer match.
+
+**Note:** this doc reveals the answers, so it's for humans only. Module 2 code must never use it.
+
+## 2026-12-04 — Connecting Module 3 and fixing a false alarm
+
+**What happened:** our teammate pushed Module 3, the app that turns findings into case files and "Business Kundli" reports. When we ran our tests on the combined code, the "nobody reads the answer key" check failed. But Module 3 wasn't cheating. Its files just contain sentences like "this app never reads the answer key". The old check was a simple text search, so it couldn't tell a promise from a violation.
+
+**The fix:** the check now reads the code's structure, the way Python itself does. It ignores comments and descriptions and only fails when real code points at the answer-key file. We tested it both ways: Module 3 passes, and a deliberately planted real leak is still caught.
+
+**The bridge:** Module 3 asks for gang lists by calling Python functions. Our scoring tool reads a file. `engine_to_clusters.py` connects the two, so we can score exactly what the app shows users, whether that's the real Module 2 engine or Module 3's temporary stand-in.
+
+**Result:** Module 3's stand-in already scores 0.976 (vs 0.694 for the naive tool) and 0.958 on the hard world, passing every trap. That's the bar the real Module 2 engine should meet or beat.
+
+**B-cubed:** Module 2 plans to report a metric called B-cubed F1. We added it to our scorer, so the whole team quotes the same numbers from the same tool.
