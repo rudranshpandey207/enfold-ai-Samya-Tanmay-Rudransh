@@ -16,3 +16,4 @@ python -m unittest discover -s tests -v
 - **Phase 3**: Best-first pivot engine (`engine/pivot.py`) with weak-edge corroboration, hop/confidence cutoffs, and plain-English reasoning steps.
 - **Phase 4**: Campaign clustering (`engine/clustering.py`) with `python -m engine.clustering --out engine/output/clusters.json`.
 - **Phase 5**: B-cubed scorer (`engine/eval_bcubed.py`) — initial score on `world/indicators.json`: P=`0.9461`, R=`0.8428`, F1=`0.8915`.
+- **Phase 6**: Verified on `world/indicators.json` — `scripts/evaluate.py` overall score `0.933` (baseline `0.694`), decoy contamination `0.000`, all traps `PASS`, `pivot_query` `< 0.03s`.

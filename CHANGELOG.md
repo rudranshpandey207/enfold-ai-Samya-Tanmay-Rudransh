@@ -28,3 +28,9 @@
 ### Added
 - `engine/eval_bcubed.py`: per-item B-cubed precision, recall, and F1 scorer (treats `campaign_id=null` decoys as singleton truth classes), CLI with fallback to `engine/mock_answer_key.json`, writes `engine/output/score.json`.
 - `tests/engine/test_eval_bcubed.py`: hand-computed B-cubed unit test.
+
+## [Module-2 | Antigravity] — Phase 6: Real Data Integration (2026-12-04)
+### Verified
+- `world/indicators.json` (334 indicators): B-cubed P=`0.9461`, R=`0.8428`, F1=`0.8915`.
+- `scripts/evaluate.py`: Overall score `0.933` (vs baseline `0.694`), pairwise P=`1.000`, decoy contamination `0.000`, all 4 traps `PASS`, prompt injection P=`1.0`, R=`1.0`.
+- `pivot_query` verified on 5 seeds (domain, UPI, phone) in `0.012s–0.027s` each.
