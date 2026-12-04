@@ -75,6 +75,36 @@ there is no model call, no live lookup and no randomness at query time.
 | Whole-workflow test (`tests/test_workflow.py`) | **10 / 10 OK** — world → pivot → campaigns → score → case file → Kundli → ingest → UI |
 | Full system check | [`docs/SYSTEM_CHECK.md`](docs/SYSTEM_CHECK.md) — world, both scorers, adapter, ingest, case files, Kundli, UI and API all OK |
 
+### How the scores are calculated
+
+- **B-cubed precision / recall / F1** — for every indicator, compare its
+  predicted group with its true group, then average over all indicators.
+  Decoys with no campaign are treated as their own singleton class, so pulling
+  one into a scam cluster hurts precision.
+- **Pairwise F1** — of all same-campaign pairs, how many were kept together,
+  and of all different-campaign pairs, how many were kept apart.
+- **Decoy contamination** — the share of planted decoys wrongly placed inside
+  a scam cluster. Lower is better; the committed world scores `0.000`.
+- **Traps** — four pass/fail checks: shared kit not merged, shared hosting not
+  absorbed, injected decoy excluded, injected scam page still clustered.
+- **Official evaluator overall score** —
+  `0.6 × pairwise F1 + 0.25 × (1 − contamination) + 0.15 × traps passed`.
+  The committed world scores `0.933` against a `0.694` naive baseline.
+
+### Glossary
+
+| Term | Meaning |
+|---|---|
+| **Indicator** | One piece of infrastructure: domain, IP, UPI ID, phone, certificate hash, tracker ID or phishing-kit hash. |
+| **Seed** | The single indicator an investigator starts from. |
+| **Pivot** | Expanding from a seed along shared clues to find the operation. |
+| **Campaign** | A group of indicators that belong to the same operation. |
+| **Decoy** | A deliberately confusing item: a legit business on the same host, a parked domain, or two gangs sharing one kit. |
+| **Weak clue** | A share that is common and not specific on its own, such as hosting IP. |
+| **B-cubed F1** | Per-indicator clustering score (precision and recall averaged per item). |
+| **Case file** | The PDF/JSON evidence pack with summary, indicators, timeline and actions. |
+| **Business Kundli** | The business verification report with Found / Not found / Not checked fields and a 0–100 trust score. |
+
 ---
 
 ## Run locally (one command)
