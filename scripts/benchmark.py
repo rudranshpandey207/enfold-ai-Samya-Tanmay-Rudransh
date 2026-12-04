@@ -133,6 +133,9 @@ def to_markdown(res: dict) -> str:
 
 
 def main(argv=None) -> int:
+    # Windows consoles/CI default to cp1252, which can't print the table's arrows (e.g. '↓').
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description="Seed-sweep benchmark for clustering engines.")
     ap.add_argument("--engine", action="append", dest="engines",
                     help="baseline | app | cmd:<command>  (repeatable; default: baseline + app)")

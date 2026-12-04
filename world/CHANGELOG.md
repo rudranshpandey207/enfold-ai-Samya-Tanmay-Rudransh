@@ -1,5 +1,9 @@
 # Module 1 Changelog
 
+## [1.7.1] — 2026-12-04
+### Fixed
+- Windows CI failed in `tests/test_benchmark.py` (it passed on Linux). `benchmark.py` prints the results table, which contains "↓". The Windows console encoding (cp1252) can't print that character, so the run crashed with `UnicodeEncodeError`. `benchmark.main()` now sets stdout to replace characters it can't print. Reproduced with `PYTHONIOENCODING=cp1252` and verified that the fix works.
+
 ## [1.7.0] — 2026-12-04
 ### Merged
 - Module 2's engine (`engine/`) is merged into `main`. Resolved the merge conflicts in `tests/test_integration_bridge.py`, `world/CHANGELOG.md` and `world/EXPLAINER_LOG.md` by keeping Module 1's side; the other side had added nothing there.
