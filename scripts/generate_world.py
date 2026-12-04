@@ -230,14 +230,33 @@ def empty_attrs() -> dict:
 
 
 class World:
-    def __init__(self, seed: int, difficulty: str = "normal"):
+    def __init__(self, seed: int, difficulty: str = "normal", jitter: bool = False):
         self.seed = seed
         self.difficulty = difficulty
-        self.cfg = DIFFICULTY[difficulty]
+        self.jitter = jitter
+        self.cfg = dict(DIFFICULTY[difficulty])
         self.rng = random.Random(seed)
         self.items: list[dict] = []          # internal records (with labels)
         self.by_value: dict[tuple, dict] = {}
         self.used_domains: set[str] = set()
+        # Structural jitter (benchmark only): a SEPARATE rng so the default world stays byte-identical.
+        self.jr = random.Random(seed * 7919 + 13) if jitter else None
+        if jitter:
+            jr = self.jr
+            for k in ("p_tracker", "p_upi", "p_phone"):
+                self.cfg[k] = min(0.98, max(0.2, self.cfg[k] + jr.uniform(-0.12, 0.12)))
+            for k in ("n_shared_hosting", "n_subnet", "n_cdn_benign"):
+                self.cfg[k] = max(1 if self.cfg[k] else 0, round(self.cfg[k] * jr.uniform(0.5, 1.6)))
+            if self.cfg["cdn_share"]:
+                self.cfg["cdn_share"] = min(0.45, max(0.1, self.cfg["cdn_share"] + jr.uniform(-0.1, 0.15)))
+
+    def pool_sizes(self) -> dict:
+        """Per-campaign pool sizes; fixed unless jitter is on."""
+        if not self.jitter:
+            return POOL_SIZES
+        jr = self.jr
+        return {"domain": jr.randint(20, 40), "ip": jr.randint(3, 8), "cert_hash": jr.randint(2, 6),
+                "tracker_id": jr.randint(2, 5), "upi": jr.randint(3, 8), "phone": jr.randint(3, 8)}
 
     # internal record -> {"type","value","first_seen","last_seen","attributes", + labels}
     def add(self, typ: str, value: str, attrs: dict, label: dict, seen: tuple[str, str] | None = None) -> dict:
@@ -278,20 +297,21 @@ class World:
 def build_campaign(w: World, c: dict, kit_recs: dict):
     rng, seed = w.rng, w.seed
     lab = {"campaign_id": c["id"], "role": "scam_infra"}
+    sizes = w.pool_sizes()
     net = ipaddress.ip_network(c["net"])
-    hosts = rng.sample(range(c["ip_hosts"][0], c["ip_hosts"][1]), POOL_SIZES["ip"])
+    hosts = rng.sample(range(c["ip_hosts"][0], c["ip_hosts"][1]), sizes["ip"])
     ips = [w.add("ip", str(net.network_address + hst), {**empty_attrs(), "ip": str(net.network_address + hst),
                                                          "hosting_provider": c["provider"]}, lab) for hst in hosts]
     for r in ips:
         r["attributes"]["ip"] = r["value"]
     certs = [w.add("cert_hash", "sha256:" + h(seed, c["id"], "cert", i), {**empty_attrs()}, lab)
-             for i in range(POOL_SIZES["cert_hash"])]
+             for i in range(sizes["cert_hash"])]
     trackers = [w.add("tracker_id", f"UA-{c['tracker_base']}-{i + 1}", {**empty_attrs()}, lab)
-                for i in range(POOL_SIZES["tracker_id"])]
+                for i in range(sizes["tracker_id"])]
     upis = [w.add("upi", f"{c['upi_prefix']}{i + 1}{UPI_HANDLES[i % 2]}", {**empty_attrs()}, lab)
-            for i in range(POOL_SIZES["upi"])]
+            for i in range(sizes["upi"])]
     phones = [w.add("phone", f"+91-90000-{c['phone_block']:03d}{i + 1:02d}", {**empty_attrs()}, lab)
-              for i in range(POOL_SIZES["phone"])]
+              for i in range(sizes["phone"])]
     for r in certs: r["attributes"]["cert_hash"] = r["value"]
     for r in trackers: r["attributes"]["tracker_id"] = r["value"]
     for r in upis: r["attributes"]["upi_id"] = r["value"]
@@ -299,7 +319,7 @@ def build_campaign(w: World, c: dict, kit_recs: dict):
 
     kit = kit_recs[c["kit"]]
     domains = []
-    for i in range(POOL_SIZES["domain"]):
+    for i in range(sizes["domain"]):
         d = w.unique_domain(c["words"], c["suffixes"])
         # first domains walk every pool item once, so no scam indicator is left orphaned
         pick = (lambda pool, p: pool[i] if i < len(pool) else (rng.choice(pool) if rng.random() < p else None))
@@ -320,8 +340,9 @@ def build_campaign(w: World, c: dict, kit_recs: dict):
     return domains
 
 
-def build_world(seed: int, difficulty: str = "normal") -> World:
-    w = World(seed, difficulty)
+def build_world(seed: int, difficulty: str = "normal", jitter: bool = False) -> World:
+    """jitter=True also varies pool sizes, attribute rates and decoy counts per seed (used by benchmark.py)."""
+    w = World(seed, difficulty, jitter)
     rng = w.rng
 
     # kit indicators first; shared kit gets no campaign_id

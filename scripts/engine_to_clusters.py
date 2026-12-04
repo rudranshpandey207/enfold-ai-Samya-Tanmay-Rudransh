@@ -24,6 +24,23 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 
+def campaigns_to_clusters(campaigns: list[dict]) -> tuple[list[dict], list[str]]:
+    """Largest campaign first; an id already used by an earlier campaign is dropped (contract: one cluster per id)."""
+    seen, clusters, dupes = set(), [], []
+    for n, c in enumerate(sorted(campaigns, key=lambda c: -len(c["indicator_ids"])), 1):
+        ids = []
+        for i in c["indicator_ids"]:
+            if i in seen:
+                dupes.append(i)
+            elif i not in ids:
+                ids.append(i)
+        seen.update(ids)
+        if ids:
+            clusters.append({"cluster_id": str(c.get("campaign_id") or f"c{n}"), "indicator_ids": ids,
+                             "label": str(c.get("label", ""))})
+    return clusters, dupes
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Export the app engine's campaigns as clusters.json")
     ap.add_argument("--world", type=Path, default=ROOT / "world")
@@ -38,20 +55,7 @@ def main(argv=None) -> int:
 
     world = World.load(args.world)
     engine = Engine(world)
-    campaigns = sorted(engine.campaigns(), key=lambda c: -len(c["indicator_ids"]))
-
-    seen, clusters, dupes = set(), [], []
-    for n, c in enumerate(campaigns, 1):
-        ids = []
-        for i in c["indicator_ids"]:
-            if i in seen:
-                dupes.append(i)
-            elif i not in ids:
-                ids.append(i)
-        seen.update(ids)
-        if ids:
-            clusters.append({"cluster_id": str(c.get("campaign_id") or f"c{n}"), "indicator_ids": ids,
-                             "label": str(c.get("label", ""))})
+    clusters, dupes = campaigns_to_clusters(engine.campaigns())
     flagged = sorted(d["id"] for d in world.domains() if find_injections(d["attributes"].get("page_text")))
     out = {"schema_version": "1.0.0", "producer": f"app-engine ({engine.campaign_source})",
            "clusters": clusters, "flagged_prompt_injection": flagged}
