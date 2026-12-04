@@ -4,3 +4,8 @@
 - **What changed:** Built `engine/mock_data.py`, `engine/mock_answer_key.json`, `engine/loader.py`, and unit tests in `tests/engine/test_mock_and_loader.py`.
 - **Why:** Allows Module 2 (graph builder, pivot engine, clustering, and B-cubed evaluation) to be developed and tested independently with realistic decoys (shared hosting IP, shared phishing kit, multi-step A→B→C chain) while also seamlessly loading `world/indicators.json` when present.
 - **How it affects other modules:** No changes to `world/` or `scripts/`. `load_indicators()` provides a single clean entry point for downstream Module 2 components.
+
+## [Module-2 | Antigravity] — Phase 2: Graph Builder
+- **What changed:** Added `engine/graph_builder.py` and `tests/engine/test_graph.py`.
+- **Why:** Turns raw indicator records into a weighted NetworkX graph without $O(N^2)$ all-pairs comparison by grouping on an inverted index, combining multiple shared clues via noisy-OR, and capping high-degree hubs (>25 nodes) so shared hosting/kits don't dominate.
+- **How it affects other modules:** Provides `build_graph()` and `add_indicators()` for Phase 3 (`pivot.py`), Phase 4 (`clustering.py`), and Module 3's `engine_adapter.py`.
