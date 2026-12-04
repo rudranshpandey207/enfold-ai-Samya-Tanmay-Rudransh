@@ -1,5 +1,18 @@
 # Module 1 Changelog
 
+## [1.8.0] — 2026-12-04
+### Added
+- `scripts/eval_kundli.py` scores Module 3's Kundli business checker against the answer key.
+  - Probe set: official messages, scam pages that copy a brand, honest businesses' own pages, a name shared by two firms (with and without GSTIN), and prompt-injection pages. All built from public files only; the key only decides what the right outcome is.
+  - Reports accuracy, **false-trust rate** (a scam called "Corroborated"; must be 0), **false-accusation rate** (an honest firm called "Likely impersonation") and impersonation recall.
+- Results on the full world (49 probes): accuracy 1.000, false trust 0, false accusation 0, impersonation recall 15/15. Also 1.000 on the sample, hard and easy worlds.
+- Probe sanity check: a checker that always gives the same verdict scores 0.41–0.49, so the probes are not trivially easy. This is now a test.
+- `run_pipeline.py` now also runs the Kundli score when Module 3 is present.
+- `docs/SYSTEM_CHECK.md`: the all-modules check, which records what was run and what it showed.
+### Fixed
+- **Integration bug: ingest.** `app/engine_adapter.Engine.ingest` called Module 2's `add_indicators(records)`, but the function's signature is `add_indicators(graph, records)`. Every upload in the UI's ingest tab logged "Module 2 ingest failed", and Module 2's pivot never saw the new records. The adapter now passes Module 2's shared pivot graph. A new record that shares a scam UPI now appears in the pivot (48 nodes) and in the campaign.
+- The answer-key guard allows `scripts/eval_kundli.py` (it is evaluation code).
+
 ## [1.7.1] — 2026-12-04
 ### Fixed
 - Windows CI failed in `tests/test_benchmark.py` (it passed on Linux). `benchmark.py` prints the results table, which contains "↓". The Windows console encoding (cp1252) can't print that character, so the run crashed with `UnicodeEncodeError`. `benchmark.main()` now sets stdout to replace characters it can't print. Reproduced with `PYTHONIOENCODING=cp1252` and verified that the fix works.

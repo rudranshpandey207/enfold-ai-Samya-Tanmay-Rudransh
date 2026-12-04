@@ -155,3 +155,18 @@ Everything passed except one thing.
 
 **Result:** on 15 generated worlds, the real engine scores about **0.93**, against **0.69** for the naive tool (and **0.31** for the naive tool on the hard level). It never mixed decoys into a gang and fell for none of the traps. Its one weakness is that it sometimes splits one gang into a few pieces. That is the next thing Module 2 can improve.
 
+## 2026-12-04 — Grading the business checker, and a full team check
+
+**What we did:** Module 3 has a "Kundli" tool. You paste a message, and it tells you if the business in it is genuine ("Corroborated"), can't be confirmed ("Unverified"), or is being faked ("Likely impersonation"). Until now, nothing measured whether it was right. We wrote an exam for it, made from our fake world:
+- real messages from real firms (it should trust these)
+- scam pages that copy a firm's name and registration number (it should flag these)
+- honest firms' own websites (it must not accuse these)
+- two different shops with the same name (it must not guess which one)
+- pages that try to sneak instructions to the AI (it must ignore them)
+
+The answer key is used only to mark the exam; the tool never sees it.
+
+**Result:** 49 out of 49. It never trusted a scam and never accused an honest firm. To make sure the exam isn't too easy, we also tested "lazy" checkers that always give the same answer. They score under 50%.
+
+**Full team check:** we then ran the whole system together: data → Module 2's engine → Module 3's app, PDF case files, the web UI, and Module 2's web API. Everything worked except one thing. Adding new indicators in the UI never reached Module 2's engine, because the app and the engine called the same function in different ways. After a one-place fix, a newly added scam site is now found by the engine and placed in the right gang.
+
