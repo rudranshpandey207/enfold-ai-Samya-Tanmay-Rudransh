@@ -1,0 +1,8 @@
+{
+  "n_items": 334,
+  "n_clusters": 22,
+  "bcubed_precision": 0.9461,
+  "bcubed_recall": 0.8428,
+  "bcubed_f1": 0.8915,
+  "key_used": "world\\answer_key.json"
+}

@@ -1,0 +1,36 @@
+# Explainer Log
+
+## [Module-2 | Antigravity] — Phase 1: Mock Data & Loader
+- **What changed:** Built `engine/mock_data.py`, `engine/mock_answer_key.json`, `engine/loader.py`, and unit tests in `tests/engine/test_mock_and_loader.py`.
+- **Why:** Allows Module 2 (graph builder, pivot engine, clustering, and B-cubed evaluation) to be developed and tested independently with realistic decoys (shared hosting IP, shared phishing kit, multi-step A→B→C chain) while also seamlessly loading `world/indicators.json` when present.
+- **How it affects other modules:** No changes to `world/` or `scripts/`. `load_indicators()` provides a single clean entry point for downstream Module 2 components.
+
+## [Module-2 | Antigravity] — Phase 2: Graph Builder
+- **What changed:** Added `engine/graph_builder.py` and `tests/engine/test_graph.py`.
+- **Why:** Turns raw indicator records into a weighted NetworkX graph without $O(N^2)$ all-pairs comparison by grouping on an inverted index, combining multiple shared clues via noisy-OR, and capping high-degree hubs (>25 nodes) so shared hosting/kits don't dominate.
+- **How it affects other modules:** Provides `build_graph()` and `add_indicators()` for Phase 3 (`pivot.py`), Phase 4 (`clustering.py`), and Module 3's `engine_adapter.py`.
+
+## [Module-2 | Antigravity] — Phase 3: Pivot Engine
+- **What changed:** Added `engine/pivot.py` and `tests/engine/test_pivot.py`.
+- **Why:** Given a single seed (domain, UPI, phone, or indicator ID), best-first expansion traces multi-hop scam infrastructure while blocking weak shared-hosting clues unless corroborated by a strong clue.
+- **How it affects other modules:** Implements `engine.pivot.pivot_query`, which Module 3's `app/engine_adapter.py` calls directly.
+
+## [Module-2 | Antigravity] — Phase 4: Clustering
+- **What changed:** Added `engine/clustering.py` and `tests/engine/test_clustering.py`.
+- **Why:** Groups scam infrastructure into campaigns without merging separate gangs that happen to buy the same phishing kit, and without pulling innocent shared-hosting sites into scam clusters.
+- **How it affects other modules:** Outputs `clusters.json` compatible with both `scripts/evaluate.py` (`cluster_id`, `indicator_ids`) and Module 3 (`cluster_campaigns`).
+
+## [Module-2 | Antigravity] — Phase 5: B-cubed Scorer
+- **What changed:** Added `engine/eval_bcubed.py` and `tests/engine/test_eval_bcubed.py`.
+- **Why:** Measures clustering quality (B-cubed P/R/F1) while keeping ground-truth reading strictly isolated to `eval_bcubed.py`.
+- **How it affects other modules:** Writes `engine/output/score.json` for Phase 6 tuning; no runtime module reads the answer key.
+
+## [Module-2 | Antigravity] — Phase 6: Real Data Integration
+- **What changed:** Ran clustering, B-cubed evaluation, official `scripts/evaluate.py`, and 5-seed `pivot_query` checks on `world/indicators.json`.
+- **Why:** Confirmed schema compatibility, 0.000 decoy contamination, all traps passing, and sub-30ms pivot latency.
+- **How it affects other modules:** Module 2 is verified end-to-end against Module 1's real world data.
+
+## [Module-2 | Antigravity] — Phase 7: API, Makefile & Final Polish
+- **What changed:** Added `engine/api.py` and `Makefile`, finalized `README.md`, and released the `AGENTS.md` lock.
+- **Why:** Exposes pivot, clustering, and incremental ingest over HTTP for Module 3/demo use, with a one-command `make engine` target.
+- **How it affects other modules:** Module 2 is complete and unlocked.

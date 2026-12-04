@@ -1,0 +1,244 @@
+{
+  "indicators": {
+    "ind_001": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_002": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_003": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_004": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_005": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_006": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_007": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_008": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_009": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_010": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_011": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_012": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_013": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_014": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_015": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_016": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_017": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_018": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_019": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_020": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_021": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_022": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_023": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_024": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_025": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_026": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_027": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_028": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_029": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_030": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_031": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_032": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_033": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_034": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_035": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_036": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_037": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_038": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_039": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_040": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_041": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_042": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_043": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_044": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_045": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_046": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_047": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_048": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_049": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_050": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_051": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_052": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_053": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_054": {
+      "campaign_id": null,
+      "decoy_type": "shared_hosting_ip"
+    },
+    "ind_055": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_056": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_057": {
+      "campaign_id": "camp_echallan",
+      "decoy_type": null
+    },
+    "ind_058": {
+      "campaign_id": "camp_kyc",
+      "decoy_type": null
+    },
+    "ind_059": {
+      "campaign_id": "camp_courier",
+      "decoy_type": null
+    },
+    "ind_060": {
+      "campaign_id": null,
+      "decoy_type": "shared_kit"
+    }
+  }
+}
