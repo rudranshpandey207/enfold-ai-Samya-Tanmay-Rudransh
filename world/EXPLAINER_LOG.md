@@ -113,3 +113,20 @@ It combines these into one score between 0 and 1.
 **Result:** Module 3's stand-in already scores 0.976 (vs 0.694 for the naive tool) and 0.958 on the hard world, passing every trap. That's the bar the real Module 2 engine should meet or beat.
 
 **B-cubed:** Module 2 plans to report a metric called B-cubed F1. We added it to our scorer, so the whole team quotes the same numbers from the same tool.
+
+## 2026-12-04 — Benchmark across many worlds
+
+**What we added:** `benchmark.py` generates 15 different fake worlds (5 random seeds × easy/normal/hard), runs each detector on all of them and reports the average score and how much it varies.
+
+**Why:** one good score on one dataset could be luck. If a detector scores well on 15 different worlds with very little variation, it really works.
+
+**A problem we caught first:** the first run showed every seed scoring *exactly* the same, ± 0.000. That looked too good to be true, and it was. Changing the seed only changed the *names* of websites, not the *shape* of the scam network. It was like reshuffling name tags while keeping the same seating chart. Now each seed also changes how many websites, servers, phone numbers and decoys each gang has, and how often clues appear. The world we committed for the team is untouched; the variety is only switched on for the benchmark.
+
+**Result:**
+
+| | normal | hard |
+|---|---|---|
+| Naive tool | 0.691 ± 0.020 | 0.314 ± 0.023 |
+| Module 3's engine | 0.975 ± 0.006 | 0.965 ± 0.014 |
+
+The small ± means it's consistent, not lucky. When Module 2's real engine arrives, one command adds it to the table.
