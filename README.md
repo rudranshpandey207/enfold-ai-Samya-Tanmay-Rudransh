@@ -28,6 +28,37 @@ Parts **A & B** live in `engine/` (Tanmay Gupta); Parts **C & D** live in
 `app/` (Samya Malik). The integration layer, tests and docs are shared so the
 whole flow works end to end.
 
+## How the graph works (plain English)
+
+Every row in `world/indicators.json` is a **node**. Two nodes get an **edge**
+when they share a technical clue. The clue decides the weight:
+
+| Shared clue | Weight | Why it is trusted |
+|---|---|---|
+| `upi_id` | `0.95` | A payment handle is hard to reuse by accident. |
+| `phone` | `0.90` | A number is specific to one operation. |
+| `tracker_id` | `0.85` | Analytics IDs usually belong to one operator. |
+| `cert_hash` | `0.80` | Certificates are often reused across a gang's domains. |
+| `kit_hash` | `0.55` | Phishing kits are resold, so two gangs can share one. |
+| hosting `ip` | `≤ 0.25` | Innocent sites share hosting; weak on its own. |
+
+Multiple clues between the same pair are combined with noisy-OR:
+`1 − (1−w₁)(1−w₂)…`.
+
+**Pivot (Part A):** start at the seed and expand best-first. Path confidence is
+the product of edge weights; expansion stops below `0.30` or after 4 hops. A
+weak edge (`≤ 0.25`) is followed only if the target also has a strong edge
+(`≥ 0.55`) back into the found set. That is how a scam domain can share a
+server with a bakery without dragging the bakery into the case.
+
+**Campaigns (Part B):** drop weak edges, then keep `kit_hash`-only links only
+when another strong clue corroborates them. Connected groups become campaigns;
+hosting-only decoys stay as singletons. Each group gets a profile: scam type,
+core fingerprints, active window, size and confidence.
+
+This is why the same seed always produces the same graph and the same case:
+there is no model call, no live lookup and no randomness at query time.
+
 ## Results on the committed world (334 indicators, 5 planted campaigns)
 
 | Check | Result |
