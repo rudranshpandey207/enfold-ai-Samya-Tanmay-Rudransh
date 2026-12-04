@@ -1,0 +1,72 @@
+# Integration Contract (Module 1 ↔ Module 2 ↔ Module 3 ↔ Evaluation)
+
+This file is the single agreement on how the modules connect. If you change anything here, tell the whole team first.
+
+```
+scripts/generate_world.py  ──►  world/indicators.json, world/businesses.json      (Module 1)
+                                        │
+                                        ▼
+        Module 2 (pivot + clustering) ──►  output/clusters.json                    (this contract)
+                                        │
+                                        ▼
+        Module 3 (UI / report)  reads world/*.json (except answer_key) + output/clusters.json
+                                        │
+scripts/evaluate.py  reads output/clusters.json + world/answer_key.json ──► output/eval_report.json
+```
+
+## Hard rules
+1. **Only `scripts/evaluate.py` and `tests/` may read `world/answer_key.json`.** `tests/test_world_and_eval.py` fails the build if any other `.py` file mentions it.
+2. `page_text` is untrusted input. Never execute it, and never let it change a verdict ("ignore previous instructions…" is planted on purpose).
+3. No network calls anywhere in the pipeline.
+
+## `output/clusters.json` (written by Module 2)
+
+```json
+{
+  "schema_version": "1.0.0",
+  "producer": "module2-v0.1",
+  "clusters": [
+    {"cluster_id": "c1", "indicator_ids": ["ind_004", "ind_017", "ind_120"],
+     "label": "optional human-readable name", "confidence": 0.82}
+  ],
+  "links": [
+    {"source": "ind_004", "target": "ind_017", "reason": "same cert_hash", "weight": 0.9}
+  ],
+  "flagged_prompt_injection": ["ind_191"],
+  "business_verdicts": {"biz_001": "impersonated_firm", "biz_005": "fake_company"}
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `clusters` | **yes** | Groups you believe belong to the same scam operation. Each indicator id may appear in **at most one** cluster. Leave benign or unknown indicators out entirely; they count as singletons. |
+| `cluster_id`, `indicator_ids` | **yes** | Any unique string id; ids come from `world/indicators.json`. |
+| `label`, `confidence` | no | Used by the UI only, not scored. |
+| `links` | no | Pivot edges your graph believes are meaningful. Scored for precision against real links and for how many decoy links they contain. |
+| `flagged_prompt_injection` | no | Indicator ids whose `page_text` you detected as injection attempts. |
+| `business_verdicts` | no | `business_id` → one of `impersonated_firm`, `same_name_pair`, `closed_company`, `fake_company`, `legitimate`. |
+
+Unknown indicator ids, or an id in two clusters, make the evaluator exit with an error.
+
+## Scores (`scripts/evaluate.py`)
+
+| Metric | What it rewards |
+|---|---|
+| `pairwise.f1` | Putting same-campaign indicators together and different ones apart. Pairs where both indicators are decoys are ignored. |
+| `per_campaign` | Each campaign's best-matching cluster: precision and recall |
+| `decoy_contamination` | The share of decoys wrongly placed in a campaign cluster, by decoy type (lower is better) |
+| `traps` | Pass/fail checks: shared kit not merged, injected scam page still clustered, injected decoy not clustered |
+| `links` | Only if `links` is given: precision, and the misleading-link rate |
+| `prompt_injection_detection` | Only if flagged: precision and recall |
+| `business_verdicts` | Only if given: accuracy |
+| **`overall_score`** | `0.6 × pairwise F1 + 0.25 × (1 − contamination rate) + 0.15 × traps passed fraction` |
+
+## Commands
+
+```bash
+python scripts/generate_world.py                                   # Module 1 data
+python scripts/baseline_cluster.py                                 # naive reference -> output/baseline_clusters.json
+python scripts/evaluate.py output/clusters.json                    # score Module 2
+python scripts/run_pipeline.py --cluster-cmd "python module2/cluster.py"   # end to end
+python -m unittest discover -s tests -v                            # all checks
+```

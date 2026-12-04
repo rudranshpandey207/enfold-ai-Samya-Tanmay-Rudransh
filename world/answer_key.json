@@ -10,59 +10,59 @@
       "kit_shared": false,
       "impersonates_business_ids": [],
       "indicator_ids": [
-        "ind_002",
-        "ind_003",
-        "ind_008",
+        "ind_009",
+        "ind_015",
+        "ind_017",
         "ind_019",
-        "ind_022",
-        "ind_026",
+        "ind_021",
         "ind_030",
         "ind_031",
-        "ind_033",
-        "ind_040",
-        "ind_045",
-        "ind_050",
-        "ind_059",
+        "ind_036",
+        "ind_039",
+        "ind_043",
+        "ind_054",
+        "ind_063",
         "ind_068",
-        "ind_071",
-        "ind_076",
-        "ind_092",
-        "ind_104",
-        "ind_114",
-        "ind_120",
+        "ind_070",
+        "ind_073",
+        "ind_078",
+        "ind_109",
+        "ind_110",
+        "ind_111",
+        "ind_118",
         "ind_121",
-        "ind_123",
         "ind_124",
         "ind_126",
-        "ind_143",
+        "ind_127",
+        "ind_130",
         "ind_146",
-        "ind_150",
-        "ind_154",
-        "ind_162",
-        "ind_167",
-        "ind_172",
-        "ind_188",
-        "ind_195",
+        "ind_148",
+        "ind_157",
+        "ind_160",
+        "ind_161",
+        "ind_163",
+        "ind_165",
+        "ind_166",
+        "ind_171",
+        "ind_176",
         "ind_197",
-        "ind_202",
-        "ind_210",
-        "ind_218",
-        "ind_229",
-        "ind_231",
-        "ind_232",
-        "ind_234",
-        "ind_249",
-        "ind_250",
-        "ind_251",
-        "ind_252",
-        "ind_254",
-        "ind_257",
-        "ind_271",
-        "ind_276",
-        "ind_280",
-        "ind_297",
-        "ind_306",
-        "ind_320"
+        "ind_201",
+        "ind_203",
+        "ind_214",
+        "ind_217",
+        "ind_230",
+        "ind_243",
+        "ind_246",
+        "ind_255",
+        "ind_267",
+        "ind_269",
+        "ind_278",
+        "ind_279",
+        "ind_294",
+        "ind_295",
+        "ind_298",
+        "ind_301",
+        "ind_312"
       ]
     },
     "camp_kyc": {
@@ -74,58 +74,58 @@
         "biz_006"
       ],
       "indicator_ids": [
-        "ind_004",
-        "ind_006",
-        "ind_027",
-        "ind_038",
-        "ind_039",
-        "ind_042",
-        "ind_043",
-        "ind_049",
-        "ind_054",
-        "ind_063",
-        "ind_066",
-        "ind_067",
-        "ind_078",
-        "ind_087",
-        "ind_088",
-        "ind_094",
-        "ind_109",
-        "ind_127",
+        "ind_005",
+        "ind_007",
+        "ind_008",
+        "ind_011",
+        "ind_028",
+        "ind_040",
+        "ind_062",
+        "ind_074",
+        "ind_077",
+        "ind_079",
+        "ind_080",
+        "ind_082",
+        "ind_084",
+        "ind_089",
+        "ind_097",
+        "ind_103",
+        "ind_120",
+        "ind_125",
         "ind_128",
-        "ind_134",
-        "ind_144",
-        "ind_147",
-        "ind_151",
-        "ind_157",
-        "ind_169",
-        "ind_174",
-        "ind_175",
-        "ind_179",
-        "ind_181",
-        "ind_184",
-        "ind_198",
-        "ind_201",
+        "ind_131",
+        "ind_133",
+        "ind_142",
+        "ind_152",
+        "ind_180",
+        "ind_183",
+        "ind_190",
+        "ind_195",
+        "ind_200",
+        "ind_204",
+        "ind_205",
         "ind_207",
-        "ind_208",
-        "ind_220",
-        "ind_221",
-        "ind_230",
+        "ind_211",
+        "ind_212",
+        "ind_218",
+        "ind_223",
+        "ind_224",
+        "ind_226",
+        "ind_227",
+        "ind_235",
+        "ind_240",
         "ind_248",
-        "ind_258",
-        "ind_261",
         "ind_263",
-        "ind_269",
-        "ind_277",
-        "ind_281",
-        "ind_284",
-        "ind_285",
-        "ind_294",
-        "ind_301",
-        "ind_302",
-        "ind_319",
-        "ind_321",
-        "ind_322"
+        "ind_264",
+        "ind_266",
+        "ind_273",
+        "ind_283",
+        "ind_289",
+        "ind_293",
+        "ind_309",
+        "ind_311",
+        "ind_315",
+        "ind_329"
       ]
     },
     "camp_courier": {
@@ -137,58 +137,58 @@
         "biz_004"
       ],
       "indicator_ids": [
-        "ind_016",
-        "ind_020",
-        "ind_021",
-        "ind_023",
+        "ind_003",
+        "ind_026",
         "ind_035",
-        "ind_037",
+        "ind_042",
+        "ind_045",
         "ind_047",
-        "ind_055",
-        "ind_056",
-        "ind_079",
-        "ind_080",
-        "ind_095",
+        "ind_050",
+        "ind_051",
+        "ind_057",
+        "ind_064",
+        "ind_065",
+        "ind_075",
+        "ind_086",
+        "ind_091",
         "ind_096",
-        "ind_100",
-        "ind_102",
-        "ind_107",
-        "ind_108",
-        "ind_113",
-        "ind_115",
+        "ind_105",
         "ind_116",
-        "ind_135",
-        "ind_145",
-        "ind_161",
-        "ind_163",
-        "ind_173",
-        "ind_180",
-        "ind_182",
-        "ind_186",
+        "ind_134",
+        "ind_136",
+        "ind_137",
+        "ind_143",
+        "ind_147",
+        "ind_150",
+        "ind_155",
+        "ind_162",
+        "ind_170",
+        "ind_175",
+        "ind_179",
+        "ind_185",
+        "ind_187",
         "ind_192",
+        "ind_193",
         "ind_194",
-        "ind_196",
-        "ind_200",
-        "ind_203",
-        "ind_205",
-        "ind_209",
+        "ind_198",
+        "ind_216",
         "ind_219",
-        "ind_222",
-        "ind_224",
-        "ind_237",
-        "ind_238",
-        "ind_243",
-        "ind_246",
-        "ind_255",
-        "ind_260",
+        "ind_220",
+        "ind_231",
+        "ind_236",
+        "ind_271",
+        "ind_281",
         "ind_286",
-        "ind_291",
-        "ind_312",
-        "ind_313",
-        "ind_316",
-        "ind_323",
-        "ind_324",
-        "ind_325"
+        "ind_287",
+        "ind_292",
+        "ind_306",
+        "ind_307",
+        "ind_310",
+        "ind_317",
+        "ind_318",
+        "ind_319",
+        "ind_327",
+        "ind_334"
       ]
     },
     "camp_taskjob": {
@@ -200,59 +200,59 @@
         "biz_001"
       ],
       "indicator_ids": [
-        "ind_005",
+        "ind_002",
+        "ind_006",
         "ind_010",
-        "ind_018",
-        "ind_034",
-        "ind_057",
-        "ind_070",
-        "ind_072",
-        "ind_082",
+        "ind_027",
+        "ind_038",
+        "ind_041",
+        "ind_055",
+        "ind_061",
+        "ind_076",
         "ind_085",
-        "ind_091",
-        "ind_106",
-        "ind_111",
-        "ind_117",
-        "ind_118",
-        "ind_122",
-        "ind_129",
-        "ind_130",
-        "ind_139",
+        "ind_087",
+        "ind_093",
+        "ind_098",
+        "ind_100",
+        "ind_102",
+        "ind_107",
+        "ind_123",
+        "ind_132",
         "ind_140",
-        "ind_164",
-        "ind_165",
-        "ind_166",
+        "ind_151",
+        "ind_154",
+        "ind_159",
+        "ind_167",
         "ind_168",
-        "ind_170",
-        "ind_171",
-        "ind_178",
+        "ind_184",
+        "ind_188",
         "ind_189",
-        "ind_190",
-        "ind_199",
-        "ind_206",
-        "ind_214",
+        "ind_196",
+        "ind_209",
+        "ind_213",
         "ind_215",
-        "ind_223",
-        "ind_225",
         "ind_228",
-        "ind_235",
-        "ind_247",
-        "ind_264",
-        "ind_267",
-        "ind_268",
-        "ind_273",
-        "ind_275",
+        "ind_229",
+        "ind_233",
+        "ind_241",
+        "ind_249",
+        "ind_251",
+        "ind_259",
+        "ind_272",
+        "ind_276",
         "ind_282",
-        "ind_283",
-        "ind_287",
+        "ind_284",
+        "ind_285",
         "ind_290",
         "ind_296",
-        "ind_304",
+        "ind_297",
         "ind_305",
-        "ind_307",
-        "ind_308",
-        "ind_314",
-        "ind_329"
+        "ind_313",
+        "ind_316",
+        "ind_320",
+        "ind_323",
+        "ind_325",
+        "ind_333"
       ]
     },
     "camp_loanapp": {
@@ -264,188 +264,196 @@
         "biz_005"
       ],
       "indicator_ids": [
-        "ind_007",
-        "ind_009",
-        "ind_014",
-        "ind_017",
-        "ind_025",
-        "ind_028",
-        "ind_036",
-        "ind_041",
+        "ind_004",
+        "ind_012",
+        "ind_016",
+        "ind_018",
+        "ind_020",
+        "ind_024",
+        "ind_032",
+        "ind_044",
+        "ind_048",
+        "ind_049",
+        "ind_052",
+        "ind_053",
+        "ind_056",
         "ind_058",
-        "ind_060",
-        "ind_062",
-        "ind_064",
-        "ind_065",
-        "ind_069",
-        "ind_081",
-        "ind_084",
-        "ind_086",
-        "ind_089",
-        "ind_097",
-        "ind_098",
-        "ind_099",
-        "ind_103",
-        "ind_105",
-        "ind_110",
-        "ind_112",
-        "ind_133",
-        "ind_136",
+        "ind_059",
+        "ind_066",
+        "ind_067",
+        "ind_095",
+        "ind_101",
+        "ind_108",
+        "ind_113",
+        "ind_119",
+        "ind_135",
         "ind_138",
-        "ind_152",
-        "ind_160",
-        "ind_176",
-        "ind_183",
-        "ind_211",
-        "ind_212",
-        "ind_213",
-        "ind_217",
-        "ind_226",
-        "ind_233",
+        "ind_139",
+        "ind_144",
+        "ind_145",
+        "ind_149",
+        "ind_169",
+        "ind_172",
+        "ind_173",
+        "ind_181",
+        "ind_186",
+        "ind_191",
+        "ind_199",
+        "ind_202",
+        "ind_208",
+        "ind_210",
+        "ind_222",
+        "ind_234",
+        "ind_238",
         "ind_239",
-        "ind_240",
-        "ind_241",
-        "ind_245",
-        "ind_256",
-        "ind_259",
-        "ind_265",
-        "ind_270",
-        "ind_272",
-        "ind_279",
+        "ind_242",
+        "ind_252",
+        "ind_254",
+        "ind_257",
+        "ind_258",
+        "ind_268",
+        "ind_274",
         "ind_288",
-        "ind_293",
-        "ind_299",
-        "ind_309",
-        "ind_315",
-        "ind_317",
-        "ind_328"
+        "ind_291",
+        "ind_322",
+        "ind_328",
+        "ind_330",
+        "ind_332"
       ]
     }
   },
   "decoy_counts": {
+    "shared_hosting_ip": 16,
     "legit_business": 23,
     "shared_subnet": 16,
     "parked": 13,
-    "shared_hosting_ip": 11,
     "shared_kit": 1
   },
   "indicators": {
     "ind_001": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "legit_business",
+      "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_289"
+        "ind_094",
+        "ind_144"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_007"
+      "contains_prompt_injection": false
     },
     "ind_002": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_019",
-        "ind_045",
-        "ind_150",
-        "ind_276",
-        "ind_306"
+        "ind_102",
+        "ind_151",
+        "ind_167",
+        "ind_188",
+        "ind_189",
+        "ind_323",
+        "ind_333"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_003": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_045",
-        "ind_092",
-        "ind_143",
-        "ind_150",
-        "ind_297"
+        "ind_051",
+        "ind_065",
+        "ind_281",
+        "ind_286"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_004": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_199"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false,
+      "business_id": "biz_005"
+    },
+    "ind_005": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_157",
-        "ind_174",
-        "ind_201",
-        "ind_248"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_005": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_111",
-        "ind_140",
-        "ind_189",
-        "ind_223",
-        "ind_287"
+        "ind_008",
+        "ind_040",
+        "ind_080",
+        "ind_128",
+        "ind_207",
+        "ind_266"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_006": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_010",
+        "ind_027",
+        "ind_055",
+        "ind_233",
+        "ind_296"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_007": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_027",
-        "ind_134",
-        "ind_221",
-        "ind_230",
-        "ind_319"
+        "ind_183",
+        "ind_195",
+        "ind_283",
+        "ind_309"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
-      "contains_prompt_injection": false
-    },
-    "ind_007": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_028",
-        "ind_069",
-        "ind_097",
-        "ind_136",
-        "ind_256"
-      ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_008": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_005",
+        "ind_097",
+        "ind_180",
+        "ind_200",
+        "ind_218"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_009": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_076",
-        "ind_232",
-        "ind_320"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_009": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_183",
-        "ind_217",
-        "ind_226"
+        "ind_017",
+        "ind_130",
+        "ind_148",
+        "ind_214",
+        "ind_294",
+        "ind_312"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -455,104 +463,121 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_091",
-        "ind_314"
+        "ind_006",
+        "ind_076",
+        "ind_159",
+        "ind_241",
+        "ind_249",
+        "ind_305",
+        "ind_316"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_011": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_266"
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_089",
+        "ind_103",
+        "ind_190",
+        "ind_226",
+        "ind_273",
+        "ind_289",
+        "ind_329"
       ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_012": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_059",
+        "ind_149",
+        "ind_202",
+        "ind_222"
       ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_013": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "parked",
+      "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_024"
+        "ind_277"
       ],
       "contains_prompt_injection": false
     },
     "ind_014": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_299"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_004"
+    },
+    "ind_015": {
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_060",
-        "ind_069",
-        "ind_099",
-        "ind_256",
-        "ind_265",
-        "ind_309"
+        "ind_017",
+        "ind_111",
+        "ind_294",
+        "ind_295"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_015": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_016": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_173",
-        "ind_205",
-        "ind_246",
-        "ind_255"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_017": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_058",
-        "ind_086",
-        "ind_233"
+        "ind_056",
+        "ind_059",
+        "ind_149",
+        "ind_202",
+        "ind_222",
+        "ind_330"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_017": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_009",
+        "ind_015",
+        "ind_036",
+        "ind_073",
+        "ind_078",
+        "ind_118"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_018": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_140",
-        "ind_171",
-        "ind_275",
-        "ind_283",
-        "ind_304"
+        "ind_059",
+        "ind_139",
+        "ind_186",
+        "ind_202",
+        "ind_234",
+        "ind_322"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -562,184 +587,154 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_002",
-        "ind_121",
-        "ind_162",
-        "ind_188",
-        "ind_249"
+        "ind_111",
+        "ind_146",
+        "ind_148",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_020": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_023",
-        "ind_095",
-        "ind_107",
-        "ind_291",
-        "ind_316"
+        "ind_058",
+        "ind_113",
+        "ind_119",
+        "ind_145",
+        "ind_173"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_021": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_047",
-        "ind_180",
-        "ind_205",
-        "ind_246",
-        "ind_255"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_022": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_030",
-        "ind_031",
-        "ind_033",
-        "ind_150"
+        "ind_043",
+        "ind_110"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_023": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_020",
-        "ind_079",
-        "ind_205",
-        "ind_237",
-        "ind_324"
-      ],
+    "ind_022": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_106",
+        "ind_117"
       ],
       "contains_prompt_injection": false
     },
-    "ind_024": {
+    "ind_023": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "parked",
       "expected_links": [],
       "misleading_links": [
-        "ind_012",
-        "ind_013",
-        "ind_015",
-        "ind_029",
-        "ind_048",
-        "ind_074",
-        "ind_158",
-        "ind_159",
-        "ind_177",
-        "ind_191",
-        "ind_236",
-        "ind_278"
+        "ind_141"
       ],
       "contains_prompt_injection": false
     },
-    "ind_025": {
+    "ind_024": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_062",
-        "ind_136",
-        "ind_213",
-        "ind_245",
-        "ind_256",
-        "ind_259"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_026": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_068",
-        "ind_150",
-        "ind_167",
-        "ind_252",
-        "ind_276"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_027": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_006",
-        "ind_039",
-        "ind_042",
-        "ind_063",
-        "ind_066",
-        "ind_094",
-        "ind_127"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_028": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_007",
-        "ind_036",
-        "ind_065",
-        "ind_103",
-        "ind_112",
-        "ind_133",
-        "ind_217",
-        "ind_272",
-        "ind_293",
+        "ind_149",
+        "ind_202",
+        "ind_208",
+        "ind_222",
         "ind_328"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_029": {
+    "ind_025": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "parked",
       "expected_links": [],
       "misleading_links": [
-        "ind_024"
+        "ind_141"
       ],
       "contains_prompt_injection": false
+    },
+    "ind_026": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_057",
+        "ind_170",
+        "ind_219",
+        "ind_231",
+        "ind_236",
+        "ind_306",
+        "ind_307",
+        "ind_334"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_027": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_006",
+        "ind_076",
+        "ind_159",
+        "ind_167",
+        "ind_228",
+        "ind_276",
+        "ind_305"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_028": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_180",
+        "ind_263",
+        "ind_309"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_029": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_303"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_010"
     },
     "ind_030": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_022",
-        "ind_050",
-        "ind_071",
-        "ind_104",
-        "ind_126",
-        "ind_172",
-        "ind_231",
-        "ind_234",
-        "ind_249",
-        "ind_257"
+        "ind_148",
+        "ind_171",
+        "ind_201",
+        "ind_278",
+        "ind_294",
+        "ind_301"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -749,58 +744,49 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_022",
-        "ind_195"
+        "ind_127",
+        "ind_148",
+        "ind_201",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_032": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_202",
+        "ind_208",
+        "ind_268",
+        "ind_291",
+        "ind_322"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_033": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_044",
-        "ind_046"
+        "ind_122",
+        "ind_308"
       ],
       "contains_prompt_injection": false,
-      "business_id": "biz_003"
-    },
-    "ind_033": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_022",
-        "ind_076",
-        "ind_104",
-        "ind_120",
-        "ind_126",
-        "ind_162",
-        "ind_188",
-        "ind_210",
-        "ind_231",
-        "ind_232",
-        "ind_257"
-      ],
-      "misleading_links": [
-        "ind_093"
-      ],
-      "contains_prompt_injection": false
+      "business_id": "biz_006"
     },
     "ind_034": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_118",
-        "ind_140",
-        "ind_199",
-        "ind_214",
-        "ind_228"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_262"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_035": {
@@ -808,158 +794,157 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_173",
-        "ind_186",
-        "ind_205",
-        "ind_324"
+        "ind_047",
+        "ind_075",
+        "ind_175",
+        "ind_185",
+        "ind_231",
+        "ind_307",
+        "ind_310",
+        "ind_317",
+        "ind_334"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_036": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_028",
-        "ind_062",
-        "ind_213",
-        "ind_256",
-        "ind_288"
+        "ind_017",
+        "ind_148",
+        "ind_157",
+        "ind_176",
+        "ind_255",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_037": {
-      "campaign_id": "camp_courier",
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_141"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_038": {
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_102",
-        "ind_222",
-        "ind_224",
-        "ind_260",
-        "ind_286"
+        "ind_151",
+        "ind_168",
+        "ind_215",
+        "ind_249",
+        "ind_290",
+        "ind_297"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_038": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_039",
-        "ind_042",
-        "ind_127",
-        "ind_151",
-        "ind_181",
-        "ind_302"
-      ],
-      "misleading_links": [
-        "ind_216"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_039": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_027",
-        "ind_038",
-        "ind_078",
-        "ind_169",
-        "ind_175"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_040": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_068",
-        "ind_150",
-        "ind_250",
-        "ind_251",
-        "ind_252",
-        "ind_280"
+        "ind_070",
+        "ind_109",
+        "ind_111",
+        "ind_214",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_041": {
-      "campaign_id": "camp_loanapp",
+    "ind_040": {
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_105",
-        "ind_112",
-        "ind_217",
-        "ind_239",
-        "ind_272",
-        "ind_293"
+        "ind_005",
+        "ind_097",
+        "ind_200",
+        "ind_264",
+        "ind_283"
       ],
       "misleading_links": [
-        "ind_090"
+        "ind_083"
       ],
+      "contains_prompt_injection": false
+    },
+    "ind_041": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_055",
+        "ind_132",
+        "ind_209",
+        "ind_213",
+        "ind_272"
+      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_042": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_027",
-        "ind_038",
-        "ind_301"
+        "ind_047",
+        "ind_057",
+        "ind_155",
+        "ind_179",
+        "ind_307"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_043": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_067",
-        "ind_157",
-        "ind_248",
-        "ind_261",
-        "ind_321"
+        "ind_021",
+        "ind_109",
+        "ind_111",
+        "ind_146",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_044": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_032",
-        "ind_119",
-        "ind_204",
-        "ind_227"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_045": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_002",
-        "ind_003",
-        "ind_124"
+        "ind_066",
+        "ind_144",
+        "ind_202",
+        "ind_208",
+        "ind_234",
+        "ind_328"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_045": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_086",
+        "ind_143",
+        "ind_175",
+        "ind_317",
+        "ind_327"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -967,213 +952,202 @@
     "ind_046": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "legit_business",
+      "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_032"
+        "ind_065",
+        "ind_112"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_003"
+      "contains_prompt_injection": false
     },
     "ind_047": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_021"
+        "ind_035",
+        "ind_042",
+        "ind_091",
+        "ind_162"
       ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_048": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_049": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_134",
-        "ind_184",
-        "ind_221",
-        "ind_281"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_050": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_030",
-        "ind_150",
-        "ind_167",
-        "ind_252"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_051": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_187",
-        "ind_193"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_052": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
       "misleading_links": [
         "ind_083"
       ],
       "contains_prompt_injection": false
     },
-    "ind_053": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_kit",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_006",
-        "ind_016",
-        "ind_021",
-        "ind_023",
-        "ind_035",
-        "ind_039",
-        "ind_042",
-        "ind_049",
-        "ind_054",
-        "ind_055",
-        "ind_063",
-        "ind_066",
-        "ind_067",
-        "ind_080",
-        "ind_087",
-        "ind_088",
-        "ind_094",
-        "ind_095",
-        "ind_096",
-        "ind_100",
-        "ind_102",
-        "ind_107",
-        "ind_109",
-        "ind_115",
-        "ind_116",
-        "ind_127",
-        "ind_135",
-        "ind_145",
-        "ind_147",
-        "ind_151",
-        "ind_157",
-        "ind_161",
-        "ind_163",
-        "ind_174",
-        "ind_179",
-        "ind_181",
-        "ind_192",
-        "ind_194",
-        "ind_196",
-        "ind_201",
-        "ind_203",
-        "ind_208",
-        "ind_209",
-        "ind_220",
-        "ind_222",
-        "ind_224",
-        "ind_238",
-        "ind_248",
-        "ind_258",
-        "ind_260",
-        "ind_261",
-        "ind_263",
-        "ind_284",
-        "ind_286",
-        "ind_291",
-        "ind_302",
-        "ind_313",
-        "ind_316",
-        "ind_321",
-        "ind_322"
-      ],
-      "contains_prompt_injection": false,
-      "shared_by_campaigns": [
-        "camp_kyc",
-        "camp_courier"
-      ]
-    },
-    "ind_054": {
-      "campaign_id": "camp_kyc",
+    "ind_048": {
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
+        "ind_067",
+        "ind_135",
+        "ind_202",
+        "ind_268",
+        "ind_291"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_049": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_139",
+        "ind_149",
+        "ind_202",
+        "ind_208"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_050": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_075",
+        "ind_116",
         "ind_134",
-        "ind_144",
-        "ind_184",
-        "ind_207",
-        "ind_221"
+        "ind_143",
+        "ind_150",
+        "ind_170",
+        "ind_179",
+        "ind_187",
+        "ind_236",
+        "ind_307",
+        "ind_317",
+        "ind_319",
+        "ind_327"
       ],
-      "misleading_links": [
-        "ind_053"
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_051": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_003",
+        "ind_134",
+        "ind_150",
+        "ind_179",
+        "ind_219",
+        "ind_236",
+        "ind_271",
+        "ind_319"
       ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_052": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_059",
+        "ind_139",
+        "ind_202",
+        "ind_234"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_053": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_202",
+        "ind_208",
+        "ind_222"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_054": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_070",
+        "ind_111",
+        "ind_148",
+        "ind_214",
+        "ind_269",
+        "ind_294"
+      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_055": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_108",
-        "ind_173",
-        "ind_186",
-        "ind_243"
+        "ind_006",
+        "ind_041",
+        "ind_061",
+        "ind_076",
+        "ind_093",
+        "ind_100",
+        "ind_102",
+        "ind_123",
+        "ind_151",
+        "ind_159",
+        "ind_167",
+        "ind_168",
+        "ind_188",
+        "ind_189",
+        "ind_215",
+        "ind_228",
+        "ind_229",
+        "ind_241",
+        "ind_249",
+        "ind_251",
+        "ind_276",
+        "ind_284",
+        "ind_285",
+        "ind_290",
+        "ind_297",
+        "ind_305",
+        "ind_316",
+        "ind_320",
+        "ind_323",
+        "ind_333"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_056": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_135",
-        "ind_192",
-        "ind_194",
-        "ind_291",
-        "ind_313"
+        "ind_016",
+        "ind_238",
+        "ind_239",
+        "ind_254",
+        "ind_274"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_057": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_072",
-        "ind_106",
-        "ind_130",
-        "ind_268",
-        "ind_307"
+        "ind_026",
+        "ind_042",
+        "ind_091",
+        "ind_162",
+        "ind_193"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_058": {
@@ -1181,138 +1155,145 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_017",
-        "ind_245",
-        "ind_256",
-        "ind_288",
-        "ind_317"
+        "ind_020",
+        "ind_066",
+        "ind_135",
+        "ind_138",
+        "ind_202",
+        "ind_252"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_059": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_150",
-        "ind_197",
-        "ind_250",
-        "ind_276",
-        "ind_297"
+        "ind_012",
+        "ind_016",
+        "ind_018",
+        "ind_052",
+        "ind_108",
+        "ind_145",
+        "ind_169",
+        "ind_173",
+        "ind_181",
+        "ind_239",
+        "ind_258"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_060": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_014"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_141"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_061": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_266"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_062": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_025",
-        "ind_036",
-        "ind_084",
-        "ind_133",
-        "ind_217",
-        "ind_233",
-        "ind_293"
+        "ind_055",
+        "ind_087",
+        "ind_132",
+        "ind_140",
+        "ind_213",
+        "ind_233"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_063": {
+    "ind_062": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_027",
-        "ind_134",
-        "ind_221",
-        "ind_230",
-        "ind_281"
+        "ind_074",
+        "ind_131",
+        "ind_133",
+        "ind_152",
+        "ind_205",
+        "ind_211",
+        "ind_224",
+        "ind_235",
+        "ind_248"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_237"
       ],
       "contains_prompt_injection": false
     },
-    "ind_064": {
-      "campaign_id": "camp_loanapp",
+    "ind_063": {
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_098",
-        "ind_213",
-        "ind_245",
-        "ind_256",
-        "ind_288"
+        "ind_161",
+        "ind_165",
+        "ind_166",
+        "ind_267"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_064": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_219",
+        "ind_287",
+        "ind_334"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_065": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_003",
+        "ind_143",
+        "ind_150",
+        "ind_327"
+      ],
+      "misleading_links": [
+        "ind_046"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_066": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_028",
-        "ind_098",
-        "ind_213",
-        "ind_256",
-        "ind_259",
-        "ind_317"
+        "ind_044",
+        "ind_058",
+        "ind_113",
+        "ind_254"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_066": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_027",
-        "ind_078",
-        "ind_175",
-        "ind_230",
-        "ind_281"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_067": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_043",
-        "ind_294",
-        "ind_301"
+        "ind_048",
+        "ind_169",
+        "ind_257",
+        "ind_332"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_068": {
@@ -1320,243 +1301,292 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_026",
-        "ind_040",
-        "ind_076",
-        "ind_121",
-        "ind_124",
-        "ind_188",
-        "ind_202",
-        "ind_232",
-        "ind_254"
+        "ind_109",
+        "ind_111",
+        "ind_255",
+        "ind_278",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_069": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_007",
-        "ind_014",
-        "ind_081",
-        "ind_105",
-        "ind_110",
-        "ind_112",
-        "ind_176",
-        "ind_183",
-        "ind_279",
-        "ind_315",
-        "ind_328"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_081"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_070": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_085",
-        "ind_111",
-        "ind_129",
-        "ind_140",
-        "ind_214"
+        "ind_039",
+        "ind_054",
+        "ind_203",
+        "ind_267"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_071": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_030",
-        "ind_150",
-        "ind_197",
-        "ind_250"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_099",
+        "ind_280"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_072": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_057",
-        "ind_118",
-        "ind_140",
-        "ind_264",
-        "ind_283"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_073": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_185",
-        "ind_318"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_074": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_075": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_253"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_076": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_008",
-        "ind_033",
-        "ind_068",
-        "ind_114",
-        "ind_150",
-        "ind_276"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_077": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_137",
-        "ind_303"
+        "ind_244"
       ],
       "contains_prompt_injection": false,
-      "business_id": "biz_008"
+      "business_id": "biz_009"
     },
-    "ind_078": {
+    "ind_073": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_017",
+        "ind_148",
+        "ind_255",
+        "ind_294",
+        "ind_301"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_074": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_039",
-        "ind_066",
-        "ind_087",
+        "ind_062",
+        "ind_097",
+        "ind_195",
+        "ind_223"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_075": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_035",
+        "ind_050",
+        "ind_136",
+        "ind_137",
+        "ind_286"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_076": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_010",
+        "ind_027",
+        "ind_055",
+        "ind_085",
+        "ind_233"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_077": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_082",
+        "ind_133",
+        "ind_152",
+        "ind_205",
+        "ind_289"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_078": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_017",
         "ind_109",
-        "ind_127",
-        "ind_147",
-        "ind_157",
-        "ind_179",
-        "ind_201",
-        "ind_208",
-        "ind_284"
+        "ind_146",
+        "ind_176",
+        "ind_294",
+        "ind_301"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_079": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_023",
-        "ind_095",
-        "ind_100",
-        "ind_161",
-        "ind_163",
-        "ind_194",
-        "ind_238",
-        "ind_316"
+        "ind_125",
+        "ind_183",
+        "ind_264",
+        "ind_309"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_080": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_113",
-        "ind_182",
+        "ind_005",
+        "ind_097",
+        "ind_180",
         "ind_200",
-        "ind_324"
+        "ind_264"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_081": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
         "ind_069",
-        "ind_138",
-        "ind_241",
-        "ind_256",
-        "ind_259"
+        "ind_111"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_082": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_140",
-        "ind_189",
-        "ind_199",
-        "ind_275",
-        "ind_283",
-        "ind_287"
+        "ind_077",
+        "ind_097",
+        "ind_180",
+        "ind_263",
+        "ind_315"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_083": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "shared_subnet",
+      "decoy_type": "shared_kit",
       "expected_links": [],
       "misleading_links": [
-        "ind_052",
-        "ind_274"
+        "ind_003",
+        "ind_007",
+        "ind_008",
+        "ind_028",
+        "ind_040",
+        "ind_047",
+        "ind_057",
+        "ind_074",
+        "ind_075",
+        "ind_079",
+        "ind_080",
+        "ind_082",
+        "ind_084",
+        "ind_086",
+        "ind_089",
+        "ind_103",
+        "ind_116",
+        "ind_128",
+        "ind_131",
+        "ind_133",
+        "ind_134",
+        "ind_142",
+        "ind_143",
+        "ind_150",
+        "ind_152",
+        "ind_155",
+        "ind_170",
+        "ind_175",
+        "ind_179",
+        "ind_185",
+        "ind_187",
+        "ind_190",
+        "ind_194",
+        "ind_205",
+        "ind_207",
+        "ind_211",
+        "ind_219",
+        "ind_220",
+        "ind_224",
+        "ind_226",
+        "ind_231",
+        "ind_235",
+        "ind_236",
+        "ind_240",
+        "ind_248",
+        "ind_266",
+        "ind_271",
+        "ind_273",
+        "ind_287",
+        "ind_289",
+        "ind_306",
+        "ind_307",
+        "ind_310",
+        "ind_311",
+        "ind_317",
+        "ind_318",
+        "ind_319",
+        "ind_327",
+        "ind_329",
+        "ind_334"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "shared_by_campaigns": [
+        "camp_kyc",
+        "camp_courier"
+      ]
     },
     "ind_084": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_062",
-        "ind_098",
-        "ind_099",
-        "ind_160",
-        "ind_256",
-        "ind_259"
+        "ind_097",
+        "ind_120",
+        "ind_180",
+        "ind_195"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_085": {
@@ -1564,74 +1594,67 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_070",
-        "ind_106",
-        "ind_235",
-        "ind_247",
-        "ind_267",
-        "ind_268",
-        "ind_273",
-        "ind_305",
-        "ind_307"
+        "ind_076",
+        "ind_102",
+        "ind_305"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_086": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_017",
-        "ind_098",
-        "ind_245",
-        "ind_256",
-        "ind_309",
-        "ind_317"
+        "ind_045",
+        "ind_137",
+        "ind_193",
+        "ind_198",
+        "ind_281"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_087": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_061",
+        "ind_093",
+        "ind_168",
+        "ind_249",
+        "ind_284"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_087": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_078",
-        "ind_169",
-        "ind_230"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_088": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_175",
-        "ind_285",
-        "ind_301"
-      ],
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_141"
       ],
       "contains_prompt_injection": false
     },
     "ind_089": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_099",
-        "ind_160",
-        "ind_240",
-        "ind_256",
-        "ind_259"
+        "ind_011",
+        "ind_120",
+        "ind_183",
+        "ind_204",
+        "ind_218"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_090": {
@@ -1640,81 +1663,76 @@
       "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_041",
-        "ind_244"
+        "ind_237"
       ],
       "contains_prompt_injection": false
     },
     "ind_091": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_010",
-        "ind_140",
-        "ind_168",
-        "ind_171",
-        "ind_228"
+        "ind_047",
+        "ind_057",
+        "ind_134",
+        "ind_187",
+        "ind_194",
+        "ind_220",
+        "ind_307",
+        "ind_310",
+        "ind_317"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_092": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_003",
-        "ind_123",
-        "ind_210",
-        "ind_218",
-        "ind_234",
-        "ind_257",
-        "ind_320"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_093": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_033",
-        "ind_298"
+        "ind_300"
       ],
       "contains_prompt_injection": false
     },
-    "ind_094": {
-      "campaign_id": "camp_kyc",
+    "ind_093": {
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_027",
-        "ind_134",
-        "ind_144",
-        "ind_285",
-        "ind_301"
+        "ind_055",
+        "ind_087",
+        "ind_154",
+        "ind_209",
+        "ind_213",
+        "ind_272"
       ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_094": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_001"
       ],
       "contains_prompt_injection": false
     },
     "ind_095": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_020",
-        "ind_079",
-        "ind_113",
-        "ind_246"
+        "ind_135",
+        "ind_139",
+        "ind_149",
+        "ind_172",
+        "ind_186",
+        "ind_202"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_096": {
@@ -1722,295 +1740,277 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_200",
-        "ind_243",
-        "ind_312",
-        "ind_324"
+        "ind_194",
+        "ind_220"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_097": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_007",
-        "ind_226",
-        "ind_270"
+        "ind_008",
+        "ind_040",
+        "ind_074",
+        "ind_080",
+        "ind_082",
+        "ind_084",
+        "ind_133",
+        "ind_205",
+        "ind_207",
+        "ind_248"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_098": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_064",
-        "ind_065",
-        "ind_084",
-        "ind_086",
-        "ind_105",
-        "ind_239",
-        "ind_272",
-        "ind_299"
+        "ind_100",
+        "ind_102",
+        "ind_123",
+        "ind_215",
+        "ind_228",
+        "ind_229",
+        "ind_290",
+        "ind_316"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_099": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_014",
-        "ind_084",
-        "ind_089",
-        "ind_105",
-        "ind_270",
-        "ind_299",
-        "ind_315"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_071"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_100": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_079",
-        "ind_113",
-        "ind_186",
-        "ind_255",
-        "ind_312"
+        "ind_055",
+        "ind_098",
+        "ind_213",
+        "ind_313"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_101": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_214",
-        "ind_298"
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_149",
+        "ind_202",
+        "ind_208",
+        "ind_222",
+        "ind_328"
       ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_102": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_002",
+        "ind_055",
+        "ind_085",
+        "ind_098",
+        "ind_282",
+        "ind_313"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_103": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_011",
+        "ind_212",
+        "ind_227",
+        "ind_263",
+        "ind_309"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_104": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_326"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_007"
+    },
+    "ind_105": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_037",
-        "ind_113",
-        "ind_255",
-        "ind_323"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_103": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_028",
-        "ind_256",
-        "ind_288"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_104": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_030",
-        "ind_033",
-        "ind_114",
-        "ind_150",
-        "ind_271",
-        "ind_280"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_105": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_041",
-        "ind_069",
-        "ind_098",
-        "ind_099",
-        "ind_256"
+        "ind_143",
+        "ind_310",
+        "ind_318"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_106": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_022"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_107": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_057",
-        "ind_085",
-        "ind_140",
-        "ind_214",
-        "ind_228",
-        "ind_296"
+        "ind_123",
+        "ind_159",
+        "ind_188",
+        "ind_276",
+        "ind_320",
+        "ind_323",
+        "ind_333"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_107": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_020",
-        "ind_186",
-        "ind_200",
-        "ind_205",
-        "ind_255"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_108": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_055",
-        "ind_145",
-        "ind_196",
-        "ind_209",
-        "ind_224",
-        "ind_260"
+        "ind_059",
+        "ind_138",
+        "ind_202",
+        "ind_268",
+        "ind_322",
+        "ind_328"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_109": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
+        "ind_039",
+        "ind_043",
+        "ind_068",
         "ind_078",
-        "ind_128",
-        "ind_175",
-        "ind_285"
+        "ind_110",
+        "ind_118",
+        "ind_165",
+        "ind_197",
+        "ind_279"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_110": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_069",
-        "ind_241",
-        "ind_245",
-        "ind_256",
-        "ind_288"
+        "ind_021",
+        "ind_109",
+        "ind_130",
+        "ind_146",
+        "ind_294",
+        "ind_312"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_111": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_005",
-        "ind_070",
-        "ind_139",
-        "ind_164",
-        "ind_178",
-        "ind_235",
-        "ind_290",
-        "ind_307"
+        "ind_015",
+        "ind_019",
+        "ind_039",
+        "ind_043",
+        "ind_054",
+        "ind_068",
+        "ind_165",
+        "ind_246"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_081"
+      ],
       "contains_prompt_injection": false
     },
     "ind_112": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_046"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_113": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_028",
-        "ind_041",
-        "ind_069",
-        "ind_241",
-        "ind_256"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_113": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_080",
-        "ind_095",
-        "ind_100",
-        "ind_102",
-        "ind_163",
-        "ind_196",
-        "ind_209",
-        "ind_224",
-        "ind_238",
-        "ind_260"
+        "ind_020",
+        "ind_066",
+        "ind_138",
+        "ind_202",
+        "ind_208",
+        "ind_252"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_114": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_076",
-        "ind_104",
-        "ind_123",
-        "ind_195"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_164",
+        "ind_199",
+        "ind_304",
+        "ind_324"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_115": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_173",
-        "ind_182",
-        "ind_219",
-        "ind_243",
-        "ind_255"
-      ],
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_177"
       ],
       "contains_prompt_injection": false
     },
@@ -2019,68 +2019,64 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_173",
-        "ind_186",
-        "ind_205",
-        "ind_323",
-        "ind_324"
+        "ind_050",
+        "ind_136",
+        "ind_216",
+        "ind_292"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_117": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_122",
-        "ind_140",
-        "ind_228"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_022"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_118": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_034",
-        "ind_072",
-        "ind_130",
-        "ind_139",
-        "ind_178",
-        "ind_290",
-        "ind_314"
+        "ind_017",
+        "ind_109",
+        "ind_127",
+        "ind_201",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_119": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_044",
-        "ind_310"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_009"
-    },
-    "ind_120": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_033",
-        "ind_146",
-        "ind_150",
-        "ind_252",
-        "ind_276",
-        "ind_306"
+        "ind_020",
+        "ind_135",
+        "ind_138",
+        "ind_186",
+        "ind_202"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_120": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_084",
+        "ind_089",
+        "ind_190",
+        "ind_211",
+        "ind_329"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -2090,39 +2086,39 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_019",
-        "ind_068",
-        "ind_150",
-        "ind_250",
-        "ind_276"
+        "ind_127",
+        "ind_163",
+        "ind_176",
+        "ind_255",
+        "ind_278",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_122": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_033",
+        "ind_247"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_006"
+    },
+    "ind_123": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_117",
-        "ind_166",
-        "ind_282",
-        "ind_290",
-        "ind_329"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_123": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_092",
-        "ind_114",
-        "ind_150",
-        "ind_154",
-        "ind_306"
+        "ind_055",
+        "ind_098",
+        "ind_107",
+        "ind_132",
+        "ind_213",
+        "ind_296"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -2132,24 +2128,27 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_045",
-        "ind_068",
-        "ind_150",
-        "ind_276"
+        "ind_148",
+        "ind_157",
+        "ind_255",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_125": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_079",
+        "ind_142",
+        "ind_240",
+        "ind_266"
+      ],
       "misleading_links": [
-        "ind_141",
-        "ind_262",
-        "ind_289",
-        "ind_292"
+        "ind_277"
       ],
       "contains_prompt_injection": false
     },
@@ -2158,29 +2157,28 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_030",
-        "ind_033",
-        "ind_143",
-        "ind_150",
-        "ind_276"
+        "ind_163",
+        "ind_201",
+        "ind_278",
+        "ind_294",
+        "ind_301"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_127": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_027",
-        "ind_038",
-        "ind_078",
-        "ind_134",
-        "ind_169"
+        "ind_031",
+        "ind_118",
+        "ind_121",
+        "ind_161",
+        "ind_166",
+        "ind_267"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_128": {
@@ -2188,160 +2186,177 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_109",
-        "ind_201",
-        "ind_258",
-        "ind_321"
+        "ind_005",
+        "ind_180",
+        "ind_212",
+        "ind_264"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_129": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_070",
-        "ind_206",
-        "ind_235",
-        "ind_268",
-        "ind_307"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_130": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_057",
-        "ind_118",
-        "ind_140",
-        "ind_170",
-        "ind_264",
-        "ind_283"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_131": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_153",
-        "ind_303"
+        "ind_304"
       ],
       "contains_prompt_injection": false,
       "business_id": "biz_011"
     },
-    "ind_132": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_155",
-        "ind_303"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_002"
-    },
-    "ind_133": {
-      "campaign_id": "camp_loanapp",
+    "ind_130": {
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_028",
-        "ind_062",
-        "ind_256",
-        "ind_265",
-        "ind_309"
+        "ind_009",
+        "ind_110",
+        "ind_160",
+        "ind_243",
+        "ind_298"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_300"
+      ],
       "contains_prompt_injection": false
     },
-    "ind_134": {
+    "ind_131": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_006",
-        "ind_049",
-        "ind_054",
-        "ind_063",
-        "ind_094",
-        "ind_127",
-        "ind_220",
-        "ind_261",
-        "ind_284",
-        "ind_322"
+        "ind_062",
+        "ind_195",
+        "ind_212",
+        "ind_223",
+        "ind_293"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
-    "ind_135": {
+    "ind_132": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_041",
+        "ind_061",
+        "ind_123",
+        "ind_151",
+        "ind_290",
+        "ind_323"
+      ],
+      "misleading_links": [
+        "ind_331"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_133": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_062",
+        "ind_077",
+        "ind_097",
+        "ind_263"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_134": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_056",
-        "ind_200",
-        "ind_246",
-        "ind_255"
+        "ind_050",
+        "ind_051",
+        "ind_091"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
-    "ind_136": {
+    "ind_135": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_007",
-        "ind_025"
+        "ind_048",
+        "ind_058",
+        "ind_095",
+        "ind_119"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_136": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_075",
+        "ind_116",
+        "ind_185",
+        "ind_231",
+        "ind_271",
+        "ind_310"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_137": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_077"
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_075",
+        "ind_086",
+        "ind_170",
+        "ind_175",
+        "ind_271"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_008"
+      "misleading_links": [],
+      "contains_prompt_injection": false
     },
     "ind_138": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_081",
-        "ind_183",
-        "ind_226",
-        "ind_233"
+        "ind_058",
+        "ind_108",
+        "ind_113",
+        "ind_119",
+        "ind_169",
+        "ind_239",
+        "ind_242",
+        "ind_258"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_139": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_111",
-        "ind_118",
-        "ind_140",
-        "ind_275",
-        "ind_287"
+        "ind_018",
+        "ind_049",
+        "ind_052",
+        "ind_095",
+        "ind_169",
+        "ind_210",
+        "ind_242",
+        "ind_274"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -2351,36 +2366,10 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_005",
-        "ind_018",
-        "ind_034",
-        "ind_070",
-        "ind_072",
-        "ind_082",
-        "ind_091",
-        "ind_106",
-        "ind_117",
-        "ind_130",
-        "ind_139",
-        "ind_164",
-        "ind_165",
-        "ind_166",
-        "ind_178",
-        "ind_190",
-        "ind_206",
-        "ind_215",
-        "ind_235",
-        "ind_247",
-        "ind_267",
-        "ind_268",
-        "ind_273",
-        "ind_282",
-        "ind_290",
-        "ind_305",
-        "ind_307",
-        "ind_308",
-        "ind_314",
-        "ind_329"
+        "ind_061",
+        "ind_167",
+        "ind_228",
+        "ind_285"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -2388,66 +2377,84 @@
     "ind_141": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "legit_business",
+      "decoy_type": "parked",
       "expected_links": [],
       "misleading_links": [
-        "ind_125",
-        "ind_148"
+        "ind_023",
+        "ind_025",
+        "ind_037",
+        "ind_060",
+        "ind_088",
+        "ind_182",
+        "ind_221",
+        "ind_232",
+        "ind_245",
+        "ind_250",
+        "ind_253",
+        "ind_260"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_010"
-    },
-    "ind_142": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_204",
-        "ind_227"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_006"
-    },
-    "ind_143": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_003",
-        "ind_126"
-      ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_144": {
+    "ind_142": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_054",
-        "ind_094",
-        "ind_147",
-        "ind_179",
-        "ind_258"
+        "ind_125",
+        "ind_183",
+        "ind_227",
+        "ind_264",
+        "ind_309"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
-    "ind_145": {
+    "ind_143": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_108",
-        "ind_180",
-        "ind_205",
-        "ind_246",
-        "ind_323"
+        "ind_045",
+        "ind_050",
+        "ind_065",
+        "ind_105",
+        "ind_193"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
+      "contains_prompt_injection": false
+    },
+    "ind_144": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_044",
+        "ind_181",
+        "ind_254",
+        "ind_288",
+        "ind_332"
+      ],
+      "misleading_links": [
+        "ind_001"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_145": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_020",
+        "ind_059",
+        "ind_149",
+        "ind_172",
+        "ind_202"
+      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_146": {
@@ -2455,148 +2462,157 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_120",
-        "ind_254"
+        "ind_019",
+        "ind_043",
+        "ind_078",
+        "ind_110",
+        "ind_197",
+        "ind_230"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_147": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_150",
+        "ind_170",
+        "ind_194",
+        "ind_236",
+        "ind_318",
+        "ind_319"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_148": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_009",
+        "ind_019",
+        "ind_030",
+        "ind_031",
+        "ind_036",
+        "ind_054",
+        "ind_073",
+        "ind_124",
+        "ind_217",
+        "ind_298"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_149": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_012",
+        "ind_016",
+        "ind_024",
+        "ind_049",
+        "ind_095",
+        "ind_101",
+        "ind_145",
+        "ind_169",
+        "ind_173",
+        "ind_288",
+        "ind_332"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_150": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_050",
+        "ind_051",
+        "ind_065",
+        "ind_147",
+        "ind_198"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_151": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_002",
+        "ind_038",
+        "ind_055",
+        "ind_132",
+        "ind_233",
+        "ind_259"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_152": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_078",
-        "ind_144",
-        "ind_175",
-        "ind_184"
+        "ind_062",
+        "ind_077",
+        "ind_200",
+        "ind_212",
+        "ind_263"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
-    "ind_148": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_141"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_010"
-    },
-    "ind_149": {
+    "ind_153": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "shared_subnet",
       "expected_links": [],
       "misleading_links": [
-        "ind_242"
+        "ind_225"
       ],
       "contains_prompt_injection": false
     },
-    "ind_150": {
-      "campaign_id": "camp_echallan",
+    "ind_154": {
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_002",
-        "ind_003",
-        "ind_022",
-        "ind_026",
-        "ind_040",
-        "ind_050",
-        "ind_059",
-        "ind_071",
-        "ind_076",
-        "ind_104",
-        "ind_120",
-        "ind_121",
-        "ind_123",
-        "ind_124",
-        "ind_126",
-        "ind_162",
-        "ind_172",
-        "ind_188",
-        "ind_195",
-        "ind_202",
-        "ind_210",
-        "ind_218",
-        "ind_229",
-        "ind_231",
-        "ind_232",
-        "ind_234",
-        "ind_249",
-        "ind_254",
-        "ind_257",
+        "ind_093",
+        "ind_189",
+        "ind_215",
+        "ind_276",
+        "ind_284",
         "ind_320"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_151": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_038",
-        "ind_269",
-        "ind_301"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_152": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_212"
-      ],
-      "misleading_links": [
-        "ind_303"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_005"
-    },
-    "ind_153": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_131"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_011"
-    },
-    "ind_154": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_123",
-        "ind_320"
-      ],
-      "misleading_links": [
-        "ind_156"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_155": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_132"
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_042",
+        "ind_192",
+        "ind_198",
+        "ind_281",
+        "ind_292"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_002"
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
     },
     "ind_156": {
       "campaign_id": null,
@@ -2604,156 +2620,159 @@
       "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_154",
-        "ind_244"
+        "ind_256"
       ],
       "contains_prompt_injection": false
     },
     "ind_157": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_004",
-        "ind_043",
-        "ind_078",
-        "ind_281"
+        "ind_036",
+        "ind_124",
+        "ind_197",
+        "ind_203",
+        "ind_217",
+        "ind_230",
+        "ind_279"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_158": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "parked",
+      "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_024"
+        "ind_164"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_008"
     },
     "ind_159": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_160": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_084",
-        "ind_089",
-        "ind_328"
+        "ind_010",
+        "ind_027",
+        "ind_055",
+        "ind_107",
+        "ind_272"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_160": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_130",
+        "ind_163",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_161": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_079",
-        "ind_219",
-        "ind_243",
-        "ind_324"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_162": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_019",
-        "ind_033",
-        "ind_150",
-        "ind_251",
-        "ind_306"
+        "ind_063",
+        "ind_127",
+        "ind_278",
+        "ind_294"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_162": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_047",
+        "ind_057",
+        "ind_219",
+        "ind_231",
+        "ind_287",
+        "ind_306",
+        "ind_334"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_163": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_079",
-        "ind_113",
-        "ind_324"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_164": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_111",
-        "ind_140",
-        "ind_189",
-        "ind_214",
-        "ind_275",
-        "ind_304"
+        "ind_121",
+        "ind_126",
+        "ind_160",
+        "ind_166",
+        "ind_230"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
+    "ind_164": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_114",
+        "ind_158"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_008"
+    },
     "ind_165": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_140",
-        "ind_171",
-        "ind_189",
-        "ind_225"
+        "ind_063",
+        "ind_109",
+        "ind_111",
+        "ind_278",
+        "ind_294",
+        "ind_295"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_166": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_122",
-        "ind_140",
-        "ind_225",
-        "ind_296"
+        "ind_063",
+        "ind_127",
+        "ind_163",
+        "ind_278",
+        "ind_294",
+        "ind_295"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_167": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_026",
-        "ind_050",
-        "ind_172",
-        "ind_195",
-        "ind_202",
-        "ind_229",
-        "ind_234",
-        "ind_249",
-        "ind_254"
+        "ind_002",
+        "ind_027",
+        "ind_055",
+        "ind_140",
+        "ind_196"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -2763,130 +2782,116 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_091",
-        "ind_267",
-        "ind_273",
-        "ind_290",
-        "ind_308"
+        "ind_038",
+        "ind_055",
+        "ind_087",
+        "ind_272",
+        "ind_282",
+        "ind_313"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_169": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_039",
-        "ind_087",
-        "ind_127",
-        "ind_208",
-        "ind_220",
-        "ind_284",
-        "ind_302"
+        "ind_059",
+        "ind_067",
+        "ind_138",
+        "ind_139",
+        "ind_149",
+        "ind_202"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_170": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_130",
-        "ind_247"
+        "ind_026",
+        "ind_050",
+        "ind_137",
+        "ind_147",
+        "ind_292"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_171": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_018",
-        "ind_091",
-        "ind_165",
-        "ind_206",
-        "ind_247",
-        "ind_305"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_172": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
         "ind_030",
-        "ind_150",
-        "ind_167",
-        "ind_276"
+        "ind_230"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_172": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_095",
+        "ind_145"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_173": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_016",
-        "ind_035",
-        "ind_055",
-        "ind_115",
-        "ind_116",
-        "ind_196",
-        "ind_291"
-      ],
-      "misleading_links": [
-        "ind_295"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_174": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_004",
-        "ind_230",
-        "ind_269",
-        "ind_301"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_175": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_039",
-        "ind_066",
-        "ind_088",
-        "ind_109",
-        "ind_147",
-        "ind_208",
-        "ind_263",
-        "ind_302",
-        "ind_321"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_176": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_069",
-        "ind_245",
-        "ind_256",
-        "ind_288"
+        "ind_020",
+        "ind_059",
+        "ind_149",
+        "ind_202",
+        "ind_328"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_174": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_177"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_175": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_035",
+        "ind_045",
+        "ind_137",
+        "ind_281"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_176": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_036",
+        "ind_078",
+        "ind_121"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -2894,161 +2899,161 @@
     "ind_177": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "parked",
+      "decoy_type": "shared_subnet",
       "expected_links": [],
       "misleading_links": [
-        "ind_024"
+        "ind_115",
+        "ind_174"
       ],
       "contains_prompt_injection": false
     },
     "ind_178": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_111",
-        "ind_118",
-        "ind_140",
-        "ind_199",
-        "ind_275",
-        "ind_287"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_179": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_078",
-        "ind_144",
-        "ind_230",
-        "ind_294"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_180": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_021",
-        "ind_145",
-        "ind_192",
-        "ind_203",
-        "ind_209",
-        "ind_313"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_181": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_038",
-        "ind_198",
-        "ind_207",
-        "ind_281"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_182": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_080",
-        "ind_115",
-        "ind_194",
-        "ind_313"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_183": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_009",
-        "ind_069",
-        "ind_138",
-        "ind_256",
-        "ind_309"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_184": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_049",
-        "ind_054",
-        "ind_147",
-        "ind_284"
-      ],
-      "misleading_links": [
-        "ind_187"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_185": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "shared_subnet",
       "expected_links": [],
       "misleading_links": [
-        "ind_073"
+        "ind_262"
       ],
       "contains_prompt_injection": false
     },
-    "ind_186": {
+    "ind_179": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_042",
+        "ind_050",
+        "ind_051",
+        "ind_216"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_180": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_008",
+        "ind_028",
+        "ind_080",
+        "ind_082",
+        "ind_084",
+        "ind_128"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_181": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_059",
+        "ind_144",
+        "ind_186",
+        "ind_202",
+        "ind_234"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_182": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_141"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_183": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_007",
+        "ind_079",
+        "ind_089",
+        "ind_142",
+        "ind_190",
+        "ind_240",
+        "ind_311"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_184": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_241",
+        "ind_251",
+        "ind_285"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_185": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
         "ind_035",
-        "ind_055",
-        "ind_100",
-        "ind_107",
-        "ind_116",
-        "ind_260"
+        "ind_136",
+        "ind_192",
+        "ind_198",
+        "ind_281"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_186": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_018",
+        "ind_095",
+        "ind_119",
+        "ind_181",
+        "ind_288"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_187": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_050",
+        "ind_091",
+        "ind_198",
+        "ind_292"
+      ],
       "misleading_links": [
-        "ind_051",
-        "ind_184"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_188": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_019",
-        "ind_033",
-        "ind_068",
-        "ind_150",
-        "ind_271"
+        "ind_002",
+        "ind_055",
+        "ind_107",
+        "ind_196",
+        "ind_259"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -3058,65 +3063,72 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_005",
-        "ind_082",
-        "ind_164",
-        "ind_165",
-        "ind_190",
-        "ind_215",
-        "ind_308",
-        "ind_329"
+        "ind_002",
+        "ind_055",
+        "ind_154",
+        "ind_209",
+        "ind_272",
+        "ind_282"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_190": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_140",
-        "ind_189",
-        "ind_223",
-        "ind_228",
-        "ind_264"
+        "ind_011",
+        "ind_120",
+        "ind_183",
+        "ind_218",
+        "ind_293"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_191": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_242",
+        "ind_257"
       ],
-      "contains_prompt_injection": true
+      "misleading_links": [],
+      "contains_prompt_injection": false
     },
     "ind_192": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_056",
-        "ind_180",
-        "ind_312"
+        "ind_155",
+        "ind_185",
+        "ind_219",
+        "ind_287",
+        "ind_306",
+        "ind_318"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_193": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_051",
-        "ind_264"
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_057",
+        "ind_086",
+        "ind_143",
+        "ind_194",
+        "ind_220",
+        "ind_287",
+        "ind_306"
       ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_194": {
@@ -3124,43 +3136,48 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_056",
-        "ind_079",
-        "ind_182",
-        "ind_255",
-        "ind_323"
+        "ind_091",
+        "ind_096",
+        "ind_147",
+        "ind_193",
+        "ind_281"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_195": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_031",
-        "ind_114",
-        "ind_150",
-        "ind_167",
-        "ind_276",
-        "ind_306"
+        "ind_007",
+        "ind_074",
+        "ind_084",
+        "ind_131",
+        "ind_207",
+        "ind_226",
+        "ind_248",
+        "ind_273",
+        "ind_311"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_196": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_108",
-        "ind_113",
-        "ind_173"
+        "ind_167",
+        "ind_188",
+        "ind_228",
+        "ind_251",
+        "ind_297"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_256"
       ],
       "contains_prompt_injection": false
     },
@@ -3169,251 +3186,294 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_059",
-        "ind_071",
-        "ind_202",
-        "ind_218",
-        "ind_232",
-        "ind_320"
+        "ind_109",
+        "ind_146",
+        "ind_157",
+        "ind_278",
+        "ind_294",
+        "ind_295"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_198": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_181",
-        "ind_220",
-        "ind_263",
-        "ind_302"
+        "ind_086",
+        "ind_150",
+        "ind_155",
+        "ind_185",
+        "ind_187",
+        "ind_287"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_199": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_034",
-        "ind_082",
-        "ind_178",
-        "ind_314"
+        "ind_004",
+        "ind_202",
+        "ind_322"
       ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
+      "misleading_links": [
+        "ind_114"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_005"
     },
     "ind_200": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
+        "ind_008",
+        "ind_040",
         "ind_080",
-        "ind_096",
-        "ind_107",
-        "ind_135"
+        "ind_152",
+        "ind_224"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_201": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_004",
-        "ind_078",
-        "ind_128",
-        "ind_230",
-        "ind_269"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_202": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_068",
-        "ind_150",
-        "ind_167",
-        "ind_197",
-        "ind_251"
+        "ind_030",
+        "ind_031",
+        "ind_118",
+        "ind_126",
+        "ind_243"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_202": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_012",
+        "ind_016",
+        "ind_018",
+        "ind_024",
+        "ind_032",
+        "ind_044",
+        "ind_048",
+        "ind_049",
+        "ind_052",
+        "ind_053",
+        "ind_058",
+        "ind_095",
+        "ind_101",
+        "ind_108",
+        "ind_113",
+        "ind_119",
+        "ind_145",
+        "ind_169",
+        "ind_173",
+        "ind_181",
+        "ind_199",
+        "ind_210",
+        "ind_238",
+        "ind_239",
+        "ind_242",
+        "ind_254",
+        "ind_257",
+        "ind_258",
+        "ind_274",
+        "ind_288",
+        "ind_332"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_203": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_180",
-        "ind_219",
-        "ind_243",
-        "ind_324"
+        "ind_070",
+        "ind_157",
+        "ind_278",
+        "ind_294"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_204": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_089",
+        "ind_289"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_205": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_062",
+        "ind_077",
+        "ind_097",
+        "ind_227",
+        "ind_263"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_206": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_044",
-        "ind_142"
+        "ind_314"
       ],
       "contains_prompt_injection": false,
-      "business_id": "biz_006"
-    },
-    "ind_205": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_016",
-        "ind_021",
-        "ind_023",
-        "ind_035",
-        "ind_107",
-        "ind_116",
-        "ind_145",
-        "ind_286"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_206": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_129",
-        "ind_140",
-        "ind_171",
-        "ind_225",
-        "ind_304"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
+      "business_id": "biz_003"
     },
     "ind_207": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_054",
-        "ind_181"
+        "ind_005",
+        "ind_097",
+        "ind_195",
+        "ind_283",
+        "ind_293"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_208": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_024",
+        "ind_032",
+        "ind_044",
+        "ind_049",
+        "ind_053",
+        "ind_101",
+        "ind_113",
+        "ind_210",
+        "ind_238",
+        "ind_254",
+        "ind_274",
+        "ind_288",
+        "ind_332"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_208": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_078",
-        "ind_169",
-        "ind_175",
-        "ind_230"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_209": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_108",
-        "ind_113",
-        "ind_180",
-        "ind_312"
+        "ind_041",
+        "ind_093",
+        "ind_189",
+        "ind_229",
+        "ind_241"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_210": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_033",
-        "ind_092",
-        "ind_150",
+        "ind_139",
+        "ind_202",
+        "ind_208",
         "ind_252",
-        "ind_297"
+        "ind_291"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_211": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_245",
-        "ind_256",
-        "ind_259",
-        "ind_265"
+        "ind_062",
+        "ind_120",
+        "ind_212",
+        "ind_218"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_212": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_103",
+        "ind_128",
+        "ind_131",
+        "ind_152",
+        "ind_211",
+        "ind_224",
+        "ind_226",
+        "ind_235",
+        "ind_266",
+        "ind_289"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_212": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_152"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false,
-      "business_id": "biz_005"
-    },
     "ind_213": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_025",
-        "ind_036",
-        "ind_064",
-        "ind_065"
+        "ind_041",
+        "ind_061",
+        "ind_093",
+        "ind_100",
+        "ind_123",
+        "ind_229",
+        "ind_241",
+        "ind_290",
+        "ind_320"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_214": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_034",
-        "ind_070",
-        "ind_106",
-        "ind_164",
-        "ind_235",
-        "ind_267",
-        "ind_273"
+        "ind_009",
+        "ind_039",
+        "ind_054",
+        "ind_279"
       ],
-      "misleading_links": [
-        "ind_101"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_215": {
@@ -3421,53 +3481,54 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_140",
-        "ind_189",
-        "ind_223",
-        "ind_225",
-        "ind_287",
-        "ind_296"
+        "ind_038",
+        "ind_055",
+        "ind_098",
+        "ind_154",
+        "ind_282"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_216": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_038",
-        "ind_298"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_217": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_009",
-        "ind_028",
-        "ind_041",
-        "ind_062",
-        "ind_256",
-        "ind_265"
+        "ind_116",
+        "ind_179",
+        "ind_231",
+        "ind_236",
+        "ind_319",
+        "ind_334"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_217": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_148",
+        "ind_157",
+        "ind_255",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_218": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_092",
-        "ind_150",
-        "ind_197",
-        "ind_250",
-        "ind_271",
-        "ind_306"
+        "ind_008",
+        "ind_089",
+        "ind_190",
+        "ind_211",
+        "ind_289"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -3477,292 +3538,283 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_115",
-        "ind_161",
-        "ind_203",
-        "ind_222",
-        "ind_238"
+        "ind_026",
+        "ind_051",
+        "ind_064",
+        "ind_162",
+        "ind_192"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_220": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_134",
-        "ind_169",
-        "ind_198",
-        "ind_230",
-        "ind_294"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_221": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_006",
-        "ind_049",
-        "ind_054",
-        "ind_063",
-        "ind_322"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_222": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_037",
-        "ind_219",
-        "ind_237",
-        "ind_243",
-        "ind_255"
+        "ind_091",
+        "ind_096",
+        "ind_193",
+        "ind_281"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
-    "ind_223": {
-      "campaign_id": "camp_taskjob",
+    "ind_221": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_141"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_222": {
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_005",
-        "ind_190",
-        "ind_215",
-        "ind_247",
-        "ind_305",
-        "ind_329"
+        "ind_012",
+        "ind_016",
+        "ind_024",
+        "ind_053",
+        "ind_101",
+        "ind_239"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_223": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_074",
+        "ind_131",
+        "ind_224",
+        "ind_235",
+        "ind_248",
+        "ind_311"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_224": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_037",
-        "ind_108",
-        "ind_113"
+        "ind_062",
+        "ind_200",
+        "ind_212",
+        "ind_223",
+        "ind_264"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_225": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_165",
-        "ind_166",
-        "ind_206",
-        "ind_215",
-        "ind_267",
-        "ind_268",
-        "ind_329"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_153"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_226": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_009",
-        "ind_097",
-        "ind_138",
-        "ind_256",
-        "ind_265"
+        "ind_011",
+        "ind_195",
+        "ind_212",
+        "ind_315"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_227": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_044",
-        "ind_142"
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_103",
+        "ind_142",
+        "ind_205",
+        "ind_248"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_006"
+      "misleading_links": [],
+      "contains_prompt_injection": false
     },
     "ind_228": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_034",
-        "ind_091",
-        "ind_106",
-        "ind_117",
-        "ind_190",
-        "ind_247",
-        "ind_282",
-        "ind_305",
-        "ind_308",
-        "ind_314"
+        "ind_027",
+        "ind_055",
+        "ind_098",
+        "ind_140",
+        "ind_196"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_229": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_150",
-        "ind_167",
-        "ind_251",
-        "ind_280",
-        "ind_306"
+        "ind_055",
+        "ind_098",
+        "ind_209",
+        "ind_213",
+        "ind_296",
+        "ind_313"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_230": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_006",
-        "ind_063",
-        "ind_066",
-        "ind_087",
-        "ind_174",
-        "ind_179",
-        "ind_201",
-        "ind_208",
-        "ind_220",
-        "ind_258",
-        "ind_322"
+        "ind_146",
+        "ind_157",
+        "ind_163",
+        "ind_171",
+        "ind_278",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_231": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_030",
-        "ind_033",
-        "ind_150",
-        "ind_280"
+        "ind_026",
+        "ind_035",
+        "ind_136",
+        "ind_162",
+        "ind_216"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_232": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_008",
-        "ind_033",
-        "ind_068",
-        "ind_150",
-        "ind_197",
-        "ind_280"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_233": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_017",
-        "ind_062",
-        "ind_138",
-        "ind_240",
-        "ind_256",
-        "ind_309"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_234": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_030",
-        "ind_092",
-        "ind_150",
-        "ind_167",
-        "ind_252",
-        "ind_271"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_235": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_085",
-        "ind_111",
-        "ind_129",
-        "ind_140",
-        "ind_214"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_236": {
       "campaign_id": null,
       "role": "decoy",
       "decoy_type": "parked",
       "expected_links": [],
       "misleading_links": [
-        "ind_024"
+        "ind_141"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": true
     },
-    "ind_237": {
-      "campaign_id": "camp_courier",
+    "ind_233": {
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_023",
-        "ind_222",
-        "ind_291"
+        "ind_006",
+        "ind_061",
+        "ind_076",
+        "ind_151",
+        "ind_241",
+        "ind_249",
+        "ind_285",
+        "ind_305",
+        "ind_320",
+        "ind_323"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_238": {
+    "ind_234": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_018",
+        "ind_044",
+        "ind_052",
+        "ind_181"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_235": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_062",
+        "ind_212",
+        "ind_223",
+        "ind_264"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_236": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_079",
-        "ind_113",
-        "ind_219",
-        "ind_246"
+        "ind_026",
+        "ind_050",
+        "ind_051",
+        "ind_147",
+        "ind_216"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
+      "contains_prompt_injection": false
+    },
+    "ind_237": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_062",
+        "ind_090"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_238": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_056",
+        "ind_202",
+        "ind_208",
+        "ind_268",
+        "ind_291",
+        "ind_322"
+      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_239": {
@@ -3770,61 +3822,70 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_041",
-        "ind_098",
-        "ind_245",
-        "ind_256"
+        "ind_056",
+        "ind_059",
+        "ind_138",
+        "ind_202",
+        "ind_222"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_240": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_089",
-        "ind_233",
-        "ind_293"
+        "ind_125",
+        "ind_183",
+        "ind_263",
+        "ind_293",
+        "ind_309"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_241": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_081",
-        "ind_110",
-        "ind_112",
-        "ind_270"
+        "ind_010",
+        "ind_055",
+        "ind_184",
+        "ind_209",
+        "ind_213",
+        "ind_233"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_242": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_149"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_243": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_055",
-        "ind_096",
-        "ind_115",
-        "ind_161",
-        "ind_203",
-        "ind_222",
-        "ind_316"
+        "ind_138",
+        "ind_139",
+        "ind_191",
+        "ind_202",
+        "ind_252"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_243": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_130",
+        "ind_201",
+        "ind_278",
+        "ind_294",
+        "ind_295"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -3832,133 +3893,114 @@
     "ind_244": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
+      "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_090",
-        "ind_156",
-        "ind_295"
+        "ind_072",
+        "ind_308"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_009"
     },
     "ind_245": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_025",
-        "ind_058",
-        "ind_064",
-        "ind_086",
-        "ind_110",
-        "ind_176",
-        "ind_211",
-        "ind_239",
-        "ind_279"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_141"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_246": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_016",
-        "ind_021",
-        "ind_095",
-        "ind_135",
-        "ind_145",
-        "ind_238"
+        "ind_111",
+        "ind_255",
+        "ind_269",
+        "ind_294"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_247": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_085",
-        "ind_140",
-        "ind_170",
-        "ind_171",
-        "ind_223",
-        "ind_228"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_122",
+        "ind_308"
       ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_006"
     },
     "ind_248": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_004",
-        "ind_043",
-        "ind_269",
-        "ind_301"
+        "ind_062",
+        "ind_097",
+        "ind_195",
+        "ind_223",
+        "ind_227"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_249": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_019",
-        "ind_030",
-        "ind_150",
-        "ind_167",
-        "ind_271",
-        "ind_280"
+        "ind_010",
+        "ind_038",
+        "ind_055",
+        "ind_087",
+        "ind_233",
+        "ind_259"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_250": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_040",
-        "ind_059",
-        "ind_071",
-        "ind_121",
-        "ind_218"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_141"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_251": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_040",
-        "ind_162",
-        "ind_202",
-        "ind_229"
+        "ind_055",
+        "ind_184",
+        "ind_196",
+        "ind_259",
+        "ind_272"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_252": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_026",
-        "ind_040",
-        "ind_050",
-        "ind_120",
+        "ind_058",
+        "ind_113",
         "ind_210",
-        "ind_234",
-        "ind_254",
-        "ind_257"
+        "ind_242"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -3966,439 +4008,408 @@
     "ind_253": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "shared_subnet",
+      "decoy_type": "parked",
       "expected_links": [],
       "misleading_links": [
-        "ind_075",
-        "ind_326"
+        "ind_141"
       ],
       "contains_prompt_injection": false
     },
     "ind_254": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_068",
-        "ind_146",
-        "ind_150",
-        "ind_167",
-        "ind_252",
-        "ind_276"
+        "ind_056",
+        "ind_066",
+        "ind_144",
+        "ind_202",
+        "ind_208"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_255": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_016",
-        "ind_021",
-        "ind_100",
-        "ind_102",
-        "ind_107",
-        "ind_115",
-        "ind_135",
-        "ind_194",
-        "ind_222",
-        "ind_286",
-        "ind_291",
-        "ind_316"
+        "ind_036",
+        "ind_068",
+        "ind_073",
+        "ind_121",
+        "ind_124",
+        "ind_217",
+        "ind_246"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_256": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_156",
+        "ind_196"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_257": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_007",
-        "ind_014",
-        "ind_025",
-        "ind_036",
-        "ind_058",
-        "ind_064",
-        "ind_065",
-        "ind_081",
-        "ind_084",
-        "ind_086",
-        "ind_089",
-        "ind_103",
-        "ind_105",
-        "ind_110",
-        "ind_112",
-        "ind_133",
-        "ind_176",
-        "ind_183",
-        "ind_211",
-        "ind_217",
-        "ind_226",
-        "ind_233",
-        "ind_239",
-        "ind_270",
-        "ind_272",
-        "ind_279",
-        "ind_293",
-        "ind_299",
-        "ind_315",
-        "ind_328"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_257": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_030",
-        "ind_033",
-        "ind_092",
-        "ind_150",
-        "ind_252"
+        "ind_067",
+        "ind_191",
+        "ind_202",
+        "ind_268",
+        "ind_291",
+        "ind_322"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_258": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_128",
-        "ind_144",
-        "ind_230",
-        "ind_301"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_259": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_025",
-        "ind_065",
-        "ind_081",
-        "ind_084",
-        "ind_089",
-        "ind_211",
-        "ind_299",
-        "ind_328"
+        "ind_059",
+        "ind_138",
+        "ind_202",
+        "ind_268",
+        "ind_322"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_259": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_151",
+        "ind_188",
+        "ind_249",
+        "ind_251",
+        "ind_284",
+        "ind_297",
+        "ind_316",
+        "ind_333"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_260": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_037",
-        "ind_108",
-        "ind_113",
-        "ind_186",
-        "ind_323"
-      ],
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "parked",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_141"
       ],
       "contains_prompt_injection": false
     },
     "ind_261": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_043",
-        "ind_134",
-        "ind_281",
-        "ind_301"
-      ],
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_275"
       ],
       "contains_prompt_injection": false
     },
     "ind_262": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "legit_business",
+      "decoy_type": "shared_subnet",
       "expected_links": [],
       "misleading_links": [
-        "ind_125",
-        "ind_311"
+        "ind_034",
+        "ind_178"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_001"
+      "contains_prompt_injection": false
     },
     "ind_263": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_175",
-        "ind_198",
-        "ind_281",
-        "ind_285"
+        "ind_028",
+        "ind_082",
+        "ind_103",
+        "ind_133",
+        "ind_152",
+        "ind_205",
+        "ind_240"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_264": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_072",
-        "ind_130",
-        "ind_190",
-        "ind_268",
-        "ind_307"
-      ],
-      "misleading_links": [
-        "ind_193"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_265": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_014",
-        "ind_133",
-        "ind_211",
-        "ind_217",
-        "ind_226",
-        "ind_315",
-        "ind_328"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_266": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_011",
-        "ind_061"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_267": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_085",
-        "ind_140",
-        "ind_168",
-        "ind_214",
-        "ind_225"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_268": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_057",
-        "ind_085",
-        "ind_129",
-        "ind_140",
-        "ind_225",
-        "ind_264"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_269": {
       "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_151",
-        "ind_174",
-        "ind_201",
-        "ind_248"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_270": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_097",
-        "ind_099",
-        "ind_241",
-        "ind_256",
-        "ind_317"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_271": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_104",
-        "ind_188",
-        "ind_218",
-        "ind_234",
-        "ind_249"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_272": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_028",
-        "ind_041",
-        "ind_098",
-        "ind_256"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_273": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_085",
-        "ind_140",
-        "ind_168",
-        "ind_214",
-        "ind_283"
-      ],
-      "misleading_links": [],
-      "contains_prompt_injection": true
-    },
-    "ind_274": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_083"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_275": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_018",
-        "ind_082",
-        "ind_139",
-        "ind_164",
-        "ind_178",
-        "ind_282",
+        "ind_040",
+        "ind_079",
+        "ind_080",
+        "ind_128",
+        "ind_142",
+        "ind_224",
+        "ind_235",
+        "ind_266",
         "ind_329"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_276": {
+    "ind_265": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_331"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_266": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_005",
+        "ind_125",
+        "ind_212",
+        "ind_264",
+        "ind_293"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_267": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_002",
-        "ind_026",
-        "ind_059",
-        "ind_076",
-        "ind_120",
-        "ind_121",
+        "ind_063",
+        "ind_070",
+        "ind_127",
+        "ind_278",
+        "ind_294"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_268": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_032",
+        "ind_048",
+        "ind_108",
+        "ind_238",
+        "ind_257",
+        "ind_258"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_269": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_019",
+        "ind_031",
+        "ind_039",
+        "ind_054",
         "ind_124",
-        "ind_126",
-        "ind_172",
+        "ind_160",
+        "ind_217",
+        "ind_246",
+        "ind_279",
+        "ind_298"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_270": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_321"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_001"
+    },
+    "ind_271": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_051",
+        "ind_136",
+        "ind_137",
+        "ind_281",
+        "ind_286"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_272": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_041",
+        "ind_093",
+        "ind_159",
+        "ind_168",
+        "ind_189",
+        "ind_251",
+        "ind_276",
+        "ind_297",
+        "ind_333"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_273": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_011",
         "ind_195",
-        "ind_254"
+        "ind_293"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_274": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_056",
+        "ind_139",
+        "ind_202",
+        "ind_208",
+        "ind_322"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_275": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_261"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_276": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_027",
+        "ind_055",
+        "ind_107",
+        "ind_154",
+        "ind_272",
+        "ind_296"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_277": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_013",
+        "ind_125"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_278": {
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_302"
+        "ind_030",
+        "ind_068",
+        "ind_121",
+        "ind_126",
+        "ind_161",
+        "ind_165",
+        "ind_166",
+        "ind_197",
+        "ind_203",
+        "ind_230",
+        "ind_243",
+        "ind_267"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
-    "ind_278": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "parked",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_024"
-      ],
-      "contains_prompt_injection": false
-    },
     "ind_279": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_069",
-        "ind_245",
-        "ind_256",
-        "ind_288"
+        "ind_109",
+        "ind_157",
+        "ind_214",
+        "ind_269",
+        "ind_294",
+        "ind_312"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_280": {
-      "campaign_id": "camp_echallan",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_040",
-        "ind_104",
-        "ind_229",
-        "ind_231",
-        "ind_232",
-        "ind_249"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_subnet",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_071"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_281": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_049",
-        "ind_063",
-        "ind_066",
-        "ind_157",
-        "ind_181",
-        "ind_261",
-        "ind_263"
+        "ind_003",
+        "ind_086",
+        "ind_155",
+        "ind_175",
+        "ind_185",
+        "ind_194",
+        "ind_220",
+        "ind_271",
+        "ind_318"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -4408,52 +4419,53 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_122",
-        "ind_140",
-        "ind_228",
-        "ind_275"
+        "ind_102",
+        "ind_168",
+        "ind_189",
+        "ind_215",
+        "ind_285",
+        "ind_323"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_283": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_018",
-        "ind_072",
-        "ind_082",
-        "ind_130",
-        "ind_273"
+        "ind_007",
+        "ind_040",
+        "ind_207",
+        "ind_311"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_284": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_078",
-        "ind_134",
-        "ind_169",
-        "ind_184"
+        "ind_055",
+        "ind_087",
+        "ind_154",
+        "ind_259"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_285": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_088",
-        "ind_094",
-        "ind_109",
-        "ind_263"
+        "ind_055",
+        "ind_140",
+        "ind_184",
+        "ind_233",
+        "ind_282",
+        "ind_313"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
@@ -4463,30 +4475,27 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_037",
-        "ind_205",
-        "ind_255",
-        "ind_323"
+        "ind_003",
+        "ind_075",
+        "ind_271"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_287": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_005",
-        "ind_082",
-        "ind_139",
-        "ind_178",
-        "ind_215",
-        "ind_308",
-        "ind_314"
+        "ind_064",
+        "ind_162",
+        "ind_192",
+        "ind_193",
+        "ind_198"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_288": {
@@ -4494,105 +4503,142 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_036",
-        "ind_058",
-        "ind_064",
-        "ind_103",
-        "ind_110",
-        "ind_176",
-        "ind_279"
+        "ind_144",
+        "ind_149",
+        "ind_186",
+        "ind_202",
+        "ind_208"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_289": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_001",
-        "ind_125"
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_011",
+        "ind_077",
+        "ind_204",
+        "ind_212",
+        "ind_218"
       ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_007"
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
     },
     "ind_290": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_111",
-        "ind_118",
-        "ind_122",
-        "ind_140",
-        "ind_168"
+        "ind_038",
+        "ind_055",
+        "ind_098",
+        "ind_132",
+        "ind_213",
+        "ind_296"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_291": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_020",
-        "ind_056",
-        "ind_173",
-        "ind_237",
-        "ind_255"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_292": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_125"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_004"
-    },
-    "ind_293": {
       "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_028",
-        "ind_041",
-        "ind_062",
+        "ind_032",
+        "ind_048",
+        "ind_210",
+        "ind_238",
+        "ind_257",
+        "ind_332"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_292": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_116",
+        "ind_155",
+        "ind_170",
+        "ind_187",
+        "ind_318",
+        "ind_327"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_293": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_131",
+        "ind_190",
+        "ind_207",
         "ind_240",
-        "ind_256"
+        "ind_266",
+        "ind_273"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_294": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_067",
-        "ind_179",
-        "ind_220"
+        "ind_009",
+        "ind_015",
+        "ind_019",
+        "ind_030",
+        "ind_031",
+        "ind_036",
+        "ind_039",
+        "ind_043",
+        "ind_054",
+        "ind_068",
+        "ind_073",
+        "ind_078",
+        "ind_110",
+        "ind_118",
+        "ind_121",
+        "ind_124",
+        "ind_126",
+        "ind_160",
+        "ind_161",
+        "ind_165",
+        "ind_166",
+        "ind_197",
+        "ind_203",
+        "ind_217",
+        "ind_230",
+        "ind_243",
+        "ind_246",
+        "ind_267",
+        "ind_279",
+        "ind_298"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_295": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_173",
-        "ind_244"
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_015",
+        "ind_165",
+        "ind_166",
+        "ind_197",
+        "ind_243"
       ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_296": {
@@ -4600,95 +4646,91 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_106",
-        "ind_166",
-        "ind_215"
+        "ind_006",
+        "ind_123",
+        "ind_229",
+        "ind_276",
+        "ind_290"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_297": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_038",
+        "ind_055",
+        "ind_196",
+        "ind_259",
+        "ind_272",
+        "ind_325"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": true
+    },
+    "ind_298": {
       "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_003",
-        "ind_059",
-        "ind_210",
-        "ind_320"
+        "ind_130",
+        "ind_148",
+        "ind_269",
+        "ind_294",
+        "ind_312"
       ],
       "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_298": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_hosting_ip",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_093",
-        "ind_101",
-        "ind_216"
-      ],
       "contains_prompt_injection": false
     },
     "ind_299": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_098",
-        "ind_099",
-        "ind_256",
-        "ind_259"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_014",
+        "ind_303",
+        "ind_321",
+        "ind_326"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_300": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "shared_subnet",
+      "decoy_type": "shared_hosting_ip",
       "expected_links": [],
       "misleading_links": [
-        "ind_327"
+        "ind_092",
+        "ind_130"
       ],
       "contains_prompt_injection": false
     },
     "ind_301": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_echallan",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_042",
-        "ind_067",
-        "ind_088",
-        "ind_094",
-        "ind_151",
-        "ind_174",
-        "ind_248",
-        "ind_258",
-        "ind_261",
-        "ind_321"
+        "ind_030",
+        "ind_073",
+        "ind_078",
+        "ind_126"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_302": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_038",
-        "ind_169",
-        "ind_175",
-        "ind_198",
-        "ind_277"
-      ],
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_324"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_002"
     },
     "ind_303": {
       "campaign_id": null,
@@ -4696,326 +4738,343 @@
       "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_077",
-        "ind_131",
-        "ind_132",
-        "ind_152"
+        "ind_029",
+        "ind_299"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_010"
     },
     "ind_304": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_018",
-        "ind_164",
-        "ind_206"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_114",
+        "ind_129"
       ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_011"
     },
     "ind_305": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
+        "ind_010",
+        "ind_027",
+        "ind_055",
         "ind_085",
-        "ind_140",
-        "ind_171",
-        "ind_223",
-        "ind_228"
+        "ind_233"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_306": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_002",
-        "ind_120",
-        "ind_123",
+        "ind_026",
         "ind_162",
-        "ind_195",
-        "ind_218",
-        "ind_229"
+        "ind_192",
+        "ind_193"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_307": {
-      "campaign_id": "camp_taskjob",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_057",
-        "ind_085",
-        "ind_111",
-        "ind_129",
-        "ind_140",
-        "ind_264"
+        "ind_026",
+        "ind_035",
+        "ind_042",
+        "ind_050",
+        "ind_091"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_308": {
-      "campaign_id": "camp_taskjob",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_140",
-        "ind_168",
-        "ind_189",
-        "ind_228",
-        "ind_287"
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_033",
+        "ind_244",
+        "ind_247",
+        "ind_314"
       ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_309": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_014",
-        "ind_086",
-        "ind_133",
-        "ind_183",
-        "ind_233",
-        "ind_315"
+        "ind_007",
+        "ind_028",
+        "ind_079",
+        "ind_103",
+        "ind_142",
+        "ind_240"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_310": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_119"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_009"
-    },
-    "ind_311": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "legit_business",
-      "expected_links": [],
-      "misleading_links": [
-        "ind_262"
-      ],
-      "contains_prompt_injection": false,
-      "business_id": "biz_001"
-    },
-    "ind_312": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_096",
-        "ind_100",
-        "ind_192",
-        "ind_209"
+        "ind_035",
+        "ind_091",
+        "ind_105",
+        "ind_136"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_311": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_183",
+        "ind_195",
+        "ind_223",
+        "ind_283"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_312": {
+      "campaign_id": "camp_echallan",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_009",
+        "ind_110",
+        "ind_279",
+        "ind_298"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_313": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_056",
-        "ind_180",
-        "ind_182"
-      ],
-      "misleading_links": [
-        "ind_053"
-      ],
-      "contains_prompt_injection": false
-    },
-    "ind_314": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_010",
-        "ind_118",
-        "ind_140",
-        "ind_199",
-        "ind_228",
-        "ind_287"
+        "ind_100",
+        "ind_102",
+        "ind_168",
+        "ind_229",
+        "ind_285",
+        "ind_333"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
+    "ind_314": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_206",
+        "ind_308"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_003"
+    },
     "ind_315": {
-      "campaign_id": "camp_loanapp",
+      "campaign_id": "camp_kyc",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_069",
-        "ind_099",
-        "ind_256",
-        "ind_265",
-        "ind_309"
+        "ind_082",
+        "ind_226"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_316": {
+      "campaign_id": "camp_taskjob",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_010",
+        "ind_055",
+        "ind_098",
+        "ind_259",
+        "ind_325"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_317": {
       "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_020",
-        "ind_079",
-        "ind_243",
-        "ind_255"
+        "ind_035",
+        "ind_045",
+        "ind_050",
+        "ind_091"
       ],
       "misleading_links": [
-        "ind_053"
+        "ind_083"
       ],
-      "contains_prompt_injection": false
-    },
-    "ind_317": {
-      "campaign_id": "camp_loanapp",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_058",
-        "ind_065",
-        "ind_086",
-        "ind_270"
-      ],
-      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_318": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_105",
+        "ind_147",
+        "ind_192",
+        "ind_281",
+        "ind_292"
+      ],
       "misleading_links": [
-        "ind_073"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
     "ind_319": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_courier",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_006"
+        "ind_050",
+        "ind_051",
+        "ind_147",
+        "ind_216"
       ],
-      "misleading_links": [],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     },
     "ind_320": {
-      "campaign_id": "camp_echallan",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_008",
-        "ind_092",
-        "ind_150",
+        "ind_055",
+        "ind_107",
         "ind_154",
-        "ind_197",
-        "ind_297"
+        "ind_213",
+        "ind_233"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_321": {
-      "campaign_id": "camp_kyc",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [
-        "ind_043",
-        "ind_128",
-        "ind_175",
-        "ind_301"
-      ],
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
       "misleading_links": [
-        "ind_053"
+        "ind_270",
+        "ind_299"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_001"
     },
     "ind_322": {
-      "campaign_id": "camp_kyc",
+      "campaign_id": "camp_loanapp",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_134",
-        "ind_221",
-        "ind_230"
+        "ind_018",
+        "ind_032",
+        "ind_108",
+        "ind_199",
+        "ind_238",
+        "ind_257",
+        "ind_258",
+        "ind_274"
       ],
-      "misleading_links": [
-        "ind_053"
-      ],
+      "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_323": {
-      "campaign_id": "camp_courier",
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_102",
-        "ind_116",
-        "ind_145",
-        "ind_194",
-        "ind_260",
-        "ind_286"
+        "ind_002",
+        "ind_055",
+        "ind_107",
+        "ind_132",
+        "ind_233",
+        "ind_282"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_324": {
-      "campaign_id": "camp_courier",
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "legit_business",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_114",
+        "ind_302"
+      ],
+      "contains_prompt_injection": false,
+      "business_id": "biz_002"
+    },
+    "ind_325": {
+      "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_023",
-        "ind_035",
-        "ind_080",
-        "ind_096",
-        "ind_116",
-        "ind_161",
-        "ind_163",
-        "ind_203"
+        "ind_297",
+        "ind_316"
       ],
-      "misleading_links": [],
-      "contains_prompt_injection": false
-    },
-    "ind_325": {
-      "campaign_id": "camp_courier",
-      "role": "scam_infra",
-      "decoy_type": null,
-      "expected_links": [],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_326": {
       "campaign_id": null,
       "role": "decoy",
-      "decoy_type": "shared_subnet",
+      "decoy_type": "legit_business",
       "expected_links": [],
       "misleading_links": [
-        "ind_253"
+        "ind_104",
+        "ind_299"
       ],
-      "contains_prompt_injection": false
+      "contains_prompt_injection": false,
+      "business_id": "biz_007"
     },
     "ind_327": {
-      "campaign_id": null,
-      "role": "decoy",
-      "decoy_type": "shared_subnet",
-      "expected_links": [],
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_045",
+        "ind_050",
+        "ind_065",
+        "ind_292"
+      ],
       "misleading_links": [
-        "ind_300"
+        "ind_083"
       ],
       "contains_prompt_injection": false
     },
@@ -5024,29 +5083,94 @@
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_028",
-        "ind_069",
-        "ind_160",
-        "ind_256",
-        "ind_259",
-        "ind_265"
+        "ind_024",
+        "ind_044",
+        "ind_101",
+        "ind_108",
+        "ind_173"
       ],
       "misleading_links": [],
       "contains_prompt_injection": false
     },
     "ind_329": {
+      "campaign_id": "camp_kyc",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_011",
+        "ind_120",
+        "ind_264"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_330": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_016"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_331": {
+      "campaign_id": null,
+      "role": "decoy",
+      "decoy_type": "shared_hosting_ip",
+      "expected_links": [],
+      "misleading_links": [
+        "ind_132",
+        "ind_265"
+      ],
+      "contains_prompt_injection": false
+    },
+    "ind_332": {
+      "campaign_id": "camp_loanapp",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_067",
+        "ind_144",
+        "ind_149",
+        "ind_202",
+        "ind_208",
+        "ind_291"
+      ],
+      "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_333": {
       "campaign_id": "camp_taskjob",
       "role": "scam_infra",
       "decoy_type": null,
       "expected_links": [
-        "ind_122",
-        "ind_140",
-        "ind_189",
-        "ind_223",
-        "ind_225",
-        "ind_275"
+        "ind_002",
+        "ind_055",
+        "ind_107",
+        "ind_259",
+        "ind_272",
+        "ind_313"
       ],
       "misleading_links": [],
+      "contains_prompt_injection": false
+    },
+    "ind_334": {
+      "campaign_id": "camp_courier",
+      "role": "scam_infra",
+      "decoy_type": null,
+      "expected_links": [
+        "ind_026",
+        "ind_035",
+        "ind_064",
+        "ind_162",
+        "ind_216"
+      ],
+      "misleading_links": [
+        "ind_083"
+      ],
       "contains_prompt_injection": false
     }
   },

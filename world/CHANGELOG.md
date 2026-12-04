@@ -1,5 +1,30 @@
 # Module 1 Changelog
 
+## [1.1.0] — 2026-12-04
+### Added
+- `docs/INTEGRATION.md`: the contract for Module 2's output (`output/clusters.json`) and the scoring formula.
+- `scripts/evaluate.py`: scores clusters with:
+  - pairwise precision/recall/F1
+  - per-campaign best match
+  - decoy contamination by type
+  - trap checks (shared kit, shared hosting, prompt injection)
+  - optional link, injection-flag and business-verdict scoring
+  - a `--min-score` gate
+- `scripts/baseline_cluster.py`: a naive shared-attribute clusterer used as the reference score (0.694 on the default seed).
+- `scripts/run_pipeline.py`: one command for generate → cluster → evaluate; plug Module 2 in with `--cluster-cmd`.
+- `tests/test_world_and_eval.py`: 14 standard-library tests covering:
+  - generator validity and determinism
+  - a perfect answer scoring 1.0 and bad answers scoring low
+  - contract errors
+  - a guard that fails if runtime code reads the answer key
+  - a no-network-imports check
+- `output/.gitignore`: keeps generated outputs out of git.
+### Changed
+- Each benign shared-hosting site now has its own TLS cert. Previously 3 certs were shared across unrelated IPs, which bridged campaigns unrealistically.
+- Every scam phone, UPI ID, cert and tracker is now used by at least one domain, so none is orphaned.
+- The fake company's (Swiftrupee) website now reuses the loan-app kit and tracker, a real infrastructure link to its campaign.
+- Indicator count changed from 329 to 334.
+
 ## [1.0.0] — 2026-12-04
 ### Added
 - `scripts/generate_world.py`: an offline, seeded, standard-library-only generator with built-in validation and a `--check-only` mode.

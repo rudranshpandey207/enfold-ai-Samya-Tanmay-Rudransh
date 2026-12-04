@@ -281,10 +281,12 @@ def build_campaign(w: World, c: dict, kit_recs: dict):
     domains = []
     for i in range(POOL_SIZES["domain"]):
         d = w.unique_domain(c["words"], c["suffixes"])
-        ip, cert = rng.choice(ips), rng.choice(certs)
-        tr = rng.choice(trackers) if rng.random() < 0.8 else None      # not every page has a tracker
-        up = rng.choice(upis) if rng.random() < 0.75 else None
-        ph = rng.choice(phones) if rng.random() < 0.6 else None
+        # first domains walk every pool item once, so no scam indicator is left orphaned
+        pick = (lambda pool, p: pool[i] if i < len(pool) else (rng.choice(pool) if rng.random() < p else None))
+        ip, cert = pick(ips, 1.0), pick(certs, 1.0)
+        tr = pick(trackers, 0.8)       # not every page has a tracker
+        up = pick(upis, 0.75)
+        ph = pick(phones, 0.6)
         text = rng.choice(c["texts"]).format(upi=up["value"] if up else "the link above",
                                              phone=ph["value"] if ph else "our helpline")
         attrs = {"ip": ip["value"], "hosting_provider": c["provider"], "cert_hash": cert["value"],
@@ -323,13 +325,14 @@ def build_world(seed: int) -> World:
 
     # --- Decoy 1: benign sites on the SAME IP as scam infra (shared hosting) ---
     scam_ips = [r for r in w.items if r["type"] == "ip" and r["role"] == "scam_infra"]
+    # each benign site has its own cert (shared certs across unrelated IPs would be unrealistic)
     benign_certs = [w.add("cert_hash", "sha256:" + h(seed, "benign", "cert", i),
                           {**empty_attrs(), "cert_hash": "sha256:" + h(seed, "benign", "cert", i)},
-                          {"campaign_id": None, "role": "decoy", "decoy_type": "shared_hosting_ip"}) for i in range(3)]
+                          {"campaign_id": None, "role": "decoy", "decoy_type": "shared_hosting_ip"}) for i in range(8)]
     for i in range(8):
         ip = scam_ips[(i * 3) % len(scam_ips)]
         d = w.unique_domain(BENIGN_WORDS, ["online", "india", "home", "hub"])
-        cert = benign_certs[i % 3]
+        cert = benign_certs[i]
         attrs = {**empty_attrs(), "ip": ip["value"], "hosting_provider": ip["attributes"]["hosting_provider"],
                  "cert_hash": cert["value"], "tracker_id": f"UA-{70000 + i}-1",
                  "page_text": "Welcome to our small local business. Opening hours 10am to 8pm."}
@@ -399,6 +402,14 @@ def build_world(seed: int) -> World:
     for r in w.items:
         if r.get("business_id") == "biz_005":
             r.update(campaign_id="camp_loanapp", role="scam_infra", decoy_type=None)
+    # ...and its website reuses the loan-app kit + analytics tracker (real infra link, not just page text)
+    loan_tracker = next(r for r in w.items if r["type"] == "tracker_id" and r["campaign_id"] == "camp_loanapp")
+    for r in w.items:
+        if r.get("business_id") == "biz_005" and r["type"] == "domain":
+            r["attributes"]["tracker_id"] = loan_tracker["value"]
+            r["attributes"]["kit_hash"] = kit_recs["kit_loanapp_v1"]["value"]
+            w.link(r, loan_tracker)
+            w.link(r, kit_recs["kit_loanapp_v1"])
     return w
 
 

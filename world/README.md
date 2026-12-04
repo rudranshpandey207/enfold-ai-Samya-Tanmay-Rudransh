@@ -19,10 +19,10 @@ The script runs its validation checks before writing anything. If a check fails,
 
 | File | Who reads it | What it holds |
 |---|---|---|
-| `world/indicators.json` | Module 2, Module 3 | 329 indicators (list). **No campaign_id or decoy labels.** |
+| `world/indicators.json` | Module 2, Module 3 | 334 indicators (list). **No campaign_id or decoy labels.** |
 | `world/businesses.json` | Module 2, Module 3 | 11 fictional business registry records (list) |
 | `world/answer_key.json` | **Evaluation code only** | Ground truth: campaign per indicator, decoy type, true and misleading links |
-| `world/sample/*.json` | Everyone, for quick tests | 67-indicator subset with the same ids and schema as the full world |
+| `world/sample/*.json` | Everyone, for quick tests | Small subset with the same ids and schema as the full world |
 
 > ⚠️ Pivot, clustering and UI code must **never** open `answer_key.json`. Only the evaluation script may read it.
 
@@ -98,11 +98,23 @@ The script runs its validation checks before writing anything. If a check fails,
 - UPI handles are `@okexample` and `@upiexample`, which are fictional.
 - Phones are all in the block `+91-90000-00xxx`, following the format of the hackathon spec. India has no officially reserved "fictional" range like the US 555 numbers, so treat these as placeholders and never dial them.
 
+## Related scripts (also Module 1)
+
+| Script | What it does |
+|---|---|
+| `scripts/evaluate.py` | Scores Module 2's `output/clusters.json` against the answer key. It is the only script allowed to read the answer key. |
+| `scripts/baseline_cluster.py` | A naive "shared anything = same gang" clusterer. It falls into the traps on purpose and gives a reference score (0.694 on the default seed). |
+| `scripts/run_pipeline.py` | Runs generate → cluster → evaluate in one command |
+| `tests/test_world_and_eval.py` | Standard-library tests, including a guard that fails if runtime code mentions the answer key |
+
+The output format Module 2 must produce is defined in **`docs/INTEGRATION.md`**.
+
 ## Updating or regenerating
 
 1. Edit `CAMPAIGNS`, `BUSINESSES`, `POOL_SIZES` or the decoy sections in `scripts/generate_world.py`.
 2. Run `python scripts/generate_world.py` and confirm it prints counts with no validation errors.
-3. Commit the script **and** the regenerated `world/*.json` together, so teammates don't need to rerun it.
-4. Add a line to `world/CHANGELOG.md` and `world/EXPLAINER_LOG.md`.
+3. Run `python -m unittest discover -s tests -v`; all tests must pass.
+4. Commit the script **and** the regenerated `world/*.json` together, so teammates don't need to rerun it.
+5. Add a line to `world/CHANGELOG.md` and `world/EXPLAINER_LOG.md`.
 
 If you change the schema itself (field names or types), tell Modules 2 and 3 first and bump `SCHEMA_VERSION`.
