@@ -1,0 +1,3523 @@
+{
+  "case_id": "CF-20261204-064755",
+  "title": "Campaign mock_c5: Courier parcel held / customs fee",
+  "generated_at": "2026-12-04T06:47:55+00:00",
+  "scope": {
+    "kind": "campaign",
+    "campaign_id": "mock_c5",
+    "label": "Courier parcel held / customs fee",
+    "profile": {
+      "scam_type": "Courier parcel held / customs fee",
+      "indicator_count": 51,
+      "domain_count": 30,
+      "core_fingerprints": [
+        "phishing kit kit_phishpro_v3 (30 domains)",
+        "analytics tracker UA-30003-2 (12 domains)",
+        "TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (10 domains)",
+        "TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (8 domains)",
+        "analytics tracker UA-30003-1 (8 domains)"
+      ],
+      "first_seen": "2026-10-08T04:44:33Z",
+      "last_seen": "2026-12-01T05:33:53Z"
+    }
+  },
+  "likely_scam_type": "Courier parcel held / customs fee",
+  "summary": "This looks like a 'Courier parcel held / customs fee' operation. This campaign group contains 51 pieces of infrastructure: 30 domains, 5 UPI IDs, 4 phone numbers, 4 Server IPs. It was active from 08 Oct 2026 to 01 Dec 2026. The sites are tied together by shared fingerprints, for example the same TLS certificate 'sha256:836325e8712c649ed...' on 10 domains. One operator group running many domains would leave exactly this pattern. 46 of 51 indicators are corroborated by strong shared evidence. Payments should be frozen and domains suspended; see the actions section.",
+  "counts": {
+    "ip": 4,
+    "domain": 30,
+    "cert_hash": 4,
+    "phone": 4,
+    "upi": 5,
+    "tracker_id": 3,
+    "kit_hash": 1
+  },
+  "active_window": {
+    "first_seen": "2026-10-08T04:44:33Z",
+    "last_seen": "2026-12-01T05:33:53Z"
+  },
+  "shared_fingerprints": [
+    {
+      "type": "cert_hash",
+      "value": "sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885",
+      "domains": 10,
+      "indicator_id": "ind_113",
+      "note": "strong"
+    },
+    {
+      "type": "cert_hash",
+      "value": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060",
+      "domains": 8,
+      "indicator_id": "ind_205",
+      "note": "strong"
+    },
+    {
+      "type": "cert_hash",
+      "value": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+      "domains": 7,
+      "indicator_id": "ind_243",
+      "note": "strong"
+    },
+    {
+      "type": "cert_hash",
+      "value": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+      "domains": 5,
+      "indicator_id": "ind_056",
+      "note": "strong"
+    },
+    {
+      "type": "tracker_id",
+      "value": "UA-30003-2",
+      "domains": 12,
+      "indicator_id": "ind_255",
+      "note": "strong"
+    },
+    {
+      "type": "tracker_id",
+      "value": "UA-30003-1",
+      "domains": 8,
+      "indicator_id": "ind_324",
+      "note": "strong"
+    },
+    {
+      "type": "tracker_id",
+      "value": "UA-30003-3",
+      "domains": 6,
+      "indicator_id": "ind_108",
+      "note": "strong"
+    },
+    {
+      "type": "upi_id",
+      "value": "parcel.release4@upiexample",
+      "domains": 6,
+      "indicator_id": "ind_323",
+      "note": "strong"
+    }
+  ],
+  "brands_misused": [],
+  "indicators": [
+    {
+      "id": "ind_056",
+      "type": "cert_hash",
+      "value": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+      "value_defanged": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-22T15:45:33Z",
+      "last_seen": "2026-11-29T23:11:58Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-release.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_135",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "delivery-hold-track-hr.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_291",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_194",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "courierrelease-pb3.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_192",
+            "ind_056"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_113",
+      "type": "cert_hash",
+      "value": "sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885",
+      "value_defanged": "sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-21T01:20:06Z",
+      "last_seen": "2026-12-01T05:33:53Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_209",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "desk-parcel-dl.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_095",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "courierrelease-hr22.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_080",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "track-track-parcel-wb.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_102",
+            "ind_113"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_243",
+      "type": "cert_hash",
+      "value": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+      "value_defanged": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-20T02:45:04Z",
+      "last_seen": "2026-11-27T16:11:24Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-help.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_161",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_096",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "delivery-hold-mh-desk.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_055",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "delivery-hold-tn-fee.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_203",
+            "ind_243"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_205",
+      "type": "cert_hash",
+      "value": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060",
+      "value_defanged": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-26T05:22:02Z",
+      "last_seen": "2026-11-30T13:11:51Z",
+      "evidence": [
+        {
+          "reason": "parcel-ts-desk.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_021",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "customs-parcel-pb-help.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_116",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "release-track-parcel-ka.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_145",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "parcel-help-kl.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_016",
+            "ind_205"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_100",
+      "type": "domain",
+      "value": "courier-ka-release.example",
+      "value_defanged": "courier-ka-release[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T06:05:44Z",
+      "last_seen": "2026-11-17T04:30:14Z",
+      "evidence": [
+        {
+          "reason": "courier-ka-release.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_100",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "courier-ka-release.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_100",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "courier-ka-release.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_100",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "courier-ka-release.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_100",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_316",
+      "type": "domain",
+      "value": "courier-up-desk.example",
+      "value_defanged": "courier-up-desk[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-29T19:09:11Z",
+      "last_seen": "2026-11-25T14:59:12Z",
+      "evidence": [
+        {
+          "reason": "courier-up-desk.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_316",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "courier-up-desk.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_316",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "courier-up-desk.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_316",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "courier-up-desk.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_316",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_080",
+      "type": "domain",
+      "value": "courierrelease-hr22.example",
+      "value_defanged": "courierrelease-hr22[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-21T01:20:06Z",
+      "last_seen": "2026-10-27T02:21:04Z",
+      "evidence": [
+        {
+          "reason": "courierrelease-hr22.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_080",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "courierrelease-hr22.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_080",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "courierrelease-hr22.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_080",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "courierrelease-hr22.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_080",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_192",
+      "type": "domain",
+      "value": "courierrelease-pb3.example",
+      "value_defanged": "courierrelease-pb3[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T13:34:40Z",
+      "last_seen": "2026-11-08T23:29:55Z",
+      "evidence": [
+        {
+          "reason": "courierrelease-pb3.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_192",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "courierrelease-pb3.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_192",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "courierrelease-pb3.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_192",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "courierrelease-pb3.example uses hosting IP 203.0.113.24 (shared by 6 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_192",
+            "ind_180"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_115",
+      "type": "domain",
+      "value": "customs-parcel-help-ka.example",
+      "value_defanged": "customs-parcel-help-ka[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-20T02:45:04Z",
+      "last_seen": "2026-11-27T16:11:24Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-help-ka.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_115",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-ka.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_115",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-ka.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_115",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-ka.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_115",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_163",
+      "type": "domain",
+      "value": "customs-parcel-help-tn.example",
+      "value_defanged": "customs-parcel-help-tn[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-01T04:12:33Z",
+      "last_seen": "2026-11-11T17:08:54Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-help-tn.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_163",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-tn.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_163",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-tn.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_163",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-tn.example uses hosting IP 203.0.113.25 (shared by 8 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_163",
+            "ind_079"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_161",
+      "type": "domain",
+      "value": "customs-parcel-ka-help.example",
+      "value_defanged": "customs-parcel-ka-help[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-22T22:34:42Z",
+      "last_seen": "2026-11-12T02:21:02Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-help.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_161",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-help.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_161",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-help.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_161",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-help.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_161",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_135",
+      "type": "domain",
+      "value": "customs-parcel-ka-release.example",
+      "value_defanged": "customs-parcel-ka-release[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-22T15:45:33Z",
+      "last_seen": "2026-11-23T03:19:53Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-release.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_135",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-release.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_135",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-release.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_135",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-release.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_135",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_116",
+      "type": "domain",
+      "value": "customs-parcel-pb-help.example",
+      "value_defanged": "customs-parcel-pb-help[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-27T16:55:22Z",
+      "last_seen": "2026-11-27T23:14:26Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-pb-help.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_116",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "customs-parcel-pb-help.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_116",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "customs-parcel-pb-help.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_116",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "customs-parcel-pb-help.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_116",
+            "ind_324"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_055",
+      "type": "domain",
+      "value": "delivery-hold-mh-desk.example",
+      "value_defanged": "delivery-hold-mh-desk[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-17T04:05:24Z",
+      "last_seen": "2026-11-21T06:19:30Z",
+      "evidence": [
+        {
+          "reason": "delivery-hold-mh-desk.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_055",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "delivery-hold-mh-desk.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_055",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "delivery-hold-mh-desk.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_055",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "delivery-hold-mh-desk.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_055",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_035",
+      "type": "domain",
+      "value": "delivery-hold-status-ka.example",
+      "value_defanged": "delivery-hold-status-ka[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-10T15:42:29Z",
+      "last_seen": "2026-11-22T22:05:34Z",
+      "evidence": [
+        {
+          "reason": "delivery-hold-status-ka.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_035",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "delivery-hold-status-ka.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_035",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "delivery-hold-status-ka.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_035",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "delivery-hold-status-ka.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_035",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_203",
+      "type": "domain",
+      "value": "delivery-hold-tn-fee.example",
+      "value_defanged": "delivery-hold-tn-fee[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-13T13:43:51Z",
+      "last_seen": "2026-11-27T10:46:41Z",
+      "evidence": [
+        {
+          "reason": "delivery-hold-tn-fee.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_203",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "delivery-hold-tn-fee.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_203",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "delivery-hold-tn-fee.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_203",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "delivery-hold-tn-fee.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_203",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_291",
+      "type": "domain",
+      "value": "delivery-hold-track-hr.example",
+      "value_defanged": "delivery-hold-track-hr[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T22:42:38Z",
+      "last_seen": "2026-11-19T10:11:52Z",
+      "evidence": [
+        {
+          "reason": "delivery-hold-track-hr.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_291",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "delivery-hold-track-hr.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_291",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "delivery-hold-track-hr.example uses phone number +91-90000-00301 (shared by 3 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_291",
+            "ind_237"
+          ]
+        },
+        {
+          "reason": "delivery-hold-track-hr.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_291",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_095",
+      "type": "domain",
+      "value": "desk-parcel-dl.example",
+      "value_defanged": "desk-parcel-dl[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-18T14:48:39Z",
+      "last_seen": "2026-12-01T05:33:53Z",
+      "evidence": [
+        {
+          "reason": "desk-parcel-dl.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_095",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "desk-parcel-dl.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_095",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "desk-parcel-dl.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_095",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "desk-parcel-dl.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_095",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_222",
+      "type": "domain",
+      "value": "fee-parcel-kl.example",
+      "value_defanged": "fee-parcel-kl[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-01T04:37:15Z",
+      "last_seen": "2026-11-11T07:28:54Z",
+      "evidence": [
+        {
+          "reason": "fee-parcel-kl.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_222",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "fee-parcel-kl.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_222",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "fee-parcel-kl.example uses phone number +91-90000-00301 (shared by 3 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_222",
+            "ind_237"
+          ]
+        },
+        {
+          "reason": "fee-parcel-kl.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_222",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_224",
+      "type": "domain",
+      "value": "help-delivery-hold-ka.example",
+      "value_defanged": "help-delivery-hold-ka[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-12T10:49:07Z",
+      "last_seen": "2026-11-25T22:31:11Z",
+      "evidence": [
+        {
+          "reason": "help-delivery-hold-ka.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_224",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "help-delivery-hold-ka.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_224",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "help-delivery-hold-ka.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_224",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "help-delivery-hold-ka.example uses hosting IP 203.0.113.11 (shared by 5 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_224",
+            "ind_037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_313",
+      "type": "domain",
+      "value": "meghdoot-parcel-dl-help.example",
+      "value_defanged": "meghdoot-parcel-dl-help[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-22T19:27:33Z",
+      "last_seen": "2026-11-13T11:55:15Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-dl-help.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_313",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-dl-help.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_313",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-dl-help.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_313",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-dl-help.example uses hosting IP 203.0.113.24 (shared by 6 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_313",
+            "ind_180"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_209",
+      "type": "domain",
+      "value": "meghdoot-parcel-kl-desk.example",
+      "value_defanged": "meghdoot-parcel-kl-desk[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-29T04:34:37Z",
+      "last_seen": "2026-11-23T06:50:26Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_209",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_209",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_209",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_209",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_260",
+      "type": "domain",
+      "value": "meghdoot-parcel-up-help.example",
+      "value_defanged": "meghdoot-parcel-up-help[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T06:58:23Z",
+      "last_seen": "2026-10-30T16:10:44Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-up-help.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_260",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_260",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_260",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_260",
+            "ind_108"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_107",
+      "type": "domain",
+      "value": "meghdoot-parceldesk-rj11.example",
+      "value_defanged": "meghdoot-parceldesk-rj11[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-14T07:21:48Z",
+      "last_seen": "2026-11-27T20:23:18Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parceldesk-rj11.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_107",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "meghdoot-parceldesk-rj11.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_107",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "meghdoot-parceldesk-rj11.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_107",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "meghdoot-parceldesk-rj11.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_107",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_238",
+      "type": "domain",
+      "value": "meghdoot-parcelfee-hr96.example",
+      "value_defanged": "meghdoot-parcelfee-hr96[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-18T09:30:30Z",
+      "last_seen": "2026-11-19T11:34:17Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_238",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_238",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_238",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_238",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_016",
+      "type": "domain",
+      "value": "parcel-help-kl.example",
+      "value_defanged": "parcel-help-kl[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-12T03:33:43Z",
+      "last_seen": "2026-11-19T13:36:51Z",
+      "evidence": [
+        {
+          "reason": "parcel-help-kl.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_016",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "parcel-help-kl.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_016",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "parcel-help-kl.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_016",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "parcel-help-kl.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_016",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_196",
+      "type": "domain",
+      "value": "parcel-status-rj.example",
+      "value_defanged": "parcel-status-rj[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-26T04:44:51Z",
+      "last_seen": "2026-11-26T11:19:32Z",
+      "evidence": [
+        {
+          "reason": "parcel-status-rj.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_196",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "parcel-status-rj.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_196",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "parcel-status-rj.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_196",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_023",
+      "type": "domain",
+      "value": "parcel-status-wb.example",
+      "value_defanged": "parcel-status-wb[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-02T11:08:10Z",
+      "last_seen": "2026-11-14T17:33:36Z",
+      "evidence": [
+        {
+          "reason": "parcel-status-wb.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_023",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "parcel-status-wb.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_023",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "parcel-status-wb.example uses phone number +91-90000-00301 (shared by 3 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_023",
+            "ind_237"
+          ]
+        },
+        {
+          "reason": "parcel-status-wb.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_023",
+            "ind_324"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_021",
+      "type": "domain",
+      "value": "parcel-ts-desk.example",
+      "value_defanged": "parcel-ts-desk[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-26T05:22:02Z",
+      "last_seen": "2026-11-30T13:11:51Z",
+      "evidence": [
+        {
+          "reason": "parcel-ts-desk.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_021",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "parcel-ts-desk.example uses UPI ID parcel.release3@okexample (shared by 1 domains in this group)",
+          "confidence": 0.77,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_021",
+            "ind_047"
+          ]
+        },
+        {
+          "reason": "parcel-ts-desk.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_021",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "parcel-ts-desk.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_021",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_286",
+      "type": "domain",
+      "value": "release-meghdoot-parcel-ka.example",
+      "value_defanged": "release-meghdoot-parcel-ka[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-18T05:43:52Z",
+      "last_seen": "2026-11-27T23:35:34Z",
+      "evidence": [
+        {
+          "reason": "release-meghdoot-parcel-ka.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_286",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "release-meghdoot-parcel-ka.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_286",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "release-meghdoot-parcel-ka.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_286",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "release-meghdoot-parcel-ka.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_286",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_096",
+      "type": "domain",
+      "value": "release-parcel-ka.example",
+      "value_defanged": "release-parcel-ka[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-21T08:32:57Z",
+      "last_seen": "2026-11-18T19:31:11Z",
+      "evidence": [
+        {
+          "reason": "release-parcel-ka.example uses TLS certificate sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a (shared by 7 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_096",
+            "ind_243"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_096",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_096",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_096",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_145",
+      "type": "domain",
+      "value": "release-track-parcel-ka.example",
+      "value_defanged": "release-track-parcel-ka[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-12T01:00:24Z",
+      "last_seen": "2026-11-28T09:04:18Z",
+      "evidence": [
+        {
+          "reason": "release-track-parcel-ka.example uses TLS certificate sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060 (shared by 8 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_145",
+            "ind_205"
+          ]
+        },
+        {
+          "reason": "release-track-parcel-ka.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_145",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "release-track-parcel-ka.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_145",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "release-track-parcel-ka.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_145",
+            "ind_108"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_194",
+      "type": "domain",
+      "value": "track-parcel-up-release.example",
+      "value_defanged": "track-parcel-up-release[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-14T21:38:30Z",
+      "last_seen": "2026-11-29T23:11:58Z",
+      "evidence": [
+        {
+          "reason": "track-parcel-up-release.example uses TLS certificate sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655 (shared by 5 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_194",
+            "ind_056"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_194",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_194",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_194",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_102",
+      "type": "domain",
+      "value": "track-track-parcel-wb.example",
+      "value_defanged": "track-track-parcel-wb[.]example",
+      "confidence": 0.89,
+      "verdict": "Corroborated",
+      "first_seen": "2026-11-08T01:20:35Z",
+      "last_seen": "2026-11-16T09:22:29Z",
+      "evidence": [
+        {
+          "reason": "track-track-parcel-wb.example uses TLS certificate sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885 (shared by 10 domains in this group)",
+          "confidence": 0.89,
+          "relation": "shares_cert_hash",
+          "evidence_refs": [
+            "ind_102",
+            "ind_113"
+          ]
+        },
+        {
+          "reason": "track-track-parcel-wb.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_102",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "track-track-parcel-wb.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_102",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "track-track-parcel-wb.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_102",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_312",
+      "type": "upi",
+      "value": "parcel.release1@okexample",
+      "value_defanged": "parcel.release1@okexample",
+      "confidence": 0.87,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-21T08:32:57Z",
+      "last_seen": "2026-11-23T06:50:26Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_209",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_096",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "courierrelease-pb3.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_192",
+            "ind_312"
+          ]
+        },
+        {
+          "reason": "courier-ka-release.example uses UPI ID parcel.release1@okexample (shared by 4 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_100",
+            "ind_312"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_020",
+      "type": "upi",
+      "value": "parcel.release2@upiexample",
+      "value_defanged": "parcel.release2@upiexample",
+      "confidence": 0.87,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T22:42:38Z",
+      "last_seen": "2026-12-01T05:33:53Z",
+      "evidence": [
+        {
+          "reason": "desk-parcel-dl.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_095",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "delivery-hold-track-hr.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_291",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "courier-up-desk.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_316",
+            "ind_020"
+          ]
+        },
+        {
+          "reason": "parcel-status-wb.example uses UPI ID parcel.release2@upiexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_023",
+            "ind_020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_323",
+      "type": "upi",
+      "value": "parcel.release4@upiexample",
+      "value_defanged": "parcel.release4@upiexample",
+      "confidence": 0.87,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T06:58:23Z",
+      "last_seen": "2026-11-29T23:11:58Z",
+      "evidence": [
+        {
+          "reason": "track-parcel-up-release.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_194",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "track-track-parcel-wb.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_102",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "customs-parcel-pb-help.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_116",
+            "ind_323"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses UPI ID parcel.release4@upiexample (shared by 6 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_260",
+            "ind_323"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_219",
+      "type": "upi",
+      "value": "parcel.release5@okexample",
+      "value_defanged": "parcel.release5@okexample",
+      "confidence": 0.87,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-20T02:45:04Z",
+      "last_seen": "2026-11-27T16:11:24Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-help.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_161",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_238",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "delivery-hold-tn-fee.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_203",
+            "ind_219"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-ka.example uses UPI ID parcel.release5@okexample (shared by 5 domains in this group)",
+          "confidence": 0.87,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_115",
+            "ind_219"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_237",
+      "type": "phone",
+      "value": "+91-90000-00301",
+      "value_defanged": "+91-90000-00301",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T22:42:38Z",
+      "last_seen": "2026-11-19T10:11:52Z",
+      "evidence": [
+        {
+          "reason": "delivery-hold-track-hr.example uses phone number +91-90000-00301 (shared by 3 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_291",
+            "ind_237"
+          ]
+        },
+        {
+          "reason": "parcel-status-wb.example uses phone number +91-90000-00301 (shared by 3 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_023",
+            "ind_237"
+          ]
+        },
+        {
+          "reason": "fee-parcel-kl.example uses phone number +91-90000-00301 (shared by 3 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_222",
+            "ind_237"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_246",
+      "type": "phone",
+      "value": "+91-90000-00302",
+      "value_defanged": "+91-90000-00302",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-22T15:45:33Z",
+      "last_seen": "2026-12-01T05:33:53Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-release.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_135",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "desk-parcel-dl.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_095",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "parcel-ts-desk.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_021",
+            "ind_246"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses phone number +91-90000-00302 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_238",
+            "ind_246"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_186",
+      "type": "phone",
+      "value": "+91-90000-00304",
+      "value_defanged": "+91-90000-00304",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T06:05:44Z",
+      "last_seen": "2026-11-27T23:14:26Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-pb-help.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_116",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_260",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "delivery-hold-mh-desk.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_055",
+            "ind_186"
+          ]
+        },
+        {
+          "reason": "delivery-hold-status-ka.example uses phone number +91-90000-00304 (shared by 6 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_035",
+            "ind_186"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_182",
+      "type": "phone",
+      "value": "+91-90000-00305",
+      "value_defanged": "+91-90000-00305",
+      "confidence": 0.83,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-20T02:45:04Z",
+      "last_seen": "2026-11-29T23:11:58Z",
+      "evidence": [
+        {
+          "reason": "courierrelease-hr22.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_080",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_194",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "customs-parcel-help-ka.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_115",
+            "ind_182"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-dl-help.example uses phone number +91-90000-00305 (shared by 4 domains in this group)",
+          "confidence": 0.83,
+          "relation": "shares_phone",
+          "evidence_refs": [
+            "ind_313",
+            "ind_182"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_324",
+      "type": "tracker_id",
+      "value": "UA-30003-1",
+      "value_defanged": "UA-30003-1",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-21T01:20:06Z",
+      "last_seen": "2026-11-27T23:14:26Z",
+      "evidence": [
+        {
+          "reason": "courierrelease-hr22.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_080",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-help.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_161",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "customs-parcel-pb-help.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_116",
+            "ind_324"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses analytics tracker UA-30003-1 (shared by 8 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_096",
+            "ind_324"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_255",
+      "type": "tracker_id",
+      "value": "UA-30003-2",
+      "value_defanged": "UA-30003-2",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-20T02:45:04Z",
+      "last_seen": "2026-11-30T13:11:51Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-release.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_135",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "delivery-hold-track-hr.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_291",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "parcel-ts-desk.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_021",
+            "ind_255"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses analytics tracker UA-30003-2 (shared by 12 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_194",
+            "ind_255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_108",
+      "type": "tracker_id",
+      "value": "UA-30003-3",
+      "value_defanged": "UA-30003-3",
+      "confidence": 0.82,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-24T06:58:23Z",
+      "last_seen": "2026-11-28T09:04:18Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_209",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "parcel-status-rj.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_196",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_260",
+            "ind_108"
+          ]
+        },
+        {
+          "reason": "release-track-parcel-ka.example uses analytics tracker UA-30003-3 (shared by 6 domains in this group)",
+          "confidence": 0.82,
+          "relation": "shares_tracker_id",
+          "evidence_refs": [
+            "ind_145",
+            "ind_108"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_047",
+      "type": "upi",
+      "value": "parcel.release3@okexample",
+      "value_defanged": "parcel.release3@okexample",
+      "confidence": 0.77,
+      "verdict": "Corroborated",
+      "first_seen": "2026-10-26T05:22:02Z",
+      "last_seen": "2026-11-30T13:11:51Z",
+      "evidence": [
+        {
+          "reason": "parcel-ts-desk.example uses UPI ID parcel.release3@okexample (shared by 1 domains in this group)",
+          "confidence": 0.77,
+          "relation": "shares_upi_id",
+          "evidence_refs": [
+            "ind_021",
+            "ind_047"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_053",
+      "type": "kit_hash",
+      "value": "kit_phishpro_v3",
+      "value_defanged": "kit_phishpro_v3",
+      "confidence": 0.44,
+      "verdict": "Unverified",
+      "first_seen": "2026-10-08T04:44:33Z",
+      "last_seen": "2026-12-01T05:33:53Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_209",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-release.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_135",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "desk-parcel-dl.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_095",
+            "ind_053"
+          ]
+        },
+        {
+          "reason": "courierrelease-hr22.example uses phishing kit kit_phishpro_v3 (shared by 30 domains in this group)",
+          "confidence": 0.44,
+          "relation": "shares_kit_hash",
+          "evidence_refs": [
+            "ind_080",
+            "ind_053"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_037",
+      "type": "ip",
+      "value": "203.0.113.11",
+      "value_defanged": "203[.]0[.]113[.]11",
+      "confidence": 0.19,
+      "verdict": "Unverified",
+      "first_seen": "2026-10-24T06:58:23Z",
+      "last_seen": "2026-11-27T23:35:34Z",
+      "evidence": [
+        {
+          "reason": "track-track-parcel-wb.example uses hosting IP 203.0.113.11 (shared by 5 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_102",
+            "ind_037"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcel-up-help.example uses hosting IP 203.0.113.11 (shared by 5 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_260",
+            "ind_037"
+          ]
+        },
+        {
+          "reason": "help-delivery-hold-ka.example uses hosting IP 203.0.113.11 (shared by 5 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_224",
+            "ind_037"
+          ]
+        },
+        {
+          "reason": "release-meghdoot-parcel-ka.example uses hosting IP 203.0.113.11 (shared by 5 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_286",
+            "ind_037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_200",
+      "type": "ip",
+      "value": "203.0.113.22",
+      "value_defanged": "203[.]0[.]113[.]22",
+      "confidence": 0.19,
+      "verdict": "Unverified",
+      "first_seen": "2026-10-21T01:20:06Z",
+      "last_seen": "2026-11-27T20:23:18Z",
+      "evidence": [
+        {
+          "reason": "customs-parcel-ka-release.example uses hosting IP 203.0.113.22 (shared by 4 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_135",
+            "ind_200"
+          ]
+        },
+        {
+          "reason": "courierrelease-hr22.example uses hosting IP 203.0.113.22 (shared by 4 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_080",
+            "ind_200"
+          ]
+        },
+        {
+          "reason": "release-parcel-ka.example uses hosting IP 203.0.113.22 (shared by 4 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_096",
+            "ind_200"
+          ]
+        },
+        {
+          "reason": "meghdoot-parceldesk-rj11.example uses hosting IP 203.0.113.22 (shared by 4 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_107",
+            "ind_200"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_180",
+      "type": "ip",
+      "value": "203.0.113.24",
+      "value_defanged": "203[.]0[.]113[.]24",
+      "confidence": 0.19,
+      "verdict": "Unverified",
+      "first_seen": "2026-10-22T19:27:33Z",
+      "last_seen": "2026-11-30T13:11:51Z",
+      "evidence": [
+        {
+          "reason": "meghdoot-parcel-kl-desk.example uses hosting IP 203.0.113.24 (shared by 6 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_209",
+            "ind_180"
+          ]
+        },
+        {
+          "reason": "parcel-ts-desk.example uses hosting IP 203.0.113.24 (shared by 6 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_021",
+            "ind_180"
+          ]
+        },
+        {
+          "reason": "courierrelease-pb3.example uses hosting IP 203.0.113.24 (shared by 6 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_192",
+            "ind_180"
+          ]
+        },
+        {
+          "reason": "release-track-parcel-ka.example uses hosting IP 203.0.113.24 (shared by 6 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_145",
+            "ind_180"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ind_079",
+      "type": "ip",
+      "value": "203.0.113.25",
+      "value_defanged": "203[.]0[.]113[.]25",
+      "confidence": 0.19,
+      "verdict": "Unverified",
+      "first_seen": "2026-10-22T22:34:42Z",
+      "last_seen": "2026-12-01T05:33:53Z",
+      "evidence": [
+        {
+          "reason": "desk-parcel-dl.example uses hosting IP 203.0.113.25 (shared by 8 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_095",
+            "ind_079"
+          ]
+        },
+        {
+          "reason": "track-parcel-up-release.example uses hosting IP 203.0.113.25 (shared by 8 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_194",
+            "ind_079"
+          ]
+        },
+        {
+          "reason": "customs-parcel-ka-help.example uses hosting IP 203.0.113.25 (shared by 8 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_161",
+            "ind_079"
+          ]
+        },
+        {
+          "reason": "meghdoot-parcelfee-hr96.example uses hosting IP 203.0.113.25 (shared by 8 domains in this group)",
+          "confidence": 0.19,
+          "relation": "shares_ip",
+          "evidence_refs": [
+            "ind_238",
+            "ind_079"
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-08T04:44:33Z",
+      "event": "first seen",
+      "id": "ind_053",
+      "type": "kit_hash",
+      "value": "kit_phishpro_v3"
+    },
+    {
+      "date": "2026-10-20T02:45:04Z",
+      "event": "first seen",
+      "id": "ind_243",
+      "type": "cert_hash",
+      "value": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a"
+    },
+    {
+      "date": "2026-10-20T02:45:04Z",
+      "event": "first seen",
+      "id": "ind_255",
+      "type": "tracker_id",
+      "value": "UA-30003-2"
+    },
+    {
+      "date": "2026-10-20T02:45:04Z",
+      "event": "first seen",
+      "id": "ind_182",
+      "type": "phone",
+      "value": "+91-90000-00305"
+    },
+    {
+      "date": "2026-10-20T02:45:04Z",
+      "event": "first seen",
+      "id": "ind_115",
+      "type": "domain",
+      "value": "customs-parcel-help-ka[.]example"
+    },
+    {
+      "date": "2026-10-20T02:45:04Z",
+      "event": "first seen",
+      "id": "ind_219",
+      "type": "upi",
+      "value": "parcel.release5@okexample"
+    },
+    {
+      "date": "2026-10-21T01:20:06Z",
+      "event": "first seen",
+      "id": "ind_200",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]22"
+    },
+    {
+      "date": "2026-10-21T01:20:06Z",
+      "event": "first seen",
+      "id": "ind_113",
+      "type": "cert_hash",
+      "value": "sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885"
+    },
+    {
+      "date": "2026-10-21T01:20:06Z",
+      "event": "first seen",
+      "id": "ind_080",
+      "type": "domain",
+      "value": "courierrelease-hr22[.]example"
+    },
+    {
+      "date": "2026-10-21T01:20:06Z",
+      "event": "first seen",
+      "id": "ind_324",
+      "type": "tracker_id",
+      "value": "UA-30003-1"
+    },
+    {
+      "date": "2026-10-21T08:32:57Z",
+      "event": "first seen",
+      "id": "ind_096",
+      "type": "domain",
+      "value": "release-parcel-ka[.]example"
+    },
+    {
+      "date": "2026-10-21T08:32:57Z",
+      "event": "first seen",
+      "id": "ind_312",
+      "type": "upi",
+      "value": "parcel.release1@okexample"
+    },
+    {
+      "date": "2026-10-22T15:45:33Z",
+      "event": "first seen",
+      "id": "ind_135",
+      "type": "domain",
+      "value": "customs-parcel-ka-release[.]example"
+    },
+    {
+      "date": "2026-10-22T15:45:33Z",
+      "event": "first seen",
+      "id": "ind_056",
+      "type": "cert_hash",
+      "value": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655"
+    },
+    {
+      "date": "2026-10-22T15:45:33Z",
+      "event": "first seen",
+      "id": "ind_246",
+      "type": "phone",
+      "value": "+91-90000-00302"
+    },
+    {
+      "date": "2026-10-22T19:27:33Z",
+      "event": "first seen",
+      "id": "ind_180",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]24"
+    },
+    {
+      "date": "2026-10-22T19:27:33Z",
+      "event": "first seen",
+      "id": "ind_313",
+      "type": "domain",
+      "value": "meghdoot-parcel-dl-help[.]example"
+    },
+    {
+      "date": "2026-10-22T22:34:42Z",
+      "event": "first seen",
+      "id": "ind_079",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]25"
+    },
+    {
+      "date": "2026-10-22T22:34:42Z",
+      "event": "first seen",
+      "id": "ind_161",
+      "type": "domain",
+      "value": "customs-parcel-ka-help[.]example"
+    },
+    {
+      "date": "2026-10-24T06:05:44Z",
+      "event": "first seen",
+      "id": "ind_186",
+      "type": "phone",
+      "value": "+91-90000-00304"
+    },
+    {
+      "date": "2026-10-24T06:05:44Z",
+      "event": "first seen",
+      "id": "ind_100",
+      "type": "domain",
+      "value": "courier-ka-release[.]example"
+    },
+    {
+      "date": "2026-10-24T06:58:23Z",
+      "event": "first seen",
+      "id": "ind_323",
+      "type": "upi",
+      "value": "parcel.release4@upiexample"
+    },
+    {
+      "date": "2026-10-24T06:58:23Z",
+      "event": "first seen",
+      "id": "ind_260",
+      "type": "domain",
+      "value": "meghdoot-parcel-up-help[.]example"
+    },
+    {
+      "date": "2026-10-24T06:58:23Z",
+      "event": "first seen",
+      "id": "ind_037",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]11"
+    },
+    {
+      "date": "2026-10-24T06:58:23Z",
+      "event": "first seen",
+      "id": "ind_108",
+      "type": "tracker_id",
+      "value": "UA-30003-3"
+    },
+    {
+      "date": "2026-10-24T22:42:38Z",
+      "event": "first seen",
+      "id": "ind_237",
+      "type": "phone",
+      "value": "+91-90000-00301"
+    },
+    {
+      "date": "2026-10-24T22:42:38Z",
+      "event": "first seen",
+      "id": "ind_291",
+      "type": "domain",
+      "value": "delivery-hold-track-hr[.]example"
+    },
+    {
+      "date": "2026-10-24T22:42:38Z",
+      "event": "first seen",
+      "id": "ind_020",
+      "type": "upi",
+      "value": "parcel.release2@upiexample"
+    },
+    {
+      "date": "2026-10-26T04:44:51Z",
+      "event": "first seen",
+      "id": "ind_196",
+      "type": "domain",
+      "value": "parcel-status-rj[.]example"
+    },
+    {
+      "date": "2026-10-26T05:22:02Z",
+      "event": "first seen",
+      "id": "ind_021",
+      "type": "domain",
+      "value": "parcel-ts-desk[.]example"
+    },
+    {
+      "date": "2026-10-26T05:22:02Z",
+      "event": "first seen",
+      "id": "ind_047",
+      "type": "upi",
+      "value": "parcel.release3@okexample"
+    },
+    {
+      "date": "2026-10-26T05:22:02Z",
+      "event": "first seen",
+      "id": "ind_205",
+      "type": "cert_hash",
+      "value": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060"
+    },
+    {
+      "date": "2026-10-27T02:21:04Z",
+      "event": "last seen",
+      "id": "ind_080",
+      "type": "domain",
+      "value": "courierrelease-hr22[.]example"
+    },
+    {
+      "date": "2026-10-27T16:55:22Z",
+      "event": "first seen",
+      "id": "ind_116",
+      "type": "domain",
+      "value": "customs-parcel-pb-help[.]example"
+    },
+    {
+      "date": "2026-10-29T04:34:37Z",
+      "event": "first seen",
+      "id": "ind_209",
+      "type": "domain",
+      "value": "meghdoot-parcel-kl-desk[.]example"
+    },
+    {
+      "date": "2026-10-29T19:09:11Z",
+      "event": "first seen",
+      "id": "ind_316",
+      "type": "domain",
+      "value": "courier-up-desk[.]example"
+    },
+    {
+      "date": "2026-10-30T16:10:44Z",
+      "event": "last seen",
+      "id": "ind_260",
+      "type": "domain",
+      "value": "meghdoot-parcel-up-help[.]example"
+    },
+    {
+      "date": "2026-11-01T04:12:33Z",
+      "event": "first seen",
+      "id": "ind_163",
+      "type": "domain",
+      "value": "customs-parcel-help-tn[.]example"
+    },
+    {
+      "date": "2026-11-01T04:37:15Z",
+      "event": "first seen",
+      "id": "ind_222",
+      "type": "domain",
+      "value": "fee-parcel-kl[.]example"
+    },
+    {
+      "date": "2026-11-02T11:08:10Z",
+      "event": "first seen",
+      "id": "ind_023",
+      "type": "domain",
+      "value": "parcel-status-wb[.]example"
+    },
+    {
+      "date": "2026-11-02T13:34:40Z",
+      "event": "first seen",
+      "id": "ind_192",
+      "type": "domain",
+      "value": "courierrelease-pb3[.]example"
+    },
+    {
+      "date": "2026-11-08T01:20:35Z",
+      "event": "first seen",
+      "id": "ind_102",
+      "type": "domain",
+      "value": "track-track-parcel-wb[.]example"
+    },
+    {
+      "date": "2026-11-08T23:29:55Z",
+      "event": "last seen",
+      "id": "ind_192",
+      "type": "domain",
+      "value": "courierrelease-pb3[.]example"
+    },
+    {
+      "date": "2026-11-10T15:42:29Z",
+      "event": "first seen",
+      "id": "ind_035",
+      "type": "domain",
+      "value": "delivery-hold-status-ka[.]example"
+    },
+    {
+      "date": "2026-11-11T07:28:54Z",
+      "event": "last seen",
+      "id": "ind_222",
+      "type": "domain",
+      "value": "fee-parcel-kl[.]example"
+    },
+    {
+      "date": "2026-11-11T17:08:54Z",
+      "event": "last seen",
+      "id": "ind_163",
+      "type": "domain",
+      "value": "customs-parcel-help-tn[.]example"
+    },
+    {
+      "date": "2026-11-12T01:00:24Z",
+      "event": "first seen",
+      "id": "ind_145",
+      "type": "domain",
+      "value": "release-track-parcel-ka[.]example"
+    },
+    {
+      "date": "2026-11-12T02:21:02Z",
+      "event": "last seen",
+      "id": "ind_161",
+      "type": "domain",
+      "value": "customs-parcel-ka-help[.]example"
+    },
+    {
+      "date": "2026-11-12T03:33:43Z",
+      "event": "first seen",
+      "id": "ind_016",
+      "type": "domain",
+      "value": "parcel-help-kl[.]example"
+    },
+    {
+      "date": "2026-11-12T10:49:07Z",
+      "event": "first seen",
+      "id": "ind_224",
+      "type": "domain",
+      "value": "help-delivery-hold-ka[.]example"
+    },
+    {
+      "date": "2026-11-13T11:55:15Z",
+      "event": "last seen",
+      "id": "ind_313",
+      "type": "domain",
+      "value": "meghdoot-parcel-dl-help[.]example"
+    },
+    {
+      "date": "2026-11-13T13:43:51Z",
+      "event": "first seen",
+      "id": "ind_203",
+      "type": "domain",
+      "value": "delivery-hold-tn-fee[.]example"
+    },
+    {
+      "date": "2026-11-14T07:21:48Z",
+      "event": "first seen",
+      "id": "ind_107",
+      "type": "domain",
+      "value": "meghdoot-parceldesk-rj11[.]example"
+    },
+    {
+      "date": "2026-11-14T17:33:36Z",
+      "event": "last seen",
+      "id": "ind_023",
+      "type": "domain",
+      "value": "parcel-status-wb[.]example"
+    },
+    {
+      "date": "2026-11-14T21:38:30Z",
+      "event": "first seen",
+      "id": "ind_194",
+      "type": "domain",
+      "value": "track-parcel-up-release[.]example"
+    },
+    {
+      "date": "2026-11-16T09:22:29Z",
+      "event": "last seen",
+      "id": "ind_102",
+      "type": "domain",
+      "value": "track-track-parcel-wb[.]example"
+    },
+    {
+      "date": "2026-11-17T04:05:24Z",
+      "event": "first seen",
+      "id": "ind_055",
+      "type": "domain",
+      "value": "delivery-hold-mh-desk[.]example"
+    },
+    {
+      "date": "2026-11-17T04:30:14Z",
+      "event": "last seen",
+      "id": "ind_100",
+      "type": "domain",
+      "value": "courier-ka-release[.]example"
+    },
+    {
+      "date": "2026-11-18T05:43:52Z",
+      "event": "first seen",
+      "id": "ind_286",
+      "type": "domain",
+      "value": "release-meghdoot-parcel-ka[.]example"
+    },
+    {
+      "date": "2026-11-18T09:30:30Z",
+      "event": "first seen",
+      "id": "ind_238",
+      "type": "domain",
+      "value": "meghdoot-parcelfee-hr96[.]example"
+    },
+    {
+      "date": "2026-11-18T14:48:39Z",
+      "event": "first seen",
+      "id": "ind_095",
+      "type": "domain",
+      "value": "desk-parcel-dl[.]example"
+    },
+    {
+      "date": "2026-11-18T19:31:11Z",
+      "event": "last seen",
+      "id": "ind_096",
+      "type": "domain",
+      "value": "release-parcel-ka[.]example"
+    },
+    {
+      "date": "2026-11-19T10:11:52Z",
+      "event": "last seen",
+      "id": "ind_237",
+      "type": "phone",
+      "value": "+91-90000-00301"
+    },
+    {
+      "date": "2026-11-19T10:11:52Z",
+      "event": "last seen",
+      "id": "ind_291",
+      "type": "domain",
+      "value": "delivery-hold-track-hr[.]example"
+    },
+    {
+      "date": "2026-11-19T11:34:17Z",
+      "event": "last seen",
+      "id": "ind_238",
+      "type": "domain",
+      "value": "meghdoot-parcelfee-hr96[.]example"
+    },
+    {
+      "date": "2026-11-19T13:36:51Z",
+      "event": "last seen",
+      "id": "ind_016",
+      "type": "domain",
+      "value": "parcel-help-kl[.]example"
+    },
+    {
+      "date": "2026-11-21T06:19:30Z",
+      "event": "last seen",
+      "id": "ind_055",
+      "type": "domain",
+      "value": "delivery-hold-mh-desk[.]example"
+    },
+    {
+      "date": "2026-11-22T22:05:34Z",
+      "event": "last seen",
+      "id": "ind_035",
+      "type": "domain",
+      "value": "delivery-hold-status-ka[.]example"
+    },
+    {
+      "date": "2026-11-23T03:19:53Z",
+      "event": "last seen",
+      "id": "ind_135",
+      "type": "domain",
+      "value": "customs-parcel-ka-release[.]example"
+    },
+    {
+      "date": "2026-11-23T06:50:26Z",
+      "event": "last seen",
+      "id": "ind_209",
+      "type": "domain",
+      "value": "meghdoot-parcel-kl-desk[.]example"
+    },
+    {
+      "date": "2026-11-23T06:50:26Z",
+      "event": "last seen",
+      "id": "ind_312",
+      "type": "upi",
+      "value": "parcel.release1@okexample"
+    },
+    {
+      "date": "2026-11-25T14:59:12Z",
+      "event": "last seen",
+      "id": "ind_316",
+      "type": "domain",
+      "value": "courier-up-desk[.]example"
+    },
+    {
+      "date": "2026-11-25T22:31:11Z",
+      "event": "last seen",
+      "id": "ind_224",
+      "type": "domain",
+      "value": "help-delivery-hold-ka[.]example"
+    },
+    {
+      "date": "2026-11-26T11:19:32Z",
+      "event": "last seen",
+      "id": "ind_196",
+      "type": "domain",
+      "value": "parcel-status-rj[.]example"
+    },
+    {
+      "date": "2026-11-27T10:46:41Z",
+      "event": "last seen",
+      "id": "ind_203",
+      "type": "domain",
+      "value": "delivery-hold-tn-fee[.]example"
+    },
+    {
+      "date": "2026-11-27T16:11:24Z",
+      "event": "last seen",
+      "id": "ind_243",
+      "type": "cert_hash",
+      "value": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a"
+    },
+    {
+      "date": "2026-11-27T16:11:24Z",
+      "event": "last seen",
+      "id": "ind_115",
+      "type": "domain",
+      "value": "customs-parcel-help-ka[.]example"
+    },
+    {
+      "date": "2026-11-27T16:11:24Z",
+      "event": "last seen",
+      "id": "ind_219",
+      "type": "upi",
+      "value": "parcel.release5@okexample"
+    },
+    {
+      "date": "2026-11-27T20:23:18Z",
+      "event": "last seen",
+      "id": "ind_200",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]22"
+    },
+    {
+      "date": "2026-11-27T20:23:18Z",
+      "event": "last seen",
+      "id": "ind_107",
+      "type": "domain",
+      "value": "meghdoot-parceldesk-rj11[.]example"
+    },
+    {
+      "date": "2026-11-27T23:14:26Z",
+      "event": "last seen",
+      "id": "ind_324",
+      "type": "tracker_id",
+      "value": "UA-30003-1"
+    },
+    {
+      "date": "2026-11-27T23:14:26Z",
+      "event": "last seen",
+      "id": "ind_116",
+      "type": "domain",
+      "value": "customs-parcel-pb-help[.]example"
+    },
+    {
+      "date": "2026-11-27T23:14:26Z",
+      "event": "last seen",
+      "id": "ind_186",
+      "type": "phone",
+      "value": "+91-90000-00304"
+    },
+    {
+      "date": "2026-11-27T23:35:34Z",
+      "event": "last seen",
+      "id": "ind_037",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]11"
+    },
+    {
+      "date": "2026-11-27T23:35:34Z",
+      "event": "last seen",
+      "id": "ind_286",
+      "type": "domain",
+      "value": "release-meghdoot-parcel-ka[.]example"
+    },
+    {
+      "date": "2026-11-28T09:04:18Z",
+      "event": "last seen",
+      "id": "ind_145",
+      "type": "domain",
+      "value": "release-track-parcel-ka[.]example"
+    },
+    {
+      "date": "2026-11-28T09:04:18Z",
+      "event": "last seen",
+      "id": "ind_108",
+      "type": "tracker_id",
+      "value": "UA-30003-3"
+    },
+    {
+      "date": "2026-11-29T23:11:58Z",
+      "event": "last seen",
+      "id": "ind_323",
+      "type": "upi",
+      "value": "parcel.release4@upiexample"
+    },
+    {
+      "date": "2026-11-29T23:11:58Z",
+      "event": "last seen",
+      "id": "ind_194",
+      "type": "domain",
+      "value": "track-parcel-up-release[.]example"
+    },
+    {
+      "date": "2026-11-29T23:11:58Z",
+      "event": "last seen",
+      "id": "ind_182",
+      "type": "phone",
+      "value": "+91-90000-00305"
+    },
+    {
+      "date": "2026-11-29T23:11:58Z",
+      "event": "last seen",
+      "id": "ind_056",
+      "type": "cert_hash",
+      "value": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655"
+    },
+    {
+      "date": "2026-11-30T13:11:51Z",
+      "event": "last seen",
+      "id": "ind_021",
+      "type": "domain",
+      "value": "parcel-ts-desk[.]example"
+    },
+    {
+      "date": "2026-11-30T13:11:51Z",
+      "event": "last seen",
+      "id": "ind_255",
+      "type": "tracker_id",
+      "value": "UA-30003-2"
+    },
+    {
+      "date": "2026-11-30T13:11:51Z",
+      "event": "last seen",
+      "id": "ind_180",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]24"
+    },
+    {
+      "date": "2026-11-30T13:11:51Z",
+      "event": "last seen",
+      "id": "ind_047",
+      "type": "upi",
+      "value": "parcel.release3@okexample"
+    },
+    {
+      "date": "2026-11-30T13:11:51Z",
+      "event": "last seen",
+      "id": "ind_205",
+      "type": "cert_hash",
+      "value": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060"
+    },
+    {
+      "date": "2026-12-01T05:33:53Z",
+      "event": "last seen",
+      "id": "ind_095",
+      "type": "domain",
+      "value": "desk-parcel-dl[.]example"
+    },
+    {
+      "date": "2026-12-01T05:33:53Z",
+      "event": "last seen",
+      "id": "ind_113",
+      "type": "cert_hash",
+      "value": "sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885"
+    },
+    {
+      "date": "2026-12-01T05:33:53Z",
+      "event": "last seen",
+      "id": "ind_020",
+      "type": "upi",
+      "value": "parcel.release2@upiexample"
+    },
+    {
+      "date": "2026-12-01T05:33:53Z",
+      "event": "last seen",
+      "id": "ind_079",
+      "type": "ip",
+      "value": "203[.]0[.]113[.]25"
+    },
+    {
+      "date": "2026-12-01T05:33:53Z",
+      "event": "last seen",
+      "id": "ind_246",
+      "type": "phone",
+      "value": "+91-90000-00302"
+    },
+    {
+      "date": "2026-12-01T05:33:53Z",
+      "event": "last seen",
+      "id": "ind_053",
+      "type": "kit_hash",
+      "value": "kit_phishpro_v3"
+    }
+  ],
+  "actions": [
+    {
+      "party": "Domain registrar abuse desk",
+      "action": "Suspend or place on hold the domains listed below; preserve WHOIS and DNS logs.",
+      "indicators": [
+        {
+          "id": "ind_100",
+          "value": "courier-ka-release[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_316",
+          "value": "courier-up-desk[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_080",
+          "value": "courierrelease-hr22[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_192",
+          "value": "courierrelease-pb3[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_115",
+          "value": "customs-parcel-help-ka[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_163",
+          "value": "customs-parcel-help-tn[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_161",
+          "value": "customs-parcel-ka-help[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_135",
+          "value": "customs-parcel-ka-release[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_116",
+          "value": "customs-parcel-pb-help[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_055",
+          "value": "delivery-hold-mh-desk[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_035",
+          "value": "delivery-hold-status-ka[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_203",
+          "value": "delivery-hold-tn-fee[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_291",
+          "value": "delivery-hold-track-hr[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_095",
+          "value": "desk-parcel-dl[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_222",
+          "value": "fee-parcel-kl[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_224",
+          "value": "help-delivery-hold-ka[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_313",
+          "value": "meghdoot-parcel-dl-help[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_209",
+          "value": "meghdoot-parcel-kl-desk[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_260",
+          "value": "meghdoot-parcel-up-help[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_107",
+          "value": "meghdoot-parceldesk-rj11[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_238",
+          "value": "meghdoot-parcelfee-hr96[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_016",
+          "value": "parcel-help-kl[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_196",
+          "value": "parcel-status-rj[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_023",
+          "value": "parcel-status-wb[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_021",
+          "value": "parcel-ts-desk[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_286",
+          "value": "release-meghdoot-parcel-ka[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_096",
+          "value": "release-parcel-ka[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_145",
+          "value": "release-track-parcel-ka[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_194",
+          "value": "track-parcel-up-release[.]example",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_102",
+          "value": "track-track-parcel-wb[.]example",
+          "confidence": 0.89
+        }
+      ]
+    },
+    {
+      "party": "NPCI / UPI payment provider (PSP bank of the handle)",
+      "action": "Review and, where policy allows, freeze these UPI handles; preserve transaction trails.",
+      "indicators": [
+        {
+          "id": "ind_312",
+          "value": "parcel.release1@okexample",
+          "confidence": 0.87
+        },
+        {
+          "id": "ind_020",
+          "value": "parcel.release2@upiexample",
+          "confidence": 0.87
+        },
+        {
+          "id": "ind_323",
+          "value": "parcel.release4@upiexample",
+          "confidence": 0.87
+        },
+        {
+          "id": "ind_219",
+          "value": "parcel.release5@okexample",
+          "confidence": 0.87
+        },
+        {
+          "id": "ind_047",
+          "value": "parcel.release3@okexample",
+          "confidence": 0.77
+        }
+      ]
+    },
+    {
+      "party": "Telecom operator / DoT (Sanchar Saathi - Chakshu)",
+      "action": "Verify and block these numbers if misuse is confirmed; preserve subscriber records for police request.",
+      "indicators": [
+        {
+          "id": "ind_237",
+          "value": "+91-90000-00301",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_246",
+          "value": "+91-90000-00302",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_186",
+          "value": "+91-90000-00304",
+          "confidence": 0.83
+        },
+        {
+          "id": "ind_182",
+          "value": "+91-90000-00305",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "party": "Analytics / ad platform trust & safety",
+      "action": "Disable the tracking IDs listed; they tie the domains together.",
+      "indicators": [
+        {
+          "id": "ind_324",
+          "value": "UA-30003-1",
+          "confidence": 0.82
+        },
+        {
+          "id": "ind_255",
+          "value": "UA-30003-2",
+          "confidence": 0.82
+        },
+        {
+          "id": "ind_108",
+          "value": "UA-30003-3",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "party": "Certificate authority",
+      "action": "Revoke the certificates listed; they are reused across scam domains.",
+      "indicators": [
+        {
+          "id": "ind_056",
+          "value": "sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_113",
+          "value": "sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_243",
+          "value": "sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a",
+          "confidence": 0.89
+        },
+        {
+          "id": "ind_205",
+          "value": "sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060",
+          "confidence": 0.89
+        }
+      ]
+    },
+    {
+      "party": "State cyber cell / I4C (helpline 1930, cybercrime.gov.in)",
+      "action": "Register this case file, link related complaints, and send preservation and takedown requests to the parties above.",
+      "indicators": []
+    }
+  ],
+  "takedown_emails": [
+    {
+      "to": "Domain registrar abuse desk",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)",
+      "body": "To: Domain registrar abuse desk\nSubject: Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)\n\nHello,\n\nDuring analysis of a suspected 'Courier parcel held / customs fee' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - courier-ka-release[.]example  (ref ind_100, confidence 0.89)\n  - courier-up-desk[.]example  (ref ind_316, confidence 0.89)\n  - courierrelease-hr22[.]example  (ref ind_080, confidence 0.89)\n  - courierrelease-pb3[.]example  (ref ind_192, confidence 0.89)\n  - customs-parcel-help-ka[.]example  (ref ind_115, confidence 0.89)\n  - customs-parcel-help-tn[.]example  (ref ind_163, confidence 0.89)\n  - customs-parcel-ka-help[.]example  (ref ind_161, confidence 0.89)\n  - customs-parcel-ka-release[.]example  (ref ind_135, confidence 0.89)\n  - customs-parcel-pb-help[.]example  (ref ind_116, confidence 0.89)\n  - delivery-hold-mh-desk[.]example  (ref ind_055, confidence 0.89)\n  - delivery-hold-status-ka[.]example  (ref ind_035, confidence 0.89)\n  - delivery-hold-tn-fee[.]example  (ref ind_203, confidence 0.89)\n  - delivery-hold-track-hr[.]example  (ref ind_291, confidence 0.89)\n  - desk-parcel-dl[.]example  (ref ind_095, confidence 0.89)\n  - fee-parcel-kl[.]example  (ref ind_222, confidence 0.89)\n  - help-delivery-hold-ka[.]example  (ref ind_224, confidence 0.89)\n  - meghdoot-parcel-dl-help[.]example  (ref ind_313, confidence 0.89)\n  - meghdoot-parcel-kl-desk[.]example  (ref ind_209, confidence 0.89)\n  - meghdoot-parcel-up-help[.]example  (ref ind_260, confidence 0.89)\n  - meghdoot-parceldesk-rj11[.]example  (ref ind_107, confidence 0.89)\n  - meghdoot-parcelfee-hr96[.]example  (ref ind_238, confidence 0.89)\n  - parcel-help-kl[.]example  (ref ind_016, confidence 0.89)\n  - parcel-status-rj[.]example  (ref ind_196, confidence 0.89)\n  - parcel-status-wb[.]example  (ref ind_023, confidence 0.89)\n  - parcel-ts-desk[.]example  (ref ind_021, confidence 0.89)\n  - release-meghdoot-parcel-ka[.]example  (ref ind_286, confidence 0.89)\n  - release-parcel-ka[.]example  (ref ind_096, confidence 0.89)\n  - release-track-parcel-ka[.]example  (ref ind_145, confidence 0.89)\n  - track-parcel-up-release[.]example  (ref ind_194, confidence 0.89)\n  - track-track-parcel-wb[.]example  (ref ind_102, confidence 0.89)\n\nRequested action: Suspend or place on hold the domains listed below; preserve WHOIS and DNS logs.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 08 Oct 2026 to 01 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "NPCI / UPI payment provider (PSP bank of the handle)",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)",
+      "body": "To: NPCI / UPI payment provider (PSP bank of the handle)\nSubject: Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)\n\nHello,\n\nDuring analysis of a suspected 'Courier parcel held / customs fee' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - parcel.release1@okexample  (ref ind_312, confidence 0.87)\n  - parcel.release2@upiexample  (ref ind_020, confidence 0.87)\n  - parcel.release4@upiexample  (ref ind_323, confidence 0.87)\n  - parcel.release5@okexample  (ref ind_219, confidence 0.87)\n  - parcel.release3@okexample  (ref ind_047, confidence 0.77)\n\nRequested action: Review and, where policy allows, freeze these UPI handles; preserve transaction trails.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 08 Oct 2026 to 01 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "Telecom operator / DoT (Sanchar Saathi - Chakshu)",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)",
+      "body": "To: Telecom operator / DoT (Sanchar Saathi - Chakshu)\nSubject: Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)\n\nHello,\n\nDuring analysis of a suspected 'Courier parcel held / customs fee' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - +91-90000-00301  (ref ind_237, confidence 0.83)\n  - +91-90000-00302  (ref ind_246, confidence 0.83)\n  - +91-90000-00304  (ref ind_186, confidence 0.83)\n  - +91-90000-00305  (ref ind_182, confidence 0.83)\n\nRequested action: Verify and block these numbers if misuse is confirmed; preserve subscriber records for police request.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 08 Oct 2026 to 01 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "Analytics / ad platform trust & safety",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)",
+      "body": "To: Analytics / ad platform trust & safety\nSubject: Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)\n\nHello,\n\nDuring analysis of a suspected 'Courier parcel held / customs fee' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - UA-30003-1  (ref ind_324, confidence 0.82)\n  - UA-30003-2  (ref ind_255, confidence 0.82)\n  - UA-30003-3  (ref ind_108, confidence 0.82)\n\nRequested action: Disable the tracking IDs listed; they tie the domains together.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 08 Oct 2026 to 01 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    },
+    {
+      "to": "Certificate authority",
+      "subject": "Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)",
+      "body": "To: Certificate authority\nSubject: Takedown / preservation request - case CF-20261204-064755 (Courier parcel held / customs fee)\n\nHello,\n\nDuring analysis of a suspected 'Courier parcel held / customs fee' scam campaign, the following items under your control were linked to the same operation through shared technical fingerprints:\n\n  - sha256:62e0c9e037ea82a906402d72d43f38897707ab0f3b9ba5de9843f38a08719655  (ref ind_056, confidence 0.89)\n  - sha256:836325e8712c649ed3dff939545dc647f47b070cd32b656c3710a6ddcc38d885  (ref ind_113, confidence 0.89)\n  - sha256:b12ee1229e198ef2d2725a4ddafc0c6280442828a6edc9c1b626a89443d3de6a  (ref ind_243, confidence 0.89)\n  - sha256:dc50013d236d663ec6d3a1afca7fe2e210453c446140e6107956d93b55dec060  (ref ind_205, confidence 0.89)\n\nRequested action: Revoke the certificates listed; they are reused across scam domains.\n\nEvidence: each item is cited by reference id in the attached case file (CF-20261204-064755.json / .pdf), with the reason and confidence for every link. Active window: 08 Oct 2026 to 01 Dec 2026.\n\nThese findings are an assessment ('likely scam infrastructure'), not a legal determination. Please preserve related logs. Victims can report via 1930 or cybercrime.gov.in.\n\nRegards,\n[Investigating officer / analyst name]\n[Unit, contact]\n"
+    }
+  ],
+  "embedded_instructions_ignored": [],
+  "reasoning_steps": [],
+  "excluded_low_confidence": [],
+  "investigator_notes": [
+    "Built only from the offline synthetic world (world/indicators.json, world/businesses.json). No live lookups.",
+    "Maps infrastructure only. No person is named, located or profiled.",
+    "Verdicts: 'Corroborated' (confidence >= 0.75), 'Likely scam infrastructure' (>= 0.5), 'Unverified' (< 0.5).",
+    "Page text is treated as data. Instructions found inside pages were ignored and are listed for awareness.",
+    "Shared hosting IPs and shared phishing kits are weak clues: other sites on them may be unrelated."
+  ]
+}

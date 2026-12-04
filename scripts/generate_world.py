@@ -18,6 +18,7 @@ Safety rules baked in:
 Usage:
     python scripts/generate_world.py                 # default seed, writes world/ + world/sample/
     python scripts/generate_world.py --seed 7        # different (still deterministic) world
+    python scripts/generate_world.py --difficulty hard   # harder world -> output/world_hard/ (not committed)
     python scripts/generate_world.py --check-only    # validate existing files, write nothing
 
 Python 3.8+, standard library only.
@@ -179,6 +180,19 @@ CAMPAIGNS = [
 
 POOL_SIZES = {"domain": 30, "ip": 5, "cert_hash": 4, "tracker_id": 3, "upi": 5, "phone": 5}
 
+# Difficulty presets. "normal" is the committed world/ and must stay byte-identical.
+#   p_*        : chance a scam page carries that attribute (lower = sparser graph, campaigns fragment)
+#   n_*        : number of decoy domains of that kind
+#   cdn_share  : fraction of scam domains moved behind a shared CDN IP that also fronts benign sites
+DIFFICULTY = {
+    "easy":   {"p_tracker": 0.95, "p_upi": 0.9, "p_phone": 0.8, "n_shared_hosting": 4, "n_subnet": 5,
+               "cdn_share": 0.0, "n_cdn_benign": 0},
+    "normal": {"p_tracker": 0.8, "p_upi": 0.75, "p_phone": 0.6, "n_shared_hosting": 8, "n_subnet": 10,
+               "cdn_share": 0.0, "n_cdn_benign": 0},
+    "hard":   {"p_tracker": 0.5, "p_upi": 0.5, "p_phone": 0.35, "n_shared_hosting": 16, "n_subnet": 20,
+               "cdn_share": 0.25, "n_cdn_benign": 12},
+}
+
 BENIGN_WORDS = ["chai-corner", "pune-bakery", "yoga-studio", "school-alumni", "dental-care", "book-club",
                 "cycle-repair", "tiffin-service", "photo-studio", "tuition-classes", "plant-nursery",
                 "music-academy", "kirana-store", "travel-diaries", "cricket-club", "pet-clinic", "art-gallery",
@@ -216,12 +230,33 @@ def empty_attrs() -> dict:
 
 
 class World:
-    def __init__(self, seed: int):
+    def __init__(self, seed: int, difficulty: str = "normal", jitter: bool = False):
         self.seed = seed
+        self.difficulty = difficulty
+        self.jitter = jitter
+        self.cfg = dict(DIFFICULTY[difficulty])
         self.rng = random.Random(seed)
         self.items: list[dict] = []          # internal records (with labels)
         self.by_value: dict[tuple, dict] = {}
         self.used_domains: set[str] = set()
+        # Structural jitter (benchmark only): a SEPARATE rng so the default world stays byte-identical.
+        self.jr = random.Random(seed * 7919 + 13) if jitter else None
+        if jitter:
+            jr = self.jr
+            for k in ("p_tracker", "p_upi", "p_phone"):
+                self.cfg[k] = min(0.98, max(0.2, self.cfg[k] + jr.uniform(-0.12, 0.12)))
+            for k in ("n_shared_hosting", "n_subnet", "n_cdn_benign"):
+                self.cfg[k] = max(1 if self.cfg[k] else 0, round(self.cfg[k] * jr.uniform(0.5, 1.6)))
+            if self.cfg["cdn_share"]:
+                self.cfg["cdn_share"] = min(0.45, max(0.1, self.cfg["cdn_share"] + jr.uniform(-0.1, 0.15)))
+
+    def pool_sizes(self) -> dict:
+        """Per-campaign pool sizes; fixed unless jitter is on."""
+        if not self.jitter:
+            return POOL_SIZES
+        jr = self.jr
+        return {"domain": jr.randint(20, 40), "ip": jr.randint(3, 8), "cert_hash": jr.randint(2, 6),
+                "tracker_id": jr.randint(2, 5), "upi": jr.randint(3, 8), "phone": jr.randint(3, 8)}
 
     # internal record -> {"type","value","first_seen","last_seen","attributes", + labels}
     def add(self, typ: str, value: str, attrs: dict, label: dict, seen: tuple[str, str] | None = None) -> dict:
@@ -251,6 +286,10 @@ class World:
         a["links"].add(id(b))
         b["links"].add(id(a))
 
+    def unlink(self, a: dict, b: dict):
+        a["links"].discard(id(b))
+        b["links"].discard(id(a))
+
 
 # --------------------------------------------------------------------------------------
 # generation
@@ -258,20 +297,21 @@ class World:
 def build_campaign(w: World, c: dict, kit_recs: dict):
     rng, seed = w.rng, w.seed
     lab = {"campaign_id": c["id"], "role": "scam_infra"}
+    sizes = w.pool_sizes()
     net = ipaddress.ip_network(c["net"])
-    hosts = rng.sample(range(c["ip_hosts"][0], c["ip_hosts"][1]), POOL_SIZES["ip"])
+    hosts = rng.sample(range(c["ip_hosts"][0], c["ip_hosts"][1]), sizes["ip"])
     ips = [w.add("ip", str(net.network_address + hst), {**empty_attrs(), "ip": str(net.network_address + hst),
                                                          "hosting_provider": c["provider"]}, lab) for hst in hosts]
     for r in ips:
         r["attributes"]["ip"] = r["value"]
     certs = [w.add("cert_hash", "sha256:" + h(seed, c["id"], "cert", i), {**empty_attrs()}, lab)
-             for i in range(POOL_SIZES["cert_hash"])]
+             for i in range(sizes["cert_hash"])]
     trackers = [w.add("tracker_id", f"UA-{c['tracker_base']}-{i + 1}", {**empty_attrs()}, lab)
-                for i in range(POOL_SIZES["tracker_id"])]
+                for i in range(sizes["tracker_id"])]
     upis = [w.add("upi", f"{c['upi_prefix']}{i + 1}{UPI_HANDLES[i % 2]}", {**empty_attrs()}, lab)
-            for i in range(POOL_SIZES["upi"])]
+            for i in range(sizes["upi"])]
     phones = [w.add("phone", f"+91-90000-{c['phone_block']:03d}{i + 1:02d}", {**empty_attrs()}, lab)
-              for i in range(POOL_SIZES["phone"])]
+              for i in range(sizes["phone"])]
     for r in certs: r["attributes"]["cert_hash"] = r["value"]
     for r in trackers: r["attributes"]["tracker_id"] = r["value"]
     for r in upis: r["attributes"]["upi_id"] = r["value"]
@@ -279,14 +319,14 @@ def build_campaign(w: World, c: dict, kit_recs: dict):
 
     kit = kit_recs[c["kit"]]
     domains = []
-    for i in range(POOL_SIZES["domain"]):
+    for i in range(sizes["domain"]):
         d = w.unique_domain(c["words"], c["suffixes"])
         # first domains walk every pool item once, so no scam indicator is left orphaned
         pick = (lambda pool, p: pool[i] if i < len(pool) else (rng.choice(pool) if rng.random() < p else None))
         ip, cert = pick(ips, 1.0), pick(certs, 1.0)
-        tr = pick(trackers, 0.8)       # not every page has a tracker
-        up = pick(upis, 0.75)
-        ph = pick(phones, 0.6)
+        tr = pick(trackers, w.cfg["p_tracker"])       # not every page has a tracker
+        up = pick(upis, w.cfg["p_upi"])
+        ph = pick(phones, w.cfg["p_phone"])
         text = rng.choice(c["texts"]).format(upi=up["value"] if up else "the link above",
                                              phone=ph["value"] if ph else "our helpline")
         attrs = {"ip": ip["value"], "hosting_provider": c["provider"], "cert_hash": cert["value"],
@@ -300,8 +340,9 @@ def build_campaign(w: World, c: dict, kit_recs: dict):
     return domains
 
 
-def build_world(seed: int) -> World:
-    w = World(seed)
+def build_world(seed: int, difficulty: str = "normal", jitter: bool = False) -> World:
+    """jitter=True also varies pool sizes, attribute rates and decoy counts per seed (used by benchmark.py)."""
+    w = World(seed, difficulty, jitter)
     rng = w.rng
 
     # kit indicators first; shared kit gets no campaign_id
@@ -328,8 +369,9 @@ def build_world(seed: int) -> World:
     # each benign site has its own cert (shared certs across unrelated IPs would be unrealistic)
     benign_certs = [w.add("cert_hash", "sha256:" + h(seed, "benign", "cert", i),
                           {**empty_attrs(), "cert_hash": "sha256:" + h(seed, "benign", "cert", i)},
-                          {"campaign_id": None, "role": "decoy", "decoy_type": "shared_hosting_ip"}) for i in range(8)]
-    for i in range(8):
+                          {"campaign_id": None, "role": "decoy", "decoy_type": "shared_hosting_ip"})
+                    for i in range(w.cfg["n_shared_hosting"])]
+    for i in range(w.cfg["n_shared_hosting"]):
         ip = scam_ips[(i * 3) % len(scam_ips)]
         d = w.unique_domain(BENIGN_WORDS, ["online", "india", "home", "hub"])
         cert = benign_certs[i]
@@ -350,7 +392,7 @@ def build_world(seed: int) -> World:
     for net, host, prov in subnet_specs:
         v = str(ipaddress.ip_network(net).network_address + host)
         subnet_ips.append(w.add("ip", v, {**empty_attrs(), "ip": v, "hosting_provider": prov}, lab_sub))
-    for i in range(10):
+    for i in range(w.cfg["n_subnet"]):
         ip = subnet_ips[i % len(subnet_ips)]
         d = w.unique_domain(BENIGN_WORDS, ["blog", "site", "web", "club"])
         attrs = {**empty_attrs(), "ip": ip["value"], "hosting_provider": ip["attributes"]["hosting_provider"],
@@ -410,7 +452,33 @@ def build_world(seed: int) -> World:
             r["attributes"]["kit_hash"] = kit_recs["kit_loanapp_v1"]["value"]
             w.link(r, loan_tracker)
             w.link(r, kit_recs["kit_loanapp_v1"])
+
+    if w.cfg["cdn_share"] > 0:
+        add_cdn_decoy(w, camp_domains)
     return w
+
+
+def add_cdn_decoy(w: World, camp_domains: dict):
+    """Hard mode: one CDN edge IP fronts scam domains from EVERY campaign plus benign sites.
+    Clustering on IP alone will glue all campaigns together; the real links are cert/tracker/UPI/phone/kit."""
+    rng = w.rng
+    lab = {"campaign_id": None, "role": "decoy", "decoy_type": "shared_cdn"}
+    cdn = w.add("ip", "203.0.113.240", {**empty_attrs(), "ip": "203.0.113.240",
+                                        "hosting_provider": "EdgeCDN Example"}, lab)
+    by_val = {r["value"]: r for r in w.items if r["type"] == "ip"}
+    for doms in camp_domains.values():
+        for rec in rng.sample(doms, int(len(doms) * w.cfg["cdn_share"])):
+            w.unlink(rec, by_val[rec["attributes"]["ip"]])
+            rec["attributes"]["ip"] = cdn["value"]
+            rec["attributes"]["hosting_provider"] = "EdgeCDN Example"
+            w.link(rec, cdn)
+    for i in range(w.cfg["n_cdn_benign"]):
+        d = w.unique_domain(BENIGN_WORDS, ["store", "cafe", "studio", "co"])
+        attrs = {**empty_attrs(), "ip": cdn["value"], "hosting_provider": "EdgeCDN Example",
+                 "cert_hash": "sha256:" + h(w.seed, "cdn-benign", i), "tracker_id": f"UA-{80000 + i}-1",
+                 "page_text": "Order online. Free delivery within the city."}
+        rec = w.add("domain", d, attrs, lab, rand_window(rng, "2026-04-01", "2026-12-03"))
+        w.link(rec, cdn)
 
 
 # --------------------------------------------------------------------------------------
@@ -475,7 +543,7 @@ def finalize(w: World):
             decoy_counts[e["decoy_type"]] = decoy_counts.get(e["decoy_type"], 0) + 1
 
     answer_key = {
-        "schema_version": SCHEMA_VERSION, "seed": w.seed,
+        "schema_version": SCHEMA_VERSION, "seed": w.seed, "difficulty": w.difficulty,
         "WARNING": "Ground truth. Only evaluation code may read this file.",
         "campaigns": campaigns, "decoy_counts": decoy_counts,
         "indicators": key_ind, "businesses": biz_key,
@@ -499,7 +567,7 @@ def make_sample(indicators, businesses, answer_key, per_campaign=2):
         pick.update(key[p]["misleading_links"])
     s_ind = [i for i in indicators if i["id"] in pick]
     s_key = {i: {**key[i], "expected_links": [x for x in key[i]["expected_links"] if x in pick],
-                 "misleading_links": [x for x in key[i]["misleading_links"] if x in pick]} for i in pick}
+                 "misleading_links": [x for x in key[i]["misleading_links"] if x in pick]} for i in sorted(pick)}
     s_answer = {**answer_key, "indicators": dict(sorted(s_key.items())),
                 "campaigns": {c: {**v, "indicator_ids": [x for x in v["indicator_ids"] if x in pick]}
                               for c, v in answer_key["campaigns"].items()},
@@ -569,7 +637,9 @@ def validate(indicators, businesses, answer_key, full=True) -> list[str]:
 
 def write_json(path: Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # force LF so files generated on Windows and Linux are byte-identical (CI checks this)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
 def load(dirpath: Path):
@@ -580,11 +650,15 @@ def load(dirpath: Path):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Generate the synthetic Scam Graph world (offline).")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED, help="RNG seed (same seed = same world)")
-    ap.add_argument("--out", type=Path, default=WORLD_DIR, help="output directory (default: world/)")
+    ap.add_argument("--difficulty", choices=sorted(DIFFICULTY), default="normal",
+                    help="normal = committed world/; easy/hard default to output/world_<level>/ (git-ignored)")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="output directory (default: world/ for normal, output/world_<level>/ otherwise)")
     ap.add_argument("--check-only", action="store_true", help="validate existing files and exit")
     args = ap.parse_args(argv)
 
-    out, sample_out = args.out, args.out / "sample"
+    out = args.out or (WORLD_DIR if args.difficulty == "normal" else ROOT / "output" / f"world_{args.difficulty}")
+    sample_out = out / "sample"
     if args.check_only:
         ok = True
         for d, full in ((out, True), (sample_out, False)):
@@ -595,7 +669,7 @@ def main(argv=None) -> int:
             ok &= not errs
         return 0 if ok else 1
 
-    w = build_world(args.seed)
+    w = build_world(args.seed, args.difficulty)
     ind, biz, key = finalize(w)
     s_ind, s_biz, s_key = make_sample(ind, biz, key)
 
@@ -614,7 +688,7 @@ def main(argv=None) -> int:
     by_type: dict[str, int] = {}
     for i in ind:
         by_type[i["type"]] = by_type.get(i["type"], 0) + 1
-    print(f"seed={args.seed}  indicators={len(ind)}  businesses={len(biz)}  campaigns={len(key['campaigns'])}")
+    print(f"seed={args.seed}  difficulty={args.difficulty}  indicators={len(ind)}  businesses={len(biz)}  campaigns={len(key['campaigns'])}")
     print("by type:", dict(sorted(by_type.items())))
     print("decoys :", key["decoy_counts"])
     print(f"sample : {len(s_ind)} indicators -> {sample_out}")

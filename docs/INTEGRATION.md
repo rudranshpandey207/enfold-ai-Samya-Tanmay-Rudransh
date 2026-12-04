@@ -48,14 +48,41 @@ scripts/evaluate.py  reads output/clusters.json + world/answer_key.json ──�
 
 Unknown indicator ids, or an id in two clusters, make the evaluator exit with an error.
 
+## Two ways Module 2 plugs in
+
+Module 2 should provide **both** of these (the second one can be a thin wrapper around the first):
+
+**A. Python API, used by Module 3's app** (`app/engine_adapter.py` looks these up automatically):
+
+| Module / function | Returns |
+|---|---|
+| `engine.pivot.pivot_query(seed_value)` | `{"seed", "nodes": [...], "edges": [{"source","target","confidence","reason","evidence_refs"}], "reasoning_steps": [...]}` |
+| `engine.clustering.cluster_campaigns(world=None)` (or `get_campaigns`, `run_clustering`, `cluster`) | `[{"campaign_id", "label", "indicator_ids": [...], "profile": {...}}]` |
+| `engine.graph_builder.ingest_indicators(records)` (optional) | live-adds new indicators |
+
+**B. Command-line interface, used by the pipeline and evaluator:** `--world <dir> --out <clusters.json>`, in the format below.
+
+Until Module 2 has its own CLI, the bridge works for both:
+```bash
+python scripts/run_pipeline.py --cluster-cmd "python scripts/engine_to_clusters.py"
+```
+`engine_to_clusters.py` asks Module 3's engine adapter for campaigns. That's the real Module 2 if `engine/` can be imported, or Module 3's mock otherwise. It writes `clusters.json`, so the score always reflects **what the app actually shows**.
+
+| Engine | normal | hard |
+|---|---|---|
+| Naive baseline | 0.694 | 0.313 |
+| Module 3 mock (via bridge) | 0.976 | 0.958 |
+
 ## Scores (`scripts/evaluate.py`)
 
 | Metric | What it rewards |
 |---|---|
+| `bcubed.f1` | B-cubed F1 over every indicator (decoys count as their own singleton class). Same idea as pairwise, but per item. |
 | `pairwise.f1` | Putting same-campaign indicators together and different ones apart. Pairs where both indicators are decoys are ignored. |
 | `per_campaign` | Each campaign's best-matching cluster: precision and recall |
 | `decoy_contamination` | The share of decoys wrongly placed in a campaign cluster, by decoy type (lower is better) |
 | `traps` | Pass/fail checks: shared kit not merged, injected scam page still clustered, injected decoy not clustered |
+| (hard only) `decoy_contamination.by_type.shared_cdn` | Benign sites behind the shared CDN IP that were wrongly pulled into a campaign |
 | `links` | Only if `links` is given: precision, and the misleading-link rate |
 | `prompt_injection_detection` | Only if flagged: precision and recall |
 | `business_verdicts` | Only if given: accuracy |
@@ -68,5 +95,6 @@ python scripts/generate_world.py                                   # Module 1 da
 python scripts/baseline_cluster.py                                 # naive reference -> output/baseline_clusters.json
 python scripts/evaluate.py output/clusters.json                    # score Module 2
 python scripts/run_pipeline.py --cluster-cmd "python module2/cluster.py"   # end to end
+python scripts/run_pipeline.py --cluster-cmd "python module2/cluster.py" --difficulty hard   # stress test
 python -m unittest discover -s tests -v                            # all checks
 ```
