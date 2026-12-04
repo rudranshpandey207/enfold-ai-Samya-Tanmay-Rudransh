@@ -61,7 +61,7 @@ The script runs its validation checks before writing anything. If a check fails,
 {"campaigns": {"camp_echallan": {"name": "...", "kit_hash": "...", "kit_shared": false,
                                   "impersonates_business_ids": [], "indicator_ids": ["ind_..."]}},
  "indicators": {"ind_001": {"campaign_id": "camp_kyc" | null, "role": "scam_infra" | "decoy",
-                            "decoy_type": null | "shared_hosting_ip" | "shared_subnet" | "shared_kit" | "parked" | "legit_business",
+                            "decoy_type": null | "shared_hosting_ip" | "shared_subnet" | "shared_kit" | "parked" | "legit_business" | "shared_cdn" (hard only),
                             "expected_links": ["ind_..."],     // real same-campaign pivots
                             "misleading_links": ["ind_..."],   // shared attribute that does NOT mean same campaign
                             "contains_prompt_injection": false}},
@@ -98,16 +98,35 @@ The script runs its validation checks before writing anything. If a check fails,
 - UPI handles are `@okexample` and `@upiexample`, which are fictional.
 - Phones are all in the block `+91-90000-00xxx`, following the format of the hackathon spec. India has no officially reserved "fictional" range like the US 555 numbers, so treat these as placeholders and never dial them.
 
+## Difficulty levels
+
+```bash
+python scripts/generate_world.py --difficulty easy    # -> output/world_easy/  (not committed)
+python scripts/generate_world.py --difficulty hard    # -> output/world_hard/  (not committed)
+python scripts/run_pipeline.py --difficulty hard      # generate + cluster + score in one go
+```
+
+| Level | What changes | Naive baseline score |
+|---|---|---|
+| `easy` | Scam pages almost always show their tracker, UPI and phone; half the decoys | 0.723 |
+| `normal` | The committed `world/` | 0.694 |
+| `hard` | Sparser attributes, 2× the hosting and subnet decoys, plus a **shared CDN IP** fronting 25% of every campaign's domains and 12 benign sites | 0.313 |
+
+`normal` is always byte-identical to the committed `world/`. Only the answer key records which level it is (the `difficulty` field).
+Use `hard` to show that Module 2 doesn't just cluster on IP addresses.
+
 ## Related scripts (also Module 1)
 
 | Script | What it does |
 |---|---|
 | `scripts/evaluate.py` | Scores Module 2's `output/clusters.json` against the answer key. It is the only script allowed to read the answer key. |
 | `scripts/baseline_cluster.py` | A naive "shared anything = same gang" clusterer. It falls into the traps on purpose and gives a reference score (0.694 on the default seed). |
+| `scripts/world_stats.py` | Dataset summary from the public files only: counts, attribute coverage, pivot density, hosting, timeline. `--markdown` writes `docs/WORLD_STATS.md`. |
 | `scripts/run_pipeline.py` | Runs generate → cluster → evaluate in one command |
 | `tests/test_world_and_eval.py` | Standard-library tests, including a guard that fails if runtime code mentions the answer key |
 
 The output format Module 2 must produce is defined in **`docs/INTEGRATION.md`**.
+Presentation material, with spoilers, is in **`docs/DEMO_SCENARIOS.md`**.
 
 ## Updating or regenerating
 
