@@ -96,3 +96,22 @@
 - **Proof:** `tests/` 41 OK (10/10 workflow), `tests/engine/` 12 OK; with
   system Python 3.9 and no third-party packages the same file gives 3 OK and
   7 skips, no failures.
+
+## [Module-3 | Samya] — A UI that looks like an investigation console
+- **What changed:** Added `.streamlit/config.toml` for a dark theme and a
+  presentation-only stylesheet + hero in `app/ui.py`. The graph now uses a
+  brighter palette on a dark canvas, larger labelled nodes, a glowing seed star
+  and low-opacity confidence-coloured edges. Tabs wrap on narrow screens,
+  buttons/metrics/expanders have a glassy gradient style, and the Kundli score
+  is a clean `35/100` card instead of a truncated metric.
+- **Why:** The default Streamlit look was plain and the graph read as a cyan
+  hairball with a white frame. A dark "investigation console" makes the demo
+  look finished, keeps the focus on the evidence, and stays readable on a
+  laptop or phone-width browser.
+- **How it affects other modules:** Visual only. No data, verdict, score or
+  contract changed; `world/`, `engine/` and the Part C/D logic are untouched.
+  The theme is applied by Streamlit itself, so it also works when the app is
+  started with `./run.sh`.
+- **Proof:** Streamlit AppTest still reports 5 tabs and no exceptions;
+  `tests/` 41 OK and `tests/engine/` 12 OK. Verified the hero, wrapped tabs,
+  graph, Campaigns and Kundli tabs in a live browser.

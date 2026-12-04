@@ -119,6 +119,11 @@ are absent, so the test also passes on the dependency-free CI job.
 
 ## What the UI shows
 
+The app uses a dark "investigation console" theme (`.streamlit/config.toml` +
+a presentation-only stylesheet in `app/ui.py`): gradient hero, glassy metric
+cards, wrapping pill tabs, a bright labelled graph on a dark canvas, and
+confidence-coloured edges. Styling never affects data or verdicts.
+
 | Tab | What it does |
 |---|---|
 | 🔎 **Pivot explorer** | Seed in; interactive graph (★ = seed, dashed = weak link), step-by-step reasoning, every link with reason, confidence and evidence refs. |
@@ -179,6 +184,7 @@ app/*                  ──never──► answer_key.json
 ├── docs/                   # integration contract, system check, benchmark, demo scenarios
 ├── samples/module3/        # committed example case files and Kundli reports
 ├── exports/                # generated case files (git-ignored)
+├── .streamlit/config.toml  # dark investigation-console theme for the UI
 ├── main.py                 # cross-platform one-command entrypoint
 ├── run.sh                  # one-command entrypoint
 ├── Makefile                # make engine / make test

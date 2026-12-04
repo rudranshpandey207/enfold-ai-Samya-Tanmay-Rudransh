@@ -115,3 +115,26 @@
 - `tests/` 41 OK (10/10 in `test_workflow.py`); `tests/engine/` 12 OK.
 - Same test with system Python 3.9 and no third-party packages: 3 OK,
   7 skipped, no failures.
+
+## [Module-3 | Samya] — Dark investigation-console UI theme (2026-12-04)
+### Added
+- `.streamlit/config.toml`: dark base theme with indigo/cyan accent, dark
+  background and light text, so the app keeps the look when started with
+  `./run.sh` or `streamlit run app/ui.py`.
+### Changed
+- `app/ui.py`: injected a presentation-only stylesheet and hero header
+  (gradient title, world/engine chips), glassy metric cards, pill tabs that
+  wrap on narrow screens, gradient buttons, styled expanders/dataframes,
+  hidden Streamlit toolbar and a dark scrollbar.
+- `app/ui.py`: graph palette brightened for the dark canvas; nodes are larger
+  with readable labels and a subtle glow, the seed is a white/cyan star, and
+  edges are confidence-coloured with low-opacity rgba so 500+ links stay
+  readable. The pyvis card/body background and border are overridden so the
+  graph no longer shows a white frame.
+- `app/ui.py`: Kundli trust score uses a styled `35/100` card instead of a
+  Streamlit metric, which was truncating to `35/...` on narrow screens.
+### Verified
+- Streamlit AppTest: 5 tabs, no exceptions; `tests/` 41 OK, `tests/engine/`
+  12 OK.
+- Checked live in the browser: hero, wrapped tabs, graph, Campaigns and
+  Business Kundli all render with the new palette.

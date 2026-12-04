@@ -3,8 +3,8 @@
 ## Status Block
 - **Active Agent**: None (idle)
 - **Locked Files**: None
-- **Current Subtask**: Whole-workflow test added — Parts A–D verified (41 + 12 tests, Kundli 49/49)
-- **Last Updated**: 2026-12-04T14:36:00+05:30
+- **Current Subtask**: Dark investigation-console UI theme added — Parts A–D verified (41 + 12 tests, Kundli 49/49)
+- **Last Updated**: 2026-12-04T14:48:21+05:30
 
 > Both agents read this block before acting and update it after finishing. If
 > `Active Agent` is not `None` and you are about to edit a **Locked File**, stop

@@ -20,8 +20,8 @@ from app.world import World, defang  # noqa: E402
 
 st.set_page_config(page_title="Scam Graph - Case Builder", page_icon="🕸️", layout="wide")
 
-TYPE_COLOR = {"domain": "#4c78a8", "ip": "#9d9d9d", "upi": "#e45756", "phone": "#f58518",
-              "cert_hash": "#54a24b", "tracker_id": "#b279a2", "kit_hash": "#eeca3b"}
+TYPE_COLOR = {"domain": "#5B8DEF", "ip": "#94A3B8", "upi": "#FB7185", "phone": "#FBBF24",
+              "cert_hash": "#34D399", "tracker_id": "#C084FC", "kit_hash": "#FDE047"}
 VERDICT_COLOR = {"Corroborated": "green", "Likely impersonation": "red",
                  "Likely scam infrastructure": "orange", "Unverified": "gray"}
 
@@ -40,6 +40,200 @@ def get_state():
 
 
 world, engine = get_state()
+
+
+# ---------------------------------------------------------------------------
+# Presentation layer: dark "investigation console". Styling only -- no data,
+# verdict or graph logic depends on this block.
+st.markdown(
+    """
+    <style>
+    :root {
+        --sg-bg: #070B14;
+        --sg-panel: #0F172A;
+        --sg-text: #E6EDF7;
+        --sg-muted: #93A4BF;
+        --sg-accent: #7C5CFF;
+        --sg-cyan: #22D3EE;
+        --sg-border: rgba(124, 92, 255, 0.28);
+    }
+    .stApp {
+        background:
+            radial-gradient(1100px 560px at 8% -12%, rgba(124,92,255,0.28), transparent 62%),
+            radial-gradient(900px 520px at 108% 4%, rgba(34,211,238,0.18), transparent 58%),
+            linear-gradient(180deg, #070B14 0%, #0A1020 60%, #070B14 100%);
+    }
+    [data-testid="stHeader"] { background: transparent; }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, rgba(15,23,42,0.98), rgba(7,11,20,0.99));
+        border-right: 1px solid var(--sg-border);
+    }
+    [data-testid="stSidebar"] [data-testid="stMetric"] {
+        background: rgba(124,92,255,0.08);
+        border-color: rgba(124,92,255,0.22);
+        box-shadow: none;
+    }
+    .sg-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        padding: 26px 30px 24px;
+        margin: 2px 0 20px;
+        background:
+            linear-gradient(135deg, rgba(124,92,255,0.24), rgba(34,211,238,0.10) 55%, rgba(15,23,42,0.55));
+        border: 1px solid rgba(124,92,255,0.38);
+        box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+    }
+    .sg-hero::before {
+        content: "";
+        position: absolute;
+        top: -140px;
+        right: -80px;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(34,211,238,0.35), transparent 66%);
+        pointer-events: none;
+    }
+    .sg-kicker {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        color: #8BE9FF;
+        text-transform: uppercase;
+    }
+    .sg-hero h1 {
+        margin: 8px 0 6px;
+        font-size: 2.15rem;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #FFFFFF 0%, #C7D2FE 45%, #7FF3FF 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .sg-hero p {
+        margin: 0;
+        max-width: 920px;
+        color: #AEBBD4;
+        font-size: 0.98rem;
+    }
+    .sg-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .sg-chips span {
+        font-size: 12px;
+        color: #CFD9EE;
+        background: rgba(7,11,20,0.55);
+        border: 1px solid rgba(124,92,255,0.35);
+        border-radius: 999px;
+        padding: 6px 12px;
+    }
+    .sg-chips b { color: #FFFFFF; }
+    @media (max-width: 900px) {
+        .sg-hero { padding: 20px 20px 18px; border-radius: 18px; }
+        .sg-hero h1 { font-size: 1.7rem; }
+        .sg-chips span { font-size: 11px; padding: 5px 10px; }
+    }
+    h1, h2, h3 { color: #F2F6FF !important; letter-spacing: -0.01em; }
+    a { color: #8BE9FF !important; }
+    [data-testid="stMetric"] {
+        background: linear-gradient(160deg, rgba(124,92,255,0.16), rgba(34,211,238,0.06));
+        border: 1px solid var(--sg-border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.32);
+    }
+    [data-testid="stMetricValue"] { color: #FFFFFF; font-weight: 800; }
+    [data-testid="stMetricLabel"] { color: var(--sg-muted); }
+    .sg-score {
+        background: linear-gradient(160deg, rgba(124,92,255,0.18), rgba(34,211,238,0.06));
+        border: 1px solid var(--sg-border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.32);
+    }
+    .sg-score .label { color: var(--sg-muted); font-size: 0.85rem; }
+    .sg-score .value { color: #FFFFFF; font-size: 2.2rem; font-weight: 800; line-height: 1.15; }
+    .sg-score .value span { color: var(--sg-muted); font-size: 1rem; font-weight: 600; }
+    [data-testid="stToolbar"] { display: none; }
+    .stTabs [role="tablist"] {
+        gap: 8px;
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+        width: 100% !important;
+        background: rgba(15,23,42,0.65);
+        border: 1px solid rgba(124,92,255,0.22);
+        border-radius: 16px;
+        padding: 6px;
+    }
+    .stTabs [role="tab"] {
+        border-radius: 12px;
+        padding: 7px 12px;
+        font-size: 0.92rem;
+        color: #B9C6DD;
+    }
+    .stTabs [role="tab"][aria-selected="true"] {
+        background: linear-gradient(135deg, #7C5CFF, #22D3EE);
+        color: #04101F !important;
+        font-weight: 800;
+    }
+    .stButton > button, [data-testid="stDownloadButton"] button {
+        background: linear-gradient(135deg, #7C5CFF, #5B8DEF);
+        color: #FFFFFF;
+        border: 0;
+        border-radius: 12px;
+        font-weight: 700;
+        box-shadow: 0 10px 24px rgba(124,92,255,0.32);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .stButton > button:hover, [data-testid="stDownloadButton"] button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(34,211,238,0.30);
+    }
+    [data-testid="stExpander"] {
+        background: rgba(15,23,42,0.58);
+        border: 1px solid rgba(124,92,255,0.20);
+        border-radius: 14px;
+    }
+    [data-testid="stExpander"] summary { color: #DFE8FF; }
+    [data-testid="stDataFrame"] {
+        border: 1px solid rgba(124,92,255,0.20);
+        border-radius: 12px;
+    }
+    [data-testid="stAlert"] {
+        border: 1px solid rgba(124,92,255,0.26);
+        border-radius: 14px;
+    }
+    [data-testid="stCaptionContainer"] { color: var(--sg-muted); }
+    [data-testid="stIFrame"], [data-testid="stMain"] iframe {
+        border: 1px solid rgba(124,92,255,0.25) !important;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    iframe { border: 0; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #2A3A5C; border-radius: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    f"""
+    <div class="sg-hero">
+      <div class="sg-kicker">Scam Graph Track · EnfoldAI</div>
+      <h1>One link in. The whole operation out.</h1>
+      <p>Follow shared fingerprints from a single seed, unmask the campaigns behind it,
+      and hand an analyst a cited case file — all offline, all explainable.</p>
+      <div class="sg-chips">
+        <span><b>{len(world.indicators)}</b> indicators</span>
+        <span><b>{len(world.businesses)}</b> registered businesses</span>
+        <span><b>{engine.pivot_source}</b></span>
+        <span><b>No live lookups</b></span>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_data(show_spinner=False)
@@ -71,7 +265,7 @@ tab_pivot, tab_camp, tab_case, tab_kundli, tab_add = st.tabs(
 # ---------------------------------------------------------------------------
 def render_graph(pivot: dict, min_conf: float, height=560):
     from pyvis.network import Network
-    net = Network(height=f"{height}px", width="100%", bgcolor="#ffffff", font_color="#222", directed=False)
+    net = Network(height=f"{height}px", width="100%", bgcolor="#0B1020", font_color="#E6EDF7", directed=False)
     net.barnes_hut(gravity=-6000, spring_length=110)
     keep = set()
     seed = world.resolve(pivot.get("seed"))
@@ -83,15 +277,35 @@ def render_graph(pivot: dict, min_conf: float, height=560):
         is_seed = seed and n["id"] == seed["id"]
         label = n.get("value", n["id"])
         label = label if len(label) <= 28 else label[:25] + "..."
-        net.add_node(n["id"], label=label, color="#111111" if is_seed else TYPE_COLOR.get(n.get("type"), "#888"),
-                     size=28 if is_seed else 12 + 10 * c, shape="star" if is_seed else "dot",
-                     title=f"{n.get('type')}: {n.get('value')}\nconfidence {c:.2f}\nref {n['id']}")
+        color = ({"background": "#FFFFFF", "border": "#22D3EE"} if is_seed
+                 else {"background": TYPE_COLOR.get(n.get("type"), "#8B95A7"), "border": "#0B1020"})
+        net.add_node(
+            n["id"], label=label, color=color, borderWidth=2, borderWidthSelected=3,
+            size=32 if is_seed else 15 + 13 * c, shape="star" if is_seed else "dot",
+            font={"color": "#E6EDF7", "size": 13, "strokeWidth": 2, "strokeColor": "#0B1020"},
+            shadow={"enabled": True, "color": "rgba(34,211,238,0.30)", "size": 10},
+            title=f"{n.get('type')}: {n.get('value')}\nconfidence {c:.2f}\nref {n['id']}")
     for e in pivot["edges"]:
         if e["source"] in keep and e["target"] in keep:
             c = float(e.get("confidence", 0))
-            net.add_edge(e["source"], e["target"], value=c, title=f"{e.get('reason', '')}\nconfidence {c:.2f}",
-                         color="#bbbbbb" if c < 0.5 else "#555555", dashes=c < 0.5)
-    components.html(net.generate_html(), height=height + 20, scrolling=False)
+            alpha = 0.16 + 0.28 * c
+            if c < 0.5:
+                color = f"rgba(51,65,85,{alpha})"
+            elif c < 0.75:
+                color = f"rgba(91,141,239,{alpha})"
+            else:
+                color = f"rgba(34,211,238,{alpha})"
+            net.add_edge(e["source"], e["target"], value=c, width=0.6 + 1.8 * c, smooth=False,
+                         title=f"{e.get('reason', '')}\nconfidence {c:.2f}",
+                         color=color, dashes=c < 0.5)
+    html = net.generate_html().replace(
+        "</head>",
+        "<style>html,body{background:#0B1020!important;margin:0;padding:0;overflow:hidden}"
+        ".card,.card-body{background:#0B1020!important;border:0!important;padding:0!important;"
+        "margin:0!important;box-shadow:none!important}"
+        "#mynetwork{background:#0B1020!important;border:0!important}</style></head>",
+    )
+    components.html(html, height=height, scrolling=False)
     st.caption("Colours: " + " · ".join(f"<span style='color:{v}'>●</span> {k}" for k, v in TYPE_COLOR.items()) +
                " · ★ seed · dashed = weak link", unsafe_allow_html=True)
 
@@ -244,7 +458,11 @@ with tab_kundli:
     if rep:
         v = rep["verdict"]
         col1, col2 = st.columns([1, 3])
-        col1.metric("Trust score", f"{rep['trust_score']}/100")
+        col1.markdown(
+            f'<div class="sg-score"><div class="label">Trust score</div>'
+            f'<div class="value">{rep["trust_score"]}<span>/100</span></div></div>',
+            unsafe_allow_html=True,
+        )
         col2.markdown(f"## :{VERDICT_COLOR.get(v, 'gray')}[{v}]")
         if rep.get("matched_business"):
             col2.write(f"Matched: **{rep['matched_business']['name']}** ({rep['matched_business']['business_id']})")
