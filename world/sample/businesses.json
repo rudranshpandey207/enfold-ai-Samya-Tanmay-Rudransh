@@ -1,0 +1,166 @@
+[
+  {
+    "business_id": "biz_001",
+    "claimed_name": "Kaveri Capital Advisory",
+    "registry_status": "Active",
+    "cin": "U67190MH2019PLC000101",
+    "gstin": "27AAACK0101A1Z5",
+    "sebi_reg": "INA000000101",
+    "official_domains": [
+      "kaveri-advisory.example"
+    ],
+    "official_upi": [
+      "kaveri.advisory@okexample"
+    ],
+    "category": "impersonated_firm"
+  },
+  {
+    "business_id": "biz_002",
+    "claimed_name": "Shree Ganesh Traders",
+    "registry_status": "Active",
+    "cin": "U51909MH2015PTC000202",
+    "gstin": "27AAFCS0202B1Z3",
+    "sebi_reg": null,
+    "official_domains": [
+      "shreeganesh-traders-pune.example"
+    ],
+    "official_upi": [
+      "sgtraders.pune@okexample"
+    ],
+    "category": "same_name_pair"
+  },
+  {
+    "business_id": "biz_003",
+    "claimed_name": "Shree Ganesh Traders",
+    "registry_status": "Active",
+    "cin": "U52100RJ2017PTC000303",
+    "gstin": "08AAGCS0303C1Z9",
+    "sebi_reg": null,
+    "official_domains": [
+      "sgt-jaipur.example"
+    ],
+    "official_upi": [
+      "shreeganesh.jaipur@upiexample"
+    ],
+    "category": "same_name_pair"
+  },
+  {
+    "business_id": "biz_004",
+    "claimed_name": "Meghdoot Couriers Pvt Ltd",
+    "registry_status": "Closed",
+    "cin": "U60231DL2008PTC000404",
+    "gstin": "07AABCM0404D1Z1",
+    "sebi_reg": null,
+    "official_domains": [
+      "meghdoot-couriers.example"
+    ],
+    "official_upi": [],
+    "category": "closed_company"
+  },
+  {
+    "business_id": "biz_005",
+    "claimed_name": "Swiftrupee Fincorp Ltd",
+    "registry_status": "Not Found",
+    "cin": "U65999KA2024PLC999999",
+    "gstin": "29ZZZZS9999Z9Z9",
+    "sebi_reg": null,
+    "official_domains": [
+      "swiftrupee-loans.example"
+    ],
+    "official_upi": [
+      "swiftrupee.emi@upiexample"
+    ],
+    "category": "fake_company"
+  },
+  {
+    "business_id": "biz_006",
+    "claimed_name": "Indus Valley Payments Bank",
+    "registry_status": "Active",
+    "cin": "U65100MH2016PLC000606",
+    "gstin": "27AAICI0606E1Z2",
+    "sebi_reg": null,
+    "official_domains": [
+      "indusvalley-bank.example",
+      "ivpb-netbanking.example"
+    ],
+    "official_upi": [
+      "ivpb.support@okexample"
+    ],
+    "category": "legitimate"
+  },
+  {
+    "business_id": "biz_007",
+    "claimed_name": "Nilgiri Logistics",
+    "registry_status": "Active",
+    "cin": "U63090TN2012PTC000707",
+    "gstin": "33AAECN0707F1Z6",
+    "sebi_reg": null,
+    "official_domains": [
+      "nilgiri-logistics.example"
+    ],
+    "official_upi": [
+      "nilgiri.logistics@upiexample"
+    ],
+    "category": "legitimate"
+  },
+  {
+    "business_id": "biz_008",
+    "claimed_name": "Sahyadri Motors",
+    "registry_status": "Active",
+    "cin": "U50100MH2011PTC000808",
+    "gstin": "27AAHCS0808G1Z4",
+    "sebi_reg": null,
+    "official_domains": [
+      "sahyadri-motors.example"
+    ],
+    "official_upi": [
+      "sahyadri.motors@okexample"
+    ],
+    "category": "legitimate"
+  },
+  {
+    "business_id": "biz_009",
+    "claimed_name": "Tapti Textiles",
+    "registry_status": "Active",
+    "cin": "U17299GJ2010PTC000909",
+    "gstin": "24AAJCT0909H1Z8",
+    "sebi_reg": null,
+    "official_domains": [
+      "tapti-textiles.example"
+    ],
+    "official_upi": [
+      "tapti.textiles@upiexample"
+    ],
+    "category": "legitimate"
+  },
+  {
+    "business_id": "biz_010",
+    "claimed_name": "Brahmaputra Tea Company",
+    "registry_status": "Active",
+    "cin": "U01132AS2005PLC001010",
+    "gstin": "18AAKCB1010J1Z7",
+    "sebi_reg": null,
+    "official_domains": [
+      "brahmaputra-tea.example"
+    ],
+    "official_upi": [
+      "brahmaputra.tea@okexample"
+    ],
+    "category": "legitimate"
+  },
+  {
+    "business_id": "biz_011",
+    "claimed_name": "Godavari Infra Projects",
+    "registry_status": "Active",
+    "cin": "U45200TS2014PLC001111",
+    "gstin": "36AALCG1111K1Z5",
+    "sebi_reg": null,
+    "official_domains": [
+      "godavari-infra.example"
+    ],
+    "official_upi": [
+      "godavari.infra@upiexample"
+    ],
+    "category": "legitimate"
+  }
+]
