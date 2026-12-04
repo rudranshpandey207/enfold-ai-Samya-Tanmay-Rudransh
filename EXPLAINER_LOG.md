@@ -19,3 +19,8 @@
 - **What changed:** Added `engine/clustering.py` and `tests/engine/test_clustering.py`.
 - **Why:** Groups scam infrastructure into campaigns without merging separate gangs that happen to buy the same phishing kit, and without pulling innocent shared-hosting sites into scam clusters.
 - **How it affects other modules:** Outputs `clusters.json` compatible with both `scripts/evaluate.py` (`cluster_id`, `indicator_ids`) and Module 3 (`cluster_campaigns`).
+
+## [Module-2 | Antigravity] — Phase 5: B-cubed Scorer
+- **What changed:** Added `engine/eval_bcubed.py` and `tests/engine/test_eval_bcubed.py`.
+- **Why:** Measures clustering quality (B-cubed P/R/F1) while keeping ground-truth reading strictly isolated to `eval_bcubed.py`.
+- **How it affects other modules:** Writes `engine/output/score.json` for Phase 6 tuning; no runtime module reads the answer key.

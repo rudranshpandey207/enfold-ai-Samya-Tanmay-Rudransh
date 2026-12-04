@@ -23,3 +23,8 @@
 ### Added
 - `engine/clustering.py`: `cluster_campaigns()` + CLI (`python -m engine.clustering --out engine/output/clusters.json`), dropping weak edges (`<=0.25`) and uncorroborated `kit_hash`-only edges, keeping hosting-only decoys as singletons, and inferring `scam_type`, `core_fingerprints`, `first_seen`/`last_seen`, `confidence`, and `why_grouped`.
 - `tests/engine/test_clustering.py`: verifies shared-kit campaigns (`camp_kyc` & `camp_courier`) do not merge and hosting decoys stay unclustered.
+
+## [Module-2 | Antigravity] — Phase 5: B-cubed Scorer (2026-12-04)
+### Added
+- `engine/eval_bcubed.py`: per-item B-cubed precision, recall, and F1 scorer (treats `campaign_id=null` decoys as singleton truth classes), CLI with fallback to `engine/mock_answer_key.json`, writes `engine/output/score.json`.
+- `tests/engine/test_eval_bcubed.py`: hand-computed B-cubed unit test.
