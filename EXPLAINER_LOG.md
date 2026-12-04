@@ -14,3 +14,8 @@
 - **What changed:** Added `engine/pivot.py` and `tests/engine/test_pivot.py`.
 - **Why:** Given a single seed (domain, UPI, phone, or indicator ID), best-first expansion traces multi-hop scam infrastructure while blocking weak shared-hosting clues unless corroborated by a strong clue.
 - **How it affects other modules:** Implements `engine.pivot.pivot_query`, which Module 3's `app/engine_adapter.py` calls directly.
+
+## [Module-2 | Antigravity] — Phase 4: Clustering
+- **What changed:** Added `engine/clustering.py` and `tests/engine/test_clustering.py`.
+- **Why:** Groups scam infrastructure into campaigns without merging separate gangs that happen to buy the same phishing kit, and without pulling innocent shared-hosting sites into scam clusters.
+- **How it affects other modules:** Outputs `clusters.json` compatible with both `scripts/evaluate.py` (`cluster_id`, `indicator_ids`) and Module 3 (`cluster_campaigns`).

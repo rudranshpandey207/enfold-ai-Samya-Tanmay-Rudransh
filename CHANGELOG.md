@@ -18,3 +18,8 @@
 ### Added
 - `engine/pivot.py`: `pivot_query(seed_value, graph=None)` implementing best-first expansion (stop below 0.30 or beyond 4 hops), weak-edge corroboration guard (`<=0.25` followed only with `>=0.55` corroboration into the found set), plain-English `reasoning_steps`, and safe handling of unknown seeds.
 - `tests/engine/test_pivot.py`: unit tests for decoy hosting exclusion, multi-step chain discovery, unknown seed safety, and <10s timing.
+
+## [Module-2 | Antigravity] — Phase 4: Clustering (2026-12-04)
+### Added
+- `engine/clustering.py`: `cluster_campaigns()` + CLI (`python -m engine.clustering --out engine/output/clusters.json`), dropping weak edges (`<=0.25`) and uncorroborated `kit_hash`-only edges, keeping hosting-only decoys as singletons, and inferring `scam_type`, `core_fingerprints`, `first_seen`/`last_seen`, `confidence`, and `why_grouped`.
+- `tests/engine/test_clustering.py`: verifies shared-kit campaigns (`camp_kyc` & `camp_courier`) do not merge and hosting decoys stay unclustered.
