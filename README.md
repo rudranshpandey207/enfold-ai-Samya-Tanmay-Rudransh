@@ -24,9 +24,6 @@ ever named, located or profiled.
 | **D — Business Kundli** | ✅ Verified business report with Found / Not found / Not checked fields, 0–100 trust score, calibrated verdict | `app/kundli.py` |
 | **UI + one-command start** | ✅ Pivot explorer, campaigns, case file, Kundli, live upload | `app/ui.py`, `main.py`, `run.sh` |
 
-Parts **A & B** live in `engine/` (Tanmay Gupta); Parts **C & D** live in
-`app/` (Samya Malik). The integration layer, tests and docs are shared so the
-whole flow works end to end.
 
 ## How the graph works (plain English)
 
