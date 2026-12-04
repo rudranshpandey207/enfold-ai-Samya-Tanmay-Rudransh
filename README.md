@@ -115,6 +115,39 @@ indicator live, and renders the Streamlit UI. Parts that need optional
 packages (`networkx`, `reportlab`, `streamlit`) are skipped when those packages
 are absent, so the test also passes on the dependency-free CI job.
 
+## Deploy on Streamlit Community Cloud
+
+The repo is ready to deploy: public GitHub repo, root `requirements.txt`,
+`world/` data committed, and `app/ui.py` as the entrypoint.
+
+1. Open <https://share.streamlit.io> and sign in with GitHub.
+2. **Create app** → **Deploy a public app from GitHub**.
+3. Use these values:
+
+   | Field | Value |
+   |---|---|
+   | Repository | `rudranshpandey207/enfold-ai-Samya-Tanmay-Rudransh` |
+   | Branch | `main` |
+   | Main file path | `app/ui.py` |
+   | App URL | e.g. `enfold-scam-graph` |
+
+4. In **Advanced settings** choose **Python 3.12** (3.10+ is fine). No secrets
+   are needed.
+5. Click **Deploy**.
+
+Notes:
+
+- `streamlit>=1.68` is required because the graph uses `st.iframe`.
+- No database, external API key or live lookup is used; everything comes from
+  the committed `world/` files.
+- The app sleeps after inactivity on the free tier — wake it a minute before a
+  demo.
+- PDF/JSON case files are generated in memory and downloaded, so no writable
+  storage is required.
+- If the build fails, the Cloud logs usually point at `requirements.txt`; the
+  app itself needs only `streamlit`, `pandas`, `networkx`, `pyvis` and
+  `reportlab`.
+
 ---
 
 ## What the UI shows

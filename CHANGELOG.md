@@ -138,3 +138,15 @@
   12 OK.
 - Checked live in the browser: hero, wrapped tabs, graph, Campaigns and
   Business Kundli all render with the new palette.
+
+## [Deploy | Samya] — Streamlit Community Cloud readiness (2026-12-04)
+### Changed
+- `app/ui.py`: replaced the deprecated `st.components.v1.html` graph embed with
+  `st.iframe`, so the app works on current/future Streamlit versions used by
+  Community Cloud.
+- `requirements.txt`: `streamlit>=1.68,<2` (the first version with `st.iframe`).
+- `README.md`: added exact Streamlit Community Cloud deployment fields
+  (repo, branch `main`, main file `app/ui.py`, Python 3.12, no secrets).
+### Verified
+- `tests/test_workflow.py` 10/10 OK; graph renders in a live browser through
+  `st.iframe` with the dark canvas and labels.

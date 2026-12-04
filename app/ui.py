@@ -11,7 +11,6 @@ if str(ROOT) not in sys.path:
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
-import streamlit.components.v1 as components  # noqa: E402
 
 from app.case_file import case_from_campaign, case_from_pivot, to_pdf_bytes  # noqa: E402
 from app.engine_adapter import Engine, load_part_b_score  # noqa: E402
@@ -305,7 +304,7 @@ def render_graph(pivot: dict, min_conf: float, height=560):
         "margin:0!important;box-shadow:none!important}"
         "#mynetwork{background:#0B1020!important;border:0!important}</style></head>",
     )
-    components.html(html, height=height, scrolling=False)
+    st.iframe(html, height=height)
     st.caption("Colours: " + " · ".join(f"<span style='color:{v}'>●</span> {k}" for k, v in TYPE_COLOR.items()) +
                " · ★ seed · dashed = weak link", unsafe_allow_html=True)
 

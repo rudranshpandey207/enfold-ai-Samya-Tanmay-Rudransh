@@ -1,4 +1,4 @@
-streamlit>=1.35
+streamlit>=1.68,<2
 reportlab>=4.0
 pyvis>=0.3.2
 networkx>=3.0

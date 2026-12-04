@@ -115,3 +115,17 @@
 - **Proof:** Streamlit AppTest still reports 5 tabs and no exceptions;
   `tests/` 41 OK and `tests/engine/` 12 OK. Verified the hero, wrapped tabs,
   graph, Campaigns and Kundli tabs in a live browser.
+
+## [Deploy | Samya] — Ready for Streamlit Community Cloud
+- **What changed:** The graph now uses `st.iframe` instead of the deprecated
+  `st.components.v1.html`, `requirements.txt` asks for `streamlit>=1.68`, and
+  the README has the exact Community Cloud fields (repo, branch, main file,
+  Python version).
+- **Why:** Community Cloud installs the latest Streamlit from
+  `requirements.txt`. The old component is scheduled for removal, which would
+  have broken the graph on a fresh deploy even though it still worked locally.
+- **How it affects other modules:** Visual/embedding only; the graph HTML and
+  data are unchanged. No secrets, database or external service is required, so
+  deployment is a single GitHub-backed Streamlit app.
+- **Proof:** The graph renders through `st.iframe` in a live browser with the
+  dark canvas and labels; `tests/test_workflow.py` 10/10 OK.
