@@ -7,6 +7,7 @@ Usage:
     python scripts/run_pipeline.py --cluster-cmd "python module2/cluster.py"
     python scripts/run_pipeline.py --sample --skip-generate              # fast loop on the small world
     python scripts/run_pipeline.py --cluster-cmd "..." --min-score 0.75   # fail if quality drops
+    python scripts/run_pipeline.py --difficulty hard                      # stress test on a harder world
 
 The clusterer command is called as:
     <cluster-cmd> --world <world dir> --out <output/clusters.json>
@@ -37,17 +38,22 @@ def main(argv=None) -> int:
     ap.add_argument("--sample", action="store_true", help="use world/sample instead of world/")
     ap.add_argument("--skip-generate", action="store_true", help="don't regenerate world data")
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--difficulty", choices=["easy", "normal", "hard"], default="normal",
+                    help="easy/hard worlds are generated into output/world_<level>/")
     ap.add_argument("--min-score", type=float, default=None)
     args = ap.parse_args(argv)
 
-    world = ROOT / "world" / ("sample" if args.sample else "")
+    base = ROOT / "world" if args.difficulty == "normal" else ROOT / "output" / f"world_{args.difficulty}"
+    world = base / "sample" if args.sample else base
     out = ROOT / "output" / "clusters.json"
 
     if not args.skip_generate:
-        gen = [PY, "scripts/generate_world.py"] + (["--seed", str(args.seed)] if args.seed is not None else [])
-        step("1/3 generate world (Module 1)", gen)
+        gen = [PY, "scripts/generate_world.py", "--difficulty", args.difficulty]
+        gen += ["--seed", str(args.seed)] if args.seed is not None else []
+        step(f"1/3 generate world (Module 1, {args.difficulty})", gen)
     else:
-        step("1/3 validate existing world (Module 1)", [PY, "scripts/generate_world.py", "--check-only"])
+        step("1/3 validate existing world (Module 1)",
+             [PY, "scripts/generate_world.py", "--check-only", "--out", str(base)])
 
     if args.cluster_cmd:
         step("2/3 cluster (Module 2)", f'{args.cluster_cmd} --world "{world}" --out "{out}"', shell=True)

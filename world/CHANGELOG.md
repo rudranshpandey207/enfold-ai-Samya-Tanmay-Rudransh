@@ -1,5 +1,67 @@
 # Module 1 Changelog
 
+## [1.6.0] — 2026-12-04
+### Added
+- `scripts/benchmark.py`: a seed-sweep benchmark that runs engines (`baseline`, `app`, or any `cmd:<CLI>`) on 5 seeds × 3 difficulties and reports mean ± standard deviation. Engines only ever receive the public files.
+- `docs/BENCHMARK.md`, the current results:
+  - normal: baseline 0.691 ± 0.020, app engine 0.975 ± 0.006
+  - hard: baseline 0.314 ± 0.023, app engine 0.965 ± 0.014
+- `build_world(..., jitter=True)`: structural jitter for the benchmark only. Per-campaign pool sizes, attribute rates and decoy counts now vary per seed. Before this, seeds changed only names, so every seed scored identically (± 0.000).
+- `engine_to_clusters.campaigns_to_clusters()`: a reusable function, now shared by the bridge and the benchmark.
+- `tests/test_benchmark.py`.
+### Unchanged
+- The committed `world/` is byte-identical, because jitter uses a separate random generator and is off by default.
+
+## [1.5.0] — 2026-12-04
+### Added
+- B-cubed precision/recall/F1 in `evaluate.py`, alongside pairwise. This matches the metric Module 2 plans to report. `overall_score` is unchanged.
+- `scripts/engine_to_clusters.py`: a bridge from Module 3's engine adapter (real Module 2 or mock) to `clusters.json`, which resolves overlapping ids and flags prompt injections.
+- `tests/test_integration_bridge.py`: B-cubed sanity checks, and a check that the app engine passes the contract and beats the baseline.
+- `docs/INTEGRATION.md`: a section on how Module 2 plugs in, through the Python API for the app and the CLI for the pipeline, plus a score table.
+### Fixed
+- The answer-key guard test now inspects real code using Python's syntax tree. Docstrings, comments and UI text saying the answer key is "never read" no longer trigger it, but a real `"answer_key.json"` literal or variable still does. Module 3's `app/world.py`, `app/mock_stubs.py` and `app/ui.py` were false positives.
+
+## [1.4.0] — 2026-12-04
+### Added
+- `docs/DEMO_SCENARIOS.md`: 8 presentation-ready scenarios with real indicator ids, the naive baseline's behaviour on each, and a suggested 3-minute demo flow. The scenarios are:
+  - two gangs sharing a kit
+  - shared hosting
+  - prompt injection
+  - an impersonated firm
+  - a same-name pair
+  - a fake company
+  - a closed company
+  - hard-mode CDN
+- A test that fails if the scenario doc's ids drift from the data.
+
+## [1.3.0] — 2026-12-04
+### Added
+- `scripts/world_stats.py`: a dataset summary built from the public files only:
+  - indicator types and domain attribute coverage
+  - pivot density (distinct values, how many are shared, largest group)
+  - hosting providers and /24 subnets
+  - first-seen timeline, injection-like page text and business mix
+- `docs/WORLD_STATS.md`: the generated report for the committed world.
+- A test for the stats module.
+
+## [1.2.0] — 2026-12-04
+### Added
+- `--difficulty easy|normal|hard` for `generate_world.py` and `run_pipeline.py`. Easy and hard worlds go to the git-ignored `output/world_<level>/`.
+- Hard mode adds a new decoy type, `shared_cdn`: one CDN edge IP (203.0.113.240) fronts 25% of every campaign's domains plus 12 benign sites.
+- `difficulty` field in the answer key.
+- Tests: every level validates, hard has the CDN decoy, and the baseline scores lower on hard than on easy or normal.
+### Unchanged
+- The `normal` world's indicators and businesses are byte-identical to 1.1.1.
+- Baseline scores: easy 0.723, normal 0.694, hard 0.313.
+
+## [1.1.1] — 2026-12-04
+### Added
+- `.github/workflows/tests.yml`: CI on Ubuntu and Windows (Python 3.9 and 3.12). It validates the data, checks that the committed JSON matches the generator, and runs the tests and the end-to-end pipeline.
+- A test that output is byte-identical across different `PYTHONHASHSEED` values.
+### Fixed
+- The ordering of the sample answer key depended on Python's hash randomisation. It is now sorted.
+- The generator always writes LF line endings, so files from Windows and Linux are identical.
+
 ## [1.1.0] — 2026-12-04
 ### Added
 - `docs/INTEGRATION.md`: the contract for Module 2's output (`output/clusters.json`) and the scoring formula.
