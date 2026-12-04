@@ -3,3 +3,4 @@ reportlab>=4.0
 pyvis>=0.3.2
 networkx>=3.0
 pandas>=2.0
+watchdog>=4
