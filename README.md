@@ -13,3 +13,4 @@ python -m unittest discover -s tests -v
 ### Progress
 - **Phase 1**: Synthetic mock dataset (`engine/mock_data.py`, 60 indicators), mock answer key (`engine/mock_answer_key.json`), and `load_indicators()` (`engine/loader.py`).
 - **Phase 2**: Weighted graph builder (`engine/graph_builder.py`) with inverted index, noisy-OR edge merging, hub capping (>25 nodes), and incremental `add_indicators()`.
+- **Phase 3**: Best-first pivot engine (`engine/pivot.py`) with weak-edge corroboration, hop/confidence cutoffs, and plain-English reasoning steps.

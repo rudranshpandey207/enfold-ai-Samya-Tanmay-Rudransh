@@ -9,3 +9,8 @@
 - **What changed:** Added `engine/graph_builder.py` and `tests/engine/test_graph.py`.
 - **Why:** Turns raw indicator records into a weighted NetworkX graph without $O(N^2)$ all-pairs comparison by grouping on an inverted index, combining multiple shared clues via noisy-OR, and capping high-degree hubs (>25 nodes) so shared hosting/kits don't dominate.
 - **How it affects other modules:** Provides `build_graph()` and `add_indicators()` for Phase 3 (`pivot.py`), Phase 4 (`clustering.py`), and Module 3's `engine_adapter.py`.
+
+## [Module-2 | Antigravity] — Phase 3: Pivot Engine
+- **What changed:** Added `engine/pivot.py` and `tests/engine/test_pivot.py`.
+- **Why:** Given a single seed (domain, UPI, phone, or indicator ID), best-first expansion traces multi-hop scam infrastructure while blocking weak shared-hosting clues unless corroborated by a strong clue.
+- **How it affects other modules:** Implements `engine.pivot.pivot_query`, which Module 3's `app/engine_adapter.py` calls directly.
