@@ -91,7 +91,15 @@ class Engine:
         added, errors = self.world.add_indicators(records)
         if self._ingest and added:
             try:
-                self._ingest(records)
+                fn_params = list(inspect.signature(self._ingest).parameters)
+                if len(fn_params) >= 2:   # Module 2: add_indicators(graph, records)
+                    pivot_mod = _try_import("engine.pivot")
+                    graph_fn = getattr(pivot_mod, "_get_default_graph", None) if pivot_mod else None
+                    if graph_fn is None:
+                        raise TypeError("Module 2 ingest needs a graph, and engine.pivot has none to share")
+                    self._ingest(graph_fn(), records)   # same graph pivot_query() searches
+                else:
+                    self._ingest(records)
             except Exception as e:
                 errors.append(f"Module 2 ingest failed: {e} (records still available to Module 3 / mock)")
         return added, errors

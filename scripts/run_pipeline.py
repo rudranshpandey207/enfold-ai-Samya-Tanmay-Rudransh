@@ -68,6 +68,9 @@ def main(argv=None) -> int:
     if args.min_score is not None:
         ev += ["--min-score", str(args.min_score)]
     step("3/3 evaluate", ev)
+    if (ROOT / "app" / "kundli.py").exists():   # Module 3 present: score its business checker too
+        step("+ score Kundli business checker (Module 3)",
+             [PY, "scripts/eval_kundli.py", "--world", str(world), "--report", str(ROOT / "output" / "kundli_report.json")])
     print("pipeline OK")
     return 0
 

@@ -21,7 +21,8 @@ import world_stats  # noqa: E402
 
 # Files allowed to touch the ground-truth file. Everything else is runtime code and must not.
 ANSWER_KEY_ALLOWED = {"scripts/evaluate.py", "scripts/generate_world.py",
-                      "engine/eval_bcubed.py"}  # Module 2's own scorer = evaluation code
+                      "engine/eval_bcubed.py",
+                      "scripts/eval_kundli.py"}  # Module 2's own scorer = evaluation code
 
 
 def build(seed=gw.DEFAULT_SEED):

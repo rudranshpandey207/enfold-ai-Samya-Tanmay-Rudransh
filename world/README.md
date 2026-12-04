@@ -119,10 +119,11 @@ Use `hard` to show that Module 2 doesn't just cluster on IP addresses.
 
 | Script | What it does |
 |---|---|
-| `scripts/evaluate.py` | Scores Module 2's `output/clusters.json` against the answer key. It is the only script allowed to read the answer key. |
+| `scripts/evaluate.py` | Scores Module 2's `output/clusters.json` against the answer key. Only evaluation code (`evaluate.py`, `eval_kundli.py`, Module 2's `engine/eval_bcubed.py`) may read the answer key. |
 | `scripts/baseline_cluster.py` | A naive "shared anything = same gang" clusterer. It falls into the traps on purpose and gives a reference score (0.694 on the default seed). |
 | `scripts/world_stats.py` | Dataset summary from the public files only: counts, attribute coverage, pivot density, hosting, timeline. `--markdown` writes `docs/WORLD_STATS.md`. |
 | `scripts/benchmark.py` | Runs engines on 5 seeds × 3 difficulties with structural jitter and reports mean ± spread. `--markdown` writes `docs/BENCHMARK.md`. Add Module 2 with `--engine "cmd:python module2/cluster.py"`. |
+| `scripts/eval_kundli.py` | Scores Module 3's Kundli business checker. It builds probes (official messages, scam pages, honest pages, same-name and prompt-injection inputs) from the public files, and uses the answer key only to judge the verdicts. Reports false-trust and false-accusation rates. |
 | `scripts/run_pipeline.py` | Runs generate → cluster → evaluate in one command |
 | `tests/test_world_and_eval.py` | Standard-library tests, including a guard that fails if runtime code mentions the answer key |
 
