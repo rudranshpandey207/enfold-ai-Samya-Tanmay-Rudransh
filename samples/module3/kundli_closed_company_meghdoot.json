@@ -1,0 +1,130 @@
+{
+  "input": "Meghdoot Couriers: your parcel is held at customs. Pay release fee Rs 49 to parcel.release3@okexample.",
+  "analysed_sources": [
+    "input text"
+  ],
+  "fields": [
+    {
+      "field": "Business name in registry",
+      "status": "Found",
+      "detail": "Meghdoot Couriers Pvt Ltd (biz_004)",
+      "evidence": [
+        "businesses.json#biz_004"
+      ]
+    },
+    {
+      "field": "Company registry (CIN)",
+      "status": "Found",
+      "detail": "Registered but CLOSED. CIN on record: U60231DL2008PTC000404",
+      "evidence": [
+        "businesses.json#biz_004.registry_status"
+      ]
+    },
+    {
+      "field": "CIN claimed in message",
+      "status": "Not checked",
+      "detail": "No CIN in the input.",
+      "evidence": []
+    },
+    {
+      "field": "GSTIN",
+      "status": "Found",
+      "detail": "GSTIN on record: 07AABCM0404D1Z1",
+      "evidence": [
+        "businesses.json#biz_004.gstin"
+      ]
+    },
+    {
+      "field": "SEBI / regulator registration",
+      "status": "Not checked",
+      "detail": "No regulated investment activity claimed.",
+      "evidence": []
+    },
+    {
+      "field": "Official domains",
+      "status": "Found",
+      "detail": "meghdoot-couriers[.]example",
+      "evidence": [
+        "businesses.json#biz_004.official_domains",
+        "indicators.json#ind_292"
+      ]
+    },
+    {
+      "field": "Official UPI IDs",
+      "status": "Not found",
+      "detail": "none on record",
+      "evidence": [
+        "businesses.json#biz_004.official_upi"
+      ]
+    },
+    {
+      "field": "Message UPI: parcel.release3@okexample",
+      "status": "Not found",
+      "detail": "Not part of the business's official footprint. Seen as payment/contact detail on 1 other domain(s), e.g. parcel-ts-desk[.]example.",
+      "evidence": [
+        "indicators.json#ind_047",
+        "indicators.json#ind_021"
+      ]
+    },
+    {
+      "field": "Name / numbers used on unofficial pages",
+      "status": "Found",
+      "detail": "6 unofficial domain(s) show this business's name, CIN or SEBI number, e.g. meghdoot-parceldesk-rj11[.]example, meghdoot-parcel-kl-desk[.]example, meghdoot-parcelfee-hr96[.]example, meghdoot-parcel-up-help[.]example.",
+      "evidence": [
+        "indicators.json#ind_107",
+        "indicators.json#ind_209",
+        "indicators.json#ind_238",
+        "indicators.json#ind_260",
+        "indicators.json#ind_286",
+        "indicators.json#ind_313"
+      ]
+    }
+  ],
+  "red_flags": [
+    {
+      "flag": "Asks for an upfront fee",
+      "quote": "Pay release fee"
+    },
+    {
+      "flag": "Parcel-held / customs-fee pattern",
+      "quote": "parcel is held"
+    }
+  ],
+  "embedded_instructions_ignored": [],
+  "candidates": [
+    {
+      "business_id": "biz_004",
+      "name": "Meghdoot Couriers Pvt Ltd",
+      "registry_status": "Closed",
+      "matched_because": [
+        "name appears in input",
+        "brand word 'meghdoot' appears in input"
+      ]
+    }
+  ],
+  "matched_business": {
+    "business_id": "biz_004",
+    "name": "Meghdoot Couriers Pvt Ltd"
+  },
+  "trust_score": 5,
+  "verdict": "Likely impersonation",
+  "verdict_reasons": [
+    "Meghdoot Couriers Pvt Ltd is a registered business (Closed), but the input does not match its records:",
+    "- UPI parcel.release3@okexample is not an official channel of Meghdoot Couriers Pvt Ltd"
+  ],
+  "notes": [
+    "Red-flag phrases: Asks for an upfront fee; Parcel-held / customs-fee pattern",
+    "Checked only against the offline synthetic world. No live registry, GST or SEBI lookups."
+  ],
+  "extracted_claims": {
+    "cin": [],
+    "gstin": [],
+    "sebi_reg": [],
+    "upi": [
+      "parcel.release3@okexample"
+    ],
+    "phone": [],
+    "domains": [],
+    "mentions_sebi": false
+  }
+}
