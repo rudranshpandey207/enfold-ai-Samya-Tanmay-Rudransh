@@ -270,6 +270,14 @@ confidence-coloured edges. Styling never affects data or verdicts.
 | 🪪 **Business Kundli** | Business name or pasted message → Found / Not found / Not checked per field, 0–100 trust score, verdict and citations. |
 | ➕ **Add indicators** | Paste or upload JSON in the `indicators.json` schema. The indicator joins the **pivot graph and the campaign clusterer immediately**, with no rebuild. |
 
+### Screenshots
+
+![Scam Graph home screen](docs/screenshots/home.jpg)
+
+| Pivot graph | Business Kundli |
+|---|---|
+| ![Pivot graph for an e-challan seed](docs/screenshots/pivot-graph.jpg) | ![Business Kundli showing Likely impersonation, 35/100](docs/screenshots/business-kundli.jpg) |
+
 ---
 
 ## Architecture
